@@ -1,6 +1,6 @@
 # Verification record
 
-Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **250 modules and 917 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
+Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **251 modules and 924 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
 
 Rebuild with the instructions in [README](README.md). Hashes cover the exact checked source bytes, including line endings.
 
@@ -465,6 +465,12 @@ SHA-256 `e8a025d024f6a20df6adc07b10865b3d09ebc836c75f4ef45e247b4d34489307`
 SHA-256 `30245d6a7740078887158aefbf03c4d8537c0716f60f19d97e3250a0d48c08d8`
 
 `CubicSplit.conjugate`, `CubicSplit.cases`, `CubicSplit.discr`
+
+### [DigitBlocks.lean](Lean/DigitBlocks.lean)
+
+SHA-256 `264e03a5e60d5c7b5528d9fab913cea71dc4bb8de30ebed8cfb57a9032922da7`
+
+`DigitBlocks.difference`, `DigitBlocks.mixed_eq`, `DigitBlocks.mixed`, `DigitBlocks.pair_eq`, `DigitBlocks.pair`, `DigitBlocks.diagonal`, `DigitBlocks.real`
 
 ### [DualLimits.lean](Lean/DualLimits.lean)
 

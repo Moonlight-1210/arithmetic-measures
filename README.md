@@ -35,6 +35,8 @@ Write $G(J(u))=-\log|u|$ for $0<|u|\le 1$, where $J(u)=(1+u)^2/(4u)$. Let $\beta
 
 **[Which orbits can become exceptional?](Manuscripts/CubicFamily.md)** [LocalReconstruction](Lean/LocalReconstruction.lean) recovers the feasible pairs from the values on rational polynomial fields. For an orbit disjoint from the interval [CubicMain](Lean/CubicMain.lean) gives an exact sign test, proves that the least possible degree is three and verifies the example $83X^3+199X^2-274X+77$ of discriminant $-23$. The [infinite families and signature classification](Manuscripts/Signature.md) are paper arguments.
 
+The [continued fraction note](Manuscripts/BoundedQuotients.md) compares a finite-scale minimum on a unimodular orbit to the largest next partial quotient up to a denominator cutoff. Only the [disk factor estimates](Lean/DigitBlocks.lean) in this argument have been formalized. The equivalence leaves the boundedness of the digits undecided.
+
 ## Trace minimum
 
 Write $D$ for the supremum of constants $b$ in finite inequalities
