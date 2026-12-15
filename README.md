@@ -2,6 +2,19 @@
 
 Research drafts and Lean 4 proofs about extremal distributions of conjugates. These materials were developed with AI assistance and are open for independent verification. There is no claim of peer review or established priority.
 
+## Weighted integer Chebyshev rigidity on [0,1]
+
+For $f=\Re F$ on $[0,1]$ with $F$ entire, write $D(f)=\sup_P -\log\|e^{-d f}P\|_{[0,1]}/d$, using the actual positive degree $d$ of each integer polynomial. A probability $\mu$ supported on the interval is feasible at allowance $H$ if each nonzero integer polynomial has integrable log absolute value, zero mass at its roots and integral at least $-H\deg P$.
+
+**[ChebUnit.rigidity](Lean/ChebRigidity.lean)** proves that exactly one feasible pair minimizes $H+\int f\,d\mu$. Its minimum is $D(f)$ and its logarithmic energy is $-2H$. The proof in [the unit interval note](Manuscripts/UnitInterval.md) uses a single circle to control both a rational derivative and its pole factors. The [resulting lower bound](Lean/ChebBarrier.lean) for approximation by weighted products is uniform in the retained factors.
+
+* [ChebRate](Lean/ChebRate.lean) bounds shifted energy and pair energy distance by $O_f(1/\log\log(1/\delta))$ for feasible objectives within $\delta$ of the minimum.
+* [ChebAggregate](Lean/ChebAggregate.lean) gives simultaneous bounds on the degrees and logarithmic slacks of low orbits, with weights depending on the individual deficits and discriminants. [ChebExceptional](Lean/ChebExceptional.lean) proves that every such constraint is active.
+* [ChebLimit](Lean/ChebLimit.lean) proves convergence of every sequence of distinct normalized irreducibles with all conjugates in the interval and $\log A/d$ plus the orbit average of $f$ tending to $D(f)$, where $A$ is the leading coefficient. [ChebDiscriminant](Lean/ChebDiscriminant.lean) and [ChebFixedLimit](Lean/ChebFixedLimit.lean) give the associated log discriminant and resultant limits.
+* [ChebResponse](Lean/ChebResponse.lean) gives the directional derivative for continuous perturbations. [ChebUniform](Lean/ChebUniform.lean) proves uniform first variation and a Fréchet derivative for linear parametrizations with relatively compact directions on the interval.
+
+The algebraic sequence limits are implications. Existence of such sequences uses an [external approximation argument](Manuscripts/UnitInterval.md#6-actual-orbit-limits-and-where-existence-enters). The [unrestricted orbit argument](Manuscripts/UnitSweep.md) remains a paper proof.
+
 ## Trace minimum
 
 Write $D$ for the supremum of constants $b$ in finite inequalities
@@ -22,7 +35,7 @@ with positive weights and nonzero integer polynomials. At zeros the inequality i
 
 * The [weighted determinant argument](Manuscripts/SmithEnergy.md) proves nonnegative energy on the full real line under the polynomial tests. [ChebEnergy](Lean/ChebEnergy.lean) allows a loss $H\deg P$ in each test for $H\ge0$ and proves $I(\mu)\ge-2H$ without a support or moment bound. [ChebSharp](Lean/ChebSharp.lean) proves that the coefficient 2 is optimal. [ChebEveryHeight](Lean/ChebEveryHeight.lean) constructs a reciprocal arcsine law attaining equality at every $H\ge0$.
 * [ChebCertificate](Lean/ChebCertificate.lean) characterizes the inequalities $\|P\|_K\ge e^{-H\deg P}$ on compact real sets by a single probability satisfying the relaxed tests. [ChebValue](Lean/ChebValue.lean) proves attainment of the threshold on nondegenerate intervals. [ChebWeightedDual](Lean/ChebWeightedDual.lean) extends the minimax alternative to any continuous external field. [ChebMain](Lean/ChebMain.lean) proves attainment whenever a finite unweighted threshold is available. [ChebStrict](Lean/ChebStrict.lean) and [ChebFactors](Lean/ChebFactors.lean) exclude bounded degree and any fixed finite factor list along a norm-minimizing sequence on an interval. [ChebEscape](Lean/ChebEscape.lean) gives a positive proportion of the degree outside each prescribed finite list. The proportion can depend on the list. Compare [Pritsker's earlier theorem on infinitely many factors](https://arxiv.org/pdf/math/0101166#page=7).
-* [ChebOrbit](Lean/ChebOrbit.lean) checks the full polynomial tests and discriminant lower bound for circular smoothing of a primitive irreducible polynomial with arbitrary complex roots. [ChebTransfer](Lean/ChebTransfer.lean) controls the sum of the energy distance and normalized log discriminant given the tests and a one-sided potential comparison for a real probability.
+* [ChebOrbit](Lean/ChebOrbit.lean) checks the full polynomial tests and discriminant lower bound for circular smoothing of a primitive irreducible polynomial with arbitrary complex roots. [ChebTransfer](Lean/ChebTransfer.lean) controls the sum of the energy distance and normalized log discriminant given the tests and a one-sided potential comparison for a real probability. [ChebPotTests](Lean/ChebPotTests.lean) derives the required tests and nonnegative allowance from a comparison at every logarithmic cutoff.
 * [RootSplitOrdinary](Lean/RootSplitOrdinary.lean) studies the limiting root measures of sublists of auxiliary polynomials. [RootSplitTrace](Lean/RootSplitTrace.lean) extracts a common subsequence with the atomic and residual decomposition for ordinary trace certificates. [RootSplitGeneral](Lean/RootSplitGeneral.lean) proves the arbitrary-sublist decomposition for abstract separated configurations given a complexity budget and the regularized integral estimate. The general analytic-field classification in the manuscript remains a paper proof. Consult the hypotheses of each declaration for the precise scope.
 
 ## Manuscripts
@@ -31,7 +44,9 @@ with positive weights and nonzero integer polynomials. At zeros the inequality i
 |---|---|
 | [Quantitative rigidity at the Schur–Siegel–Smyth trace minimum](TraceRigidity.pdf) · [TeX](Manuscripts/TraceRigidity.tex) | Trace, stability, exceptional polynomials and conjugate statistics |
 | [Exposed faces of measures under logarithmic constraints](AnalyticFaces.pdf) · [TeX](Manuscripts/AnalyticFaces.tex) | Analytic fields, finite active constraints and limiting dual configurations |
-| [A variational approach to weighted integer Chebyshev polynomials](ChebyshevRigidity.pdf) · [TeX](Manuscripts/ChebyshevRigidity.tex) | Weighted duality and candidate quantitative equidistribution estimates over the complex and finite places. The full rigidity and equidistribution arguments remain in prose. |
+| [A variational approach to weighted integer Chebyshev polynomials](ChebyshevRigidity.pdf) · [TeX](Manuscripts/ChebyshevRigidity.tex) | Weighted duality and candidate quantitative equidistribution estimates over the complex and finite places. For updated scope see the two notes below. |
+| [Rigidity at the weighted integer Chebyshev threshold](Manuscripts/UnitInterval.md) | Unit interval proofs, formal coverage and comparison with the literature |
+| [A direct kernel argument for unrestricted orbits](Manuscripts/UnitSweep.md) | Proposed extension using explicit Poisson kernels, outside Lean |
 | [Arithmetic moment bodies and extremal Frobenius distributions](Manuscripts/GeneralRigidity.md) | Further applications in prose |
 
 ## Reproducing the checks
