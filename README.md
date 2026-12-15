@@ -29,6 +29,8 @@ Write $G(J(u))=-\log|u|$ for $0<|u|\le 1$, where $J(u)=(1+u)^2/(4u)$. Let $\beta
 
 **[All finite places](Manuscripts/FinitePlaces.md).** [LocalPlaces](Lean/LocalPlaces.lean) controls concentrations around independently chosen centres at all primes by a single discriminant. [LocalLimit](Lean/LocalLimit.lean) proves weak convergence to the Gauss profile and bounds polynomial tests. [LocalLayers](Lean/LocalLayers.lean) counts rational conjugates across several primes and residue depths. [LocalUnits](Lean/LocalUnits.lean) turns exceptional factors into simultaneous local equalities.
 
+**[The cost of local roots](Manuscripts/LocalPenalty.md).** In the unweighted case [LocalPenalty](Lean/LocalPenalty.lean) bounds the number of roots in $\mathbf Q_2$ by $O(\log(d+2))$ when $H_R\le D(0)+\log(d+2)/d$. In a narrower window, [a single linear or quadratic factor at 2](Lean/LocalForce.lean) gives $\log|\operatorname{disc} R|\le2d\log d+O(d)$. [LocalBump](Lean/LocalBump.lean) constructs polynomial fields forcing a chosen irreducible with one interval root to be exceptional.
+
 ## Trace minimum
 
 Write $D$ for the supremum of constants $b$ in finite inequalities
@@ -64,6 +66,7 @@ with positive weights and nonzero integer polynomials. At zeros the inequality i
 | [Finite orbit estimates at the weighted integer Chebyshev threshold](Manuscripts/FiniteSweep.md) | Radial repair, finite energy bounds, transport and moving exceptional lists |
 | [Discriminant savings in the self test](Manuscripts/SelfTest.md) | Adaptive radius, single-logarithm estimate and an exact unit condition |
 | [Simultaneous finite-place bounds](Manuscripts/FinitePlaces.md) | Chordal profiles, the Gauss limit and partial splitting |
+| [A linear cost for local roots](Manuscripts/LocalPenalty.md) | Binary factor tests, height gaps and polynomial fields |
 | [Arithmetic moment bodies and extremal Frobenius distributions](Manuscripts/GeneralRigidity.md) | Further applications in prose |
 
 ## Reproducing the checks
