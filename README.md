@@ -76,6 +76,7 @@ with positive weights and nonzero integer polynomials. At zeros the inequality i
 
 | Draft | Focus |
 |---|---|
+| [Arithmetic measures under logarithmic constraints: rigidity, exposed faces and the trace problem](ArithmeticMeasures.pdf) | Combined manuscript on the trace minimum, analytic exposed faces and weighted integer Chebyshev rigidity (41 pages) |
 | [Exceptional polynomials on unimodular orbits and continued fractions](Orbit.pdf) · [TeX](Manuscripts/Orbit.tex) | Main draft on the sign criterion, joint deficits, real roots and continued fractions |
 | [Quantitative rigidity at the Schur–Siegel–Smyth trace minimum](TraceRigidity.pdf) · [TeX](Manuscripts/TraceRigidity.tex) | Trace, stability, exceptional polynomials and conjugate statistics |
 | [Exposed faces of measures under logarithmic constraints](AnalyticFaces.pdf) · [TeX](Manuscripts/AnalyticFaces.tex) | Analytic fields, finite active constraints and limiting dual configurations |
