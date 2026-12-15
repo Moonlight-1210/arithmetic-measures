@@ -1,6 +1,6 @@
 # Verification record
 
-Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **70 modules and 270 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
+Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **84 modules and 318 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
 
 Rebuild with the instructions in [README](README.md). Hashes cover the exact checked source bytes, including line endings.
 
@@ -22,11 +22,41 @@ SHA-256 `ff3212ffcf48d552cc7ef311dd8291a6021ce5ba0e7642b9efc0e743de47187f`
 
 `ChebEnergy.ipoly_degree`, `ChebEnergy.det_lower_global`, `ChebEnergy.gram_mass_global`, `ChebEnergy.log_energy_bound`
 
+### [ChebEscape.lean](Lean/ChebEscape.lean)
+
+SHA-256 `1efa62746d367890ea65bb51759cd091cbd0958ac8bb52a26b6ceda527e21a40`
+
+`ChebEscape.proportion`, `ChebEscape.escape`
+
+### [ChebEveryHeight.lean](Lean/ChebEveryHeight.lean)
+
+SHA-256 `0f0ca943e5035d1a300bcc2be96fae2865db17d7785435bc2ec05da57e003478`
+
+`ChebEnergy.Interval.translate_tests`, `ChebEnergy.Interval.translate_energy`, `ChebEnergy.Interval.translate_height`, `ChebEnergy.every_height`, `ChebEnergy.witness_bounds`
+
+### [ChebFactors.lean](Lean/ChebFactors.lean)
+
+SHA-256 `de633355991b0ea817c67431594c19444969367281ca18e5afd6d6f67eb60727`
+
+`ChebFactors.finite_critical`, `ChebFactors.strict`, `ChebFactors.uniform`, `ChebFactors.powers`, `ChebFactors.escape`
+
 ### [ChebHeight.lean](Lean/ChebHeight.lean)
 
 SHA-256 `f7675332baa619e50eb8bd368d25acac377abf3ba860e93806a65d9bb1b7c2d3`
 
 `ChebHeight.weighted`, `ChebHeight.single`
+
+### [ChebMain.lean](Lean/ChebMain.lean)
+
+SHA-256 `3b26446ad1c0adce9e538d9a24eab799808099a1ace8f96a02a2a8681e0307fe`
+
+`ChebMain.weighted_iff`, `ChebMain.minimum`, `ChebMain.unit_minimum`
+
+### [ChebOrbit.lean](Lean/ChebOrbit.lean)
+
+SHA-256 `210ed1d3ab460f3966d7baa3465a9047fe12d7304370b5ecab9ec33a57dec9b1`
+
+`ChebOrbit.discr_ne`, `ChebOrbit.energy_nn`, `ChebOrbit.log_moment`, `ChebOrbit.poly_average`, `ChebOrbit.tests`, `ChebOrbit.probability`, `ChebOrbit.diffuse`, `ChebOrbit.good`, `ChebOrbit.log_discr`, `ChebOrbit.energy`
 
 ### [ChebProduct.lean](Lean/ChebProduct.lean)
 
@@ -40,11 +70,41 @@ SHA-256 `9dc553cb7e0233365257cd623b2f1886a27bde1e6b5a764aad555393a01ea5d8`
 
 `ChebEnergy.mob_iff`, `ChebEnergy.mob_energy`, `ChebEnergy.transform`, `ChebEnergy.sharp`, `ChebEnergy.optimal_constant`
 
+### [ChebStrict.lean](Lean/ChebStrict.lean)
+
+SHA-256 `dc9c576d51d3890678965b8ffc2747ce3f2a8a0a5030f8ead72c62d933acf15d`
+
+`ChebStrict.degree_gap`, `ChebStrict.degree_tendsto`, `ChebStrict.strict`, `ChebStrict.finite_family`
+
+### [ChebSweep.lean](Lean/ChebSweep.lean)
+
+SHA-256 `b24c6973161372f8d582b7ce41746051adc0a65431cfaec279c209fed6733741`
+
+`ChebSweep.comparison`, `ChebSweep.transfer`, `ChebSweep.rigidity`, `ChebSweep.limit`
+
+### [ChebTransfer.lean](Lean/ChebTransfer.lean)
+
+SHA-256 `330a902d71c03081bcff3605a8210c912100d7a759f2d3fef79313c0bb6ecc00`
+
+`ChebOrbit.transfer`
+
 ### [ChebValue.lean](Lean/ChebValue.lean)
 
 SHA-256 `66830b8f72d88bd615816cd82e32e1853ab064f97adf6c8d566101bcaa66ed4b`
 
 `ChebValue.unit_strict`, `ChebValue.affine_lower`, `ChebValue.interval_min`
+
+### [ChebWeighted.lean](Lean/ChebWeighted.lean)
+
+SHA-256 `10707511379f5e41305b45d67c57ac6aeed008cb4fcff39f60ac826a82faff07`
+
+`ChebWeighted.Lower.integer`, `ChebWeighted.Lower.weighted`
+
+### [ChebWeightedDual.lean](Lean/ChebWeightedDual.lean)
+
+SHA-256 `fd24716fe2bcb600b87259981b50b08628bd350bde3e633cb7c3e534adf712fb`
+
+`ChebWeighted.certificate`, `ChebWeighted.alternative`
 
 ### [CompactDual.lean](Lean/CompactDual.lean)
 
@@ -129,6 +189,18 @@ SHA-256 `ffe8af3cb54454ad68c7f227ea8efcf1ff0f0267bdd1d82ce1b92325dcc74035`
 SHA-256 `d55fa860167deafe2086541c0bf18c28ece5dd59c27312ad1fca8e863745fc00`
 
 `RootSplit.Circle.finite_energy`, `RootSplit.Circle.finite_dual`, `RootSplit.Circle.avg_nonnegative`, `RootSplit.Circle.residual_finite_energy`, `RootSplit.Circle.selected_decomposition`, `RootSplit.Circle.regularized_decomposition`
+
+### [RootSplitFinite.lean](Lean/RootSplitFinite.lean)
+
+SHA-256 `d41555ce1077a2806c7379ec34d52a10f9ae12b66e9fa11a9a9535f7f5c37fc1`
+
+`RootSplit.Circle.Config.distance_product`, `RootSplit.Circle.Config.distance_lower`, `RootSplit.Circle.Config.finite`, `RootSplit.Circle.Config.countable`
+
+### [RootSplitGeneral.lean](Lean/RootSplitGeneral.lean)
+
+SHA-256 `3bcc7ccfa38c4ba8fe6fecb8681d3198e128ddf1c7c25dad675dda9ecc4a0a61`
+
+`RootSplit.Circle.Config.identify`, `RootSplit.Circle.Config.limits`, `RootSplit.Circle.Target.of_pointwise`
 
 ### [RootSplitLimit.lean](Lean/RootSplitLimit.lean)
 
@@ -393,6 +465,18 @@ SHA-256 `81724f6527562b33d8ce363f97d363591fb35cb9770a3d36d4664e54908c6796`
 SHA-256 `e958bb75b1c1472c18b4cf03eac6cd5a4da8a1fd3eb8257a160a17e0bff64af3`
 
 `TraceRepulsion.extremal_pair`, `TraceRepulsion.extremal_discr`, `TraceRepulsion.extremal_resultant`
+
+### [TraceSparse.lean](Lean/TraceSparse.lean)
+
+SHA-256 `06abc2b320a54cf63fee2af59142a97ab81b2c2117ec677f27b8af1d1c9c6e3d`
+
+`TraceRepulsion.Sparse.weighted_tendsto`, `TraceRepulsion.Sparse.subset_tendsto`
+
+### [TraceSparseFinite.lean](Lean/TraceSparseFinite.lean)
+
+SHA-256 `208bdea447d66dc8ff9107df9a050261a8a94e8b61eec3e791e83d6b5f7b4859`
+
+`TraceRepulsion.Sparse.finite_bound`
 
 ### [TraceStability.lean](Lean/TraceStability.lean)
 
