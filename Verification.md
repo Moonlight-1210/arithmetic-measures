@@ -1,6 +1,6 @@
 # Verification record
 
-Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **251 modules and 924 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
+Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **252 modules and 926 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
 
 Rebuild with the instructions in [README](README.md). Hashes cover the exact checked source bytes, including line endings.
 
@@ -873,6 +873,12 @@ SHA-256 `ba3a17c06c2f2f4fc533805f0135751c9cbab9502bab9c0ebca9d95ec68ca4c6`
 SHA-256 `b01f295ba5934c48f28ede26fdb04cac3dd4d5c11c52117020ba7f052aa1a811`
 
 `LogKernel.cube_ext`, `LogKernel.equality_iff`
+
+### [NeonIntervalCore.lean](Lean/NeonIntervalCore.lean)
+
+SHA-256 `6dbe0c4304ac180989b0c6a30f025fa82fa5d30dfd81854ad21ab653667e4e91`
+
+`NeonInterval.arcsine_mem_K`, `NeonInterval.complexity_budget`
 
 ### [RadialAnchors.lean](Lean/RadialAnchors.lean)
 
