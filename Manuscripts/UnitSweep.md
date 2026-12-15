@@ -1,6 +1,6 @@
 # A direct kernel argument for unrestricted orbits
 
-**Proposed extension for independent review.** This paper argument starts from [the unit interval theorem](UnitInterval.md) and uses an explicit disk parametrization. The kernel comparison, the adelic interpretation and the unrestricted convergence claim below have not been formalized. [ChebPotTests](../Lean/ChebPotTests.lean) verifies a related implication from a truncated potential comparison for a smoothed orbit. It does not construct harmonic measure.
+**Verification update.** [SweepLimit.global_orbits](../Lean/SweepLimit.lean) now proves the archimedean assertion for the explicit disk formula below, starting from [the unit interval theorem](UnitInterval.md). [SweepDisk](../Lean/SweepDisk.lean) constructs each probability and verifies the singular one-point identity at distinct points. [SweepPair](../Lean/SweepPair.lean) works with a finite row before taking limits, so it avoids a measurable selection on the sphere. The compactification argument written below is an alternative paper proof. Identification with conventional adelic metrics, realization of an approximating sequence and the finite-place conclusion are outside the checked result.
 
 ## The proposed assertion
 

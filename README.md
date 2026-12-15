@@ -13,7 +13,15 @@ For $f=\Re F$ on $[0,1]$ with $F$ entire, write $D(f)=\sup_P -\log\|e^{-d f}P\|_
 * [ChebLimit](Lean/ChebLimit.lean) proves convergence of every sequence of distinct normalized irreducibles with all conjugates in the interval and $\log A/d$ plus the orbit average of $f$ tending to $D(f)$, where $A$ is the leading coefficient. [ChebDiscriminant](Lean/ChebDiscriminant.lean) and [ChebFixedLimit](Lean/ChebFixedLimit.lean) give the associated log discriminant and resultant limits.
 * [ChebResponse](Lean/ChebResponse.lean) gives the directional derivative for continuous perturbations. [ChebUniform](Lean/ChebUniform.lean) proves uniform first variation and a Fréchet derivative for linear parametrizations with relatively compact directions on the interval.
 
-The algebraic sequence limits are implications. Existence of such sequences uses an [external approximation argument](Manuscripts/UnitInterval.md#6-actual-orbit-limits-and-where-existence-enters). The [unrestricted orbit argument](Manuscripts/UnitSweep.md) remains a paper proof.
+The algebraic sequence limits are implications. Existence of such sequences uses an [external approximation argument](Manuscripts/UnitInterval.md#6-actual-orbit-limits-and-where-existence-enters). The finite-place part of the [unrestricted orbit argument](Manuscripts/UnitSweep.md) remains a paper proof.
+
+## Complex conjugates without a location hypothesis
+
+Write $G(J(u))=-\log|u|$ for $0<|u|\le 1$, where $J(u)=(1+u)^2/(4u)$. Let $\beta_z$ be the real probability obtained from uniform circle measure by the disk map at $u$ followed by $J$. Write $H_R=(\log A+\sum_z G(z))/d$ for a positive-leading irreducible with leading coefficient $A$, degree $d>0$ and roots $z$. Its score is $h_f(R)=H_R+d^{-1}\sum_z\int f\,d\beta_z$.
+
+* [SweepLimit.global_orbits](Lean/SweepLimit.lean) proves weak convergence of the original **complex** root probabilities for every injective sequence with $h_f(R)\to D(f)$. The Green and usual absolute logarithmic heights tend to the same allowance. The log absolute discriminant divided by $d^2$ tends to zero. A two-sequence theorem controls resultants. [SweepLimit.certificate](Lean/SweepLimit.lean) excludes every nondivisor of a single witness below any fixed subthreshold level.
+* [SweepPair.finite](Lean/SweepPair.lean) retains a positive product of mean disk defects in the two-orbit comparison. [SweepTransport](Lean/SweepTransport.lean) converts vanishing defect into control of the original roots. [SweepExceptional](Lean/SweepExceptional.lean) proves simultaneous degree and slack bounds for exceptional orbits with arbitrary complex roots.
+* [RadialRepair.feasible](Lean/RadialRepair.lean) constructs an interval probability satisfying every integer-polynomial test, including the self test, by contracting each inverse coordinate by $0<r<1$. The increase in allowance is $(\log 4-2\log(1-r))/d-\log r$. [RadialField](Lean/RadialField.lean) controls the effect on any Lipschitz field.
 
 ## Trace minimum
 
