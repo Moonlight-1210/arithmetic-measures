@@ -1,6 +1,6 @@
 # Verification record
 
-Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **155 modules and 553 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
+Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **172 modules and 607 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
 
 Rebuild with the instructions in [README](README.md). Hashes cover the exact checked source bytes, including line endings.
 
@@ -418,6 +418,42 @@ SHA-256 `594017d7d18293419da592e7aaab8b169eac421347452f532cbfd07b76d6afd2`
 
 `LogKernel.word_estimate`, `LogKernel.tests_of_weak`, `LogKernel.same_limit`, `LogKernel.diffuse_limit`
 
+### [HatBase.lean](Lean/HatBase.lean)
+
+SHA-256 `89e08588f865df61505c772c599c1473aa93b6ff4af82ef66c52c2a6de52b05a`
+
+Definitions only. No explicit axiom report.
+
+### [HatExpansion.lean](Lean/HatExpansion.lean)
+
+SHA-256 `5e6a95ed15d5d892dc23f1d61ef6e864b904ac8b305a66b08794d55cc407890d`
+
+`HatSeries.energy_series`, `HatSeries.gap_series`, `HatSeries.expansion`
+
+### [HatField.lean](Lean/HatField.lean)
+
+SHA-256 `60cb0017658036c0424f5b9c3970dff0cf7991a683312a0521173a7812f53593`
+
+`HatField.unit`, `HatField.lipschitz`, `HatField.bound`
+
+### [HatPositive.lean](Lean/HatPositive.lean)
+
+SHA-256 `5d6e04641000087a6b1c0e078a93fe0297c9864203c85f88408329ac6b4625e7`
+
+`HatPositive.recursion`, `HatPositive.diff_succ`, `HatPositive.nonneg`, `HatPositive.one`
+
+### [HatSeries.lean](Lean/HatSeries.lean)
+
+SHA-256 `8cccad9c856be2865f4537947d8d9550a2282fa1703912f2b4415c2becee2b87`
+
+`HatSeries.first`, `HatSeries.cdf`
+
+### [HatTest.lean](Lean/HatTest.lean)
+
+SHA-256 `7858cfb4a8dca55c27a8d564d3e56eb49d585811fbf60c3e6121f982efe38856`
+
+`HatTest.identity`, `HatTest.cdf_int`, `HatTest.bound`
+
 ### [IntervalRigidity.lean](Lean/IntervalRigidity.lean)
 
 SHA-256 `6fba4d88e4911b8e666532aa89c712187e0d130a1673cd3be4f28a0ac8397416`
@@ -454,6 +490,18 @@ SHA-256 `9a7de518b16394e0494259d3b20aec9a345d3a42b888002fcc560028f3aaf189`
 
 `RadialBase.probability`, `RadialBase.support`
 
+### [RadialCross.lean](Lean/RadialCross.lean)
+
+SHA-256 `09e76066986b2925134f8ede0baf239a45c05eaffc45e4719792e668272ce622`
+
+`RadialCross.midpoint_clip`, `RadialCross.remove`, `RadialCross.cross`
+
+### [RadialEnergy.lean](Lean/RadialEnergy.lean)
+
+SHA-256 `c24d6f82ed8a05be42cb688d3c4a7b929d18e6cbff16bb0b9bc2a9e64c1c443b`
+
+`RadialEnergy.finite`, `RadialEnergy.gain_exact`, `RadialEnergy.gain`
+
 ### [RadialExact.lean](Lean/RadialExact.lean)
 
 SHA-256 `739316264390f76046a03d33ee91be3ea214952ac444a574d6193ec7f8a45d9c`
@@ -466,17 +514,59 @@ SHA-256 `61cdb2f6e73d6531d576375f39a230766ff869c9086955e87075471f6e4fda4f`
 
 `RadialField.square`, `RadialField.mean`, `RadialField.lipschitz`, `RadialField.bound`
 
+### [RadialHeights.lean](Lean/RadialHeights.lean)
+
+SHA-256 `f8f891112ad07871e50d9b2f06ad6ee0d22ec819bfcfe12dff4ac0c0354b6478`
+
+`RadialHeights.positive_control`, `RadialHeights.height_diff`, `RadialHeights.uniform`, `RadialHeights.bound`
+
 ### [RadialKernel.lean](Lean/RadialKernel.lean)
 
 SHA-256 `7e5669543feb9842c54c4c20ded739455ff93326b0658b1eabfb09c292eca65a`
 
 `RadialKernel.bound`
 
+### [RadialObjective.lean](Lean/RadialObjective.lean)
+
+SHA-256 `466c4283c950ec56c35f6be061eb8aba71aac4a05e35c6619598340e867ca979`
+
+`RadialObjective.control`, `RadialObjective.lower_bound`, `RadialObjective.fixed`
+
+### [RadialPair.lean](Lean/RadialPair.lean)
+
+SHA-256 `9457682429db7306882a27dad0421bbd49bb46a81282902e8204495c490b8d79`
+
+`RadialBase.pair_exact`, `RadialBase.pair`
+
+### [RadialRate.lean](Lean/RadialRate.lean)
+
+SHA-256 `5d9cdca28058034993413504093e6843786256e94ef945c7f3d23f762c215d18`
+
+`RadialRate.approx`, `RadialRate.finite`, `RadialRate.cross`, `RadialRate.fixed`
+
 ### [RadialRepair.lean](Lean/RadialRepair.lean)
 
 SHA-256 `1979aacade0fa3c52461e31dd2aa70221cb5726a9ea435647ad8c80e64e08edb`
 
 `RadialRepair.all_tests`, `RadialRepair.factor_test`, `RadialRepair.potential`, `RadialRepair.feasible`
+
+### [RadialScale.lean](Lean/RadialScale.lean)
+
+SHA-256 `8daaff1f0d9edb4ac6c81053f050b03761689ab6aa1281e080a4fca790b1abd2`
+
+`RadialScale.budget`, `RadialScale.tendsto_zero`, `RadialScale.tendsto_zero_nat`
+
+### [RadialTransport.lean](Lean/RadialTransport.lean)
+
+SHA-256 `cc0db69f98a323f578f038e1c1413a549221684532bead2c91d8de1392ced409`
+
+`RadialTransport.swept`, `RadialTransport.radial`, `RadialTransport.bound`
+
+### [RadialUniform.lean](Lean/RadialUniform.lean)
+
+SHA-256 `6235d87b1c84ac0c70f8a5a0a25dc4b5c5d0154809308e75bfe9d9fb8f19a9b2`
+
+`RadialUniform.integral_gap`, `RadialUniform.finite`
 
 ### [RootSplit.lean](Lean/RootSplit.lean)
 
@@ -580,6 +670,12 @@ SHA-256 `a9e0430e42d32f6a3449edc10ed1c99db29270f967e825abbfd328bcf753e654`
 
 `SweepBase.max_log`, `SweepBase.defect_le_G`
 
+### [SweepClassical.lean](Lean/SweepClassical.lean)
+
+SHA-256 `90da44d5f4eaf61230c2b71d021abba3f796264b14c69cc994bdbfaa38ff5859`
+
+`SweepClassical.exp_G`, `SweepClassical.continuous_G`, `SweepClassical.formula`, `SweepClassical.restriction`, `SweepClassical.eventual`, `SweepClassical.global_orbits`, `SweepClassical.resultants`
+
 ### [SweepConjugates.lean](Lean/SweepConjugates.lean)
 
 SHA-256 `25c08bc65782f17e8c1adfcecb195f597ed624b62c72941808e88202d60e3a79`
@@ -609,6 +705,12 @@ SHA-256 `e7afdaa40c2faff6aa806311efc632fddb059bf8739f978a3d67b0292fff5cba`
 SHA-256 `7bd693a371ba23601e8f565e7c1ecec0508adca5c9cc71dd19dccf829fbad696`
 
 `SweepExceptional.coefficient`, `SweepExceptional.finite_budget`, `SweepExceptional.slack_bound`, `SweepExceptional.active`, `SweepExceptional.total_slack`, `SweepExceptional.estimates`
+
+### [SweepFixed.lean](Lean/SweepFixed.lean)
+
+SHA-256 `15f928d95e7045c9552e691d54caeffaa7460d31f7e4971f07fa76bce7587e14`
+
+`SweepFixed.finite`, `SweepFixed.radial`, `SweepFixed.repaired`, `SweepFixed.limit`, `SweepFixed.low`
 
 ### [SweepForced.lean](Lean/SweepForced.lean)
 

@@ -23,6 +23,8 @@ Write $G(J(u))=-\log|u|$ for $0<|u|\le 1$, where $J(u)=(1+u)^2/(4u)$. Let $\beta
 * [SweepPair.finite](Lean/SweepPair.lean) retains a positive product of mean disk defects in the two-orbit comparison. [SweepTransport](Lean/SweepTransport.lean) converts vanishing defect into control of the original roots. [SweepExceptional](Lean/SweepExceptional.lean) proves simultaneous degree and slack bounds for exceptional orbits with arbitrary complex roots.
 * [RadialRepair.feasible](Lean/RadialRepair.lean) constructs an interval probability satisfying every integer-polynomial test, including the self test, by contracting each inverse coordinate by $0<r<1$. The increase in allowance is $(\log 4-2\log(1-r))/d-\log r$. [RadialField](Lean/RadialField.lean) controls the effect on any Lipschitz field.
 
+**[Finite degree estimates](Manuscripts/FiniteSweep.md).** Set $b_C(d)=(C+4+4\log(d+1))/d$. [RadialRate](Lean/RadialRate.lean) proves $D(f)\le h_f(R)+b_C(d)$. If the right side is at most $D(f)+\delta$ for sufficiently small positive $\delta$, the normalized log discriminant plus one eighth of the squared mean disk defect is at most $A/\log\log(1/\delta)$. [RadialUniform](Lean/RadialUniform.lean) gives a uniform bounded Lipschitz estimate for the original roots. [RadialHeights](Lean/RadialHeights.lean) gives finite errors for both heights. The constants depend on the field and have not been evaluated.
+
 ## Trace minimum
 
 Write $D$ for the supremum of constants $b$ in finite inequalities
@@ -52,9 +54,10 @@ with positive weights and nonzero integer polynomials. At zeros the inequality i
 |---|---|
 | [Quantitative rigidity at the Schur–Siegel–Smyth trace minimum](TraceRigidity.pdf) · [TeX](Manuscripts/TraceRigidity.tex) | Trace, stability, exceptional polynomials and conjugate statistics |
 | [Exposed faces of measures under logarithmic constraints](AnalyticFaces.pdf) · [TeX](Manuscripts/AnalyticFaces.tex) | Analytic fields, finite active constraints and limiting dual configurations |
-| [A variational approach to weighted integer Chebyshev polynomials](ChebyshevRigidity.pdf) · [TeX](Manuscripts/ChebyshevRigidity.tex) | Weighted duality and candidate quantitative equidistribution estimates over the complex and finite places. For updated scope see the two notes below. |
+| [A variational approach to weighted integer Chebyshev polynomials](ChebyshevRigidity.pdf) · [TeX](Manuscripts/ChebyshevRigidity.tex) | Weighted duality and candidate quantitative equidistribution estimates over the complex and finite places. For updated scope see the notes below. |
 | [Rigidity at the weighted integer Chebyshev threshold](Manuscripts/UnitInterval.md) | Unit interval proofs, formal coverage and comparison with the literature |
-| [A direct kernel argument for unrestricted orbits](Manuscripts/UnitSweep.md) | Proposed extension using explicit Poisson kernels, outside Lean |
+| [A direct kernel argument for unrestricted orbits](Manuscripts/UnitSweep.md) | Alternative compactification proof and a proposed finite-place extension |
+| [Finite orbit estimates at the weighted integer Chebyshev threshold](Manuscripts/FiniteSweep.md) | Radial repair, finite energy bounds, transport and moving exceptional lists |
 | [Arithmetic moment bodies and extremal Frobenius distributions](Manuscripts/GeneralRigidity.md) | Further applications in prose |
 
 ## Reproducing the checks
