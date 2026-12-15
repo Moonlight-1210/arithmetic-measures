@@ -1,6 +1,6 @@
 # Verification record
 
-Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **228 modules and 825 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
+Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **250 modules and 917 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
 
 Rebuild with the instructions in [README](README.md). Hashes cover the exact checked source bytes, including line endings.
 
@@ -412,6 +412,60 @@ SHA-256 `98d3fbc5e58124c4d96749b37713ab62b52850136228a91290967a5947476032`
 
 `CompactLog.shifted`
 
+### [CubicDisk.lean](Lean/CubicDisk.lean)
+
+SHA-256 `86b73ebe524069235359fb3baac5aff6b4b3aac070f624ddc61a6469220b11ac`
+
+`CubicDisk.real`, `CubicDisk.lt`, `CubicDisk.unique`, `CubicDisk.conjugate`, `CubicDisk.radial`, `CubicDisk.bounds`
+
+### [CubicHeight.lean](Lean/CubicHeight.lean)
+
+SHA-256 `46c290efee89f879ba8931746b6be13ff7e4dcc762f39af3ac7f52af6aa6f030`
+
+`CubicHeight.upper`, `CubicHeight.strict`
+
+### [CubicKernel.lean](Lean/CubicKernel.lean)
+
+SHA-256 `4f8430435f5f85107e8a05714c1573ab1082c1e9772c61b7d9332cb0c3a51949`
+
+`CubicKernel.off`, `CubicKernel.point`, `CubicKernel.polynomial`, `CubicKernel.mixed`, `CubicKernel.formula`
+
+### [CubicMain.lean](Lean/CubicMain.lean)
+
+SHA-256 `e2540ab92aec54e7e3ae766cac327f07379ee4993f31b88f3edc3af23b44be94`
+
+`CubicMain.criterion`, `CubicMain.threshold`, `CubicMain.small`, `CubicMain.minimal`, `CubicMain.negative`, `CubicMain.witness`
+
+### [CubicPairs.lean](Lean/CubicPairs.lean)
+
+SHA-256 `b5c4bbd801169b5354110a6ee943fed883f30a624603f625ba0f0275c6934a37`
+
+`CubicPairs.symm`, `CubicPairs.reflect`, `CubicPairs.product`, `CubicPairs.diagonal`, `CubicPairs.upper`
+
+### [CubicQuadratic.lean](Lean/CubicQuadratic.lean)
+
+SHA-256 `703e780fae4efb7816bf542c335a3e95c4de3032a475225e0a169f9fcdb7e465`
+
+`CubicQuadratic.reduction`, `CubicQuadratic.identity`, `CubicQuadratic.strong`, `CubicQuadratic.positive`, `CubicQuadratic.nonneg`
+
+### [CubicReal.lean](Lean/CubicReal.lean)
+
+SHA-256 `e7d7f8cdca5471cb623f619a6a9d31cb7dec1b3185b85c1f8e84473689c81c7b`
+
+`CubicReal.not_low`, `CubicReal.line`, `CubicReal.endpoint`, `CubicReal.point`, `CubicReal.nonneg`
+
+### [CubicRoots.lean](Lean/CubicRoots.lean)
+
+SHA-256 `e8a025d024f6a20df6adc07b10865b3d09ebc836c75f4ef45e247b4d34489307`
+
+`CubicRoots.roots`, `CubicRoots.avoid`, `CubicRoots.degree`, `CubicRoots.lead`, `CubicRoots.factor`
+
+### [CubicSplit.lean](Lean/CubicSplit.lean)
+
+SHA-256 `30245d6a7740078887158aefbf03c4d8537c0716f60f19d97e3250a0d48c08d8`
+
+`CubicSplit.conjugate`, `CubicSplit.cases`, `CubicSplit.discr`
+
 ### [DualLimits.lean](Lean/DualLimits.lean)
 
 SHA-256 `594017d7d18293419da592e7aaab8b169eac421347452f532cbfd07b76d6afd2`
@@ -490,6 +544,18 @@ SHA-256 `52c21ec5c82252d96d1d747fd1498e1a87b5945d952020e83b2dcc8eb7320edf`
 
 `LocalClusters.counting`, `LocalClusters.overlap`, `LocalClusters.tiers`, `LocalClusters.bound`, `LocalClusters.tree`
 
+### [LocalConverse.lean](Lean/LocalConverse.lean)
+
+SHA-256 `da6c0c8528734b7cd5570ac4f72a3ce05ee986feb83b7a4fae6dc2e57b788aae`
+
+`LocalConverse.feasible`, `LocalConverse.feasible_iff`, `LocalConverse.bound`, `LocalConverse.bounded`, `LocalConverse.entire_iff`, `LocalConverse.poly_iff`
+
+### [LocalCountFour.lean](Lean/LocalCountFour.lean)
+
+SHA-256 `3ba7ce960b93b2d88f13c766647855bbe5549e7c16460583896655d164fae1b5`
+
+`LocalCountFour.point`, `LocalCountFour.local_bound`, `LocalCountFour.bound`, `LocalCountFour.upper`, `LocalCountFour.gap`, `LocalCountFour.cover`
+
 ### [LocalCountTwo.lean](Lean/LocalCountTwo.lean)
 
 SHA-256 `51d859a431db9aa4e98e8c81f0457068a2057a563dc211a311583895332896f3`
@@ -520,11 +586,23 @@ SHA-256 `9158ecda08859794b8cf2d0ca7d83b8ace4ecd06b4123c1017c003345318d86a`
 
 `LocalDiscrete.exact_power`, `LocalDiscrete.finite`, `LocalDiscrete.bound`, `LocalDiscrete.root`, `LocalDiscrete.inverse`, `LocalDiscrete.difference`
 
+### [LocalDualTest.lean](Lean/LocalDualTest.lean)
+
+SHA-256 `fbea1cd91eca16a4a2d4ab71a09cb9de19f6d6bc1fa8cf6f0408be844eb178e6`
+
+`LocalDualTest.majorant`, `LocalDualTest.bound`
+
 ### [LocalEnergy.lean](Lean/LocalEnergy.lean)
 
 SHA-256 `920ee4d2952af0d1097ddb28f14dec95827506a1e573cc1e0954bc84dad6ad94`
 
 `LocalEnergy.exact_cost`, `LocalEnergy.square`, `LocalEnergy.excess`, `LocalEnergy.upper`
+
+### [LocalExpose.lean](Lean/LocalExpose.lean)
+
+SHA-256 `43385976a81bc017543686c3b44e733c16bc382c17bcc1ec9e1ab27420aff27f`
+
+`LocalExpose.approx`, `LocalExpose.test`, `LocalExpose.poly`, `LocalExpose.lower`
 
 ### [LocalFactor.lean](Lean/LocalFactor.lean)
 
@@ -586,6 +664,12 @@ SHA-256 `58bfc25b800e60d46b1ca9e790e180a4f55598ba2c618d6d2bf53aecf6a09e09`
 
 `LocalLift.factor`, `LocalLift.root`
 
+### [LocalLiftMixed.lean](Lean/LocalLiftMixed.lean)
+
+SHA-256 `be080bd5363384d6fd671b3f90ea240a8fa86639a2b412e03729b840bc705297`
+
+`LocalLiftMixed.positive_of_next`, `LocalLiftMixed.positive`, `LocalLiftMixed.explicit`, `LocalLiftMixed.window`
+
 ### [LocalLiftNorm.lean](Lean/LocalLiftNorm.lean)
 
 SHA-256 `e9f95c32657cab85ffe9535a50b4e577e67fd7f1e7c156220f5ac9058bd205ea`
@@ -640,6 +724,12 @@ SHA-256 `e98cad0aa8858f1baf5a4191bba940ad8683f1656fba3ca8f888de8da9dca149`
 
 `LocalPenalty.individual`, `LocalPenalty.penalty`, `LocalPenalty.logarithmic`
 
+### [LocalPenaltyFour.lean](Lean/LocalPenaltyFour.lean)
+
+SHA-256 `7fda322ec34d1959bf0c458a1b15367bc017436fb3fe466baf9d37d0eff3685d`
+
+`LocalPenaltyFour.simultaneous`, `LocalPenaltyFour.penalty`, `LocalPenaltyFour.logarithmic`
+
 ### [LocalPlaces.lean](Lean/LocalPlaces.lean)
 
 SHA-256 `69e0d27e7ba897808a22a678f36be7e309401db06e41bc7db4c432d48e28f4e6`
@@ -652,17 +742,47 @@ SHA-256 `53bdb20afe1913b887634f73c487da49705951ffecf8e664bbb456a8c701a0f5`
 
 `LocalPolyRate.point`, `LocalPolyRate.total`, `LocalPolyRate.average`, `LocalPolyRate.average_eval`
 
+### [LocalPower.lean](Lean/LocalPower.lean)
+
+SHA-256 `130cf5b6ed3f3f8722e0fc07f8b554a73f8a14b2b7853904c40540d35160a753`
+
+`LocalPower.relax`, `LocalPower.power`, `LocalPower.bound`
+
 ### [LocalProfile.lean](Lean/LocalProfile.lean)
 
 SHA-256 `1ae9824caedae0d7eeef8b0ddb11e343a249be119fef830112918082aeb6b93a`
 
 `LocalProfile.continuous_extend`, `LocalProfile.at_one`, `LocalProfile.at_chord`
 
+### [LocalRational.lean](Lean/LocalRational.lean)
+
+SHA-256 `ded61cb56336117da1c4fb837451d49f6c530b72cfacdfb80dfb67df6f65d1c2`
+
+`LocalRational.approx`, `LocalRational.integral_le`, `LocalRational.compare`, `LocalRational.real`
+
+### [LocalReconstruction.lean](Lean/LocalReconstruction.lean)
+
+SHA-256 `d9492b7812cdf52b596b4d2b9ad85f07f483fe6e90c5fa93aa35ac461a0fac53`
+
+`LocalReconstruction.real`, `LocalReconstruction.rational`, `LocalReconstruction.recovered`, `LocalReconstruction.separation`, `LocalReconstruction.orbit`
+
+### [LocalRemove.lean](Lean/LocalRemove.lean)
+
+SHA-256 `fa11290482093360917a9055419377959f491998a6163ace5a9cdda33c272245`
+
+`LocalRemove.continuous_test`, `LocalRemove.test`
+
 ### [LocalResidue.lean](Lean/LocalResidue.lean)
 
 SHA-256 `6b6c67ff5c77dad9a476a8dd031ee135fd82f6f7258033eb176ef9b0b49c7d53`
 
 `LocalResidue.close`, `LocalResidue.disjoint`, `LocalResidue.size`, `LocalResidue.count`, `LocalResidue.diam`
+
+### [LocalResidueDegree.lean](Lean/LocalResidueDegree.lean)
+
+SHA-256 `c8cf48adf18242bf996bc61815e1644a9ed1d8af415a2aa48fc10049a44467cf`
+
+`LocalResidueDegree.small_le`, `LocalResidueDegree.small`, `LocalResidueDegree.normalized`, `LocalResidueDegree.finite_field`
 
 ### [LocalResultant.lean](Lean/LocalResultant.lean)
 
@@ -687,6 +807,18 @@ SHA-256 `10dee146f6ed1d8a40f3f1eed206bad27e3c84a549ab80fc9926b8ca2dd3a83b`
 SHA-256 `fe55a0a1b668c18b95bd1ed1a7bf773afe702153ab18b038c6414c31b469df93`
 
 `LocalScreen.avoid`, `LocalScreen.reduction`
+
+### [LocalSieve.lean](Lean/LocalSieve.lean)
+
+SHA-256 `f8738a1dd205c5d2f1869d7ca407ac27e73a1e529d305d7a0d92e41e46cb4a0e`
+
+`LocalSieve.local_bound`, `LocalSieve.certificate`, `LocalSieve.joint`, `LocalSieve.prescribe`
+
+### [LocalSieveRate.lean](Lean/LocalSieveRate.lean)
+
+SHA-256 `edb513970eabac723472cc3e65c7fa73b1b300abff4374d873cd26e47b7791ca`
+
+`LocalSieveRate.cost`, `LocalSieveRate.narrow`, `LocalSieveRate.rates`
 
 ### [LocalUnits.lean](Lean/LocalUnits.lean)
 

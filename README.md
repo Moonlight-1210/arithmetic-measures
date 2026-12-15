@@ -31,6 +31,10 @@ Write $G(J(u))=-\log|u|$ for $0<|u|\le 1$, where $J(u)=(1+u)^2/(4u)$. Let $\beta
 
 **[The cost of local roots](Manuscripts/LocalPenalty.md).** In the unweighted case [LocalPenalty](Lean/LocalPenalty.lean) bounds the number of roots in $\mathbf Q_2$ by $O(\log(d+2))$ when $H_R\le D(0)+\log(d+2)/d$. In a narrower window, [a single linear or quadratic factor at 2](Lean/LocalForce.lean) gives $\log|\operatorname{disc} R|\le2d\log d+O(d)$. [LocalBump](Lean/LocalBump.lean) constructs polynomial fields forcing a chosen irreducible with one interval root to be exceptional.
 
+**[Prescribing local degrees](Manuscripts/PrescribedPlaces.md).** For the zero field [LocalPenaltyFour](Lean/LocalPenaltyFour.lean) strengthens the count to all roots of degree at most two over $\mathbf Q_2$. Given any finite set of primes and degree cutoff, [LocalSieveRate](Lean/LocalSieveRate.lean) constructs a single polynomial field giving a logarithmic bound for the selected root counts and the total complex disk defect.
+
+**[Which orbits can become exceptional?](Manuscripts/CubicFamily.md)** [LocalReconstruction](Lean/LocalReconstruction.lean) recovers the feasible pairs from the values on rational polynomial fields. For an orbit disjoint from the interval [CubicMain](Lean/CubicMain.lean) gives an exact sign test, proves that the least possible degree is three and verifies the example $83X^3+199X^2-274X+77$ of discriminant $-23$. The [infinite families and signature classification](Manuscripts/Signature.md) are paper arguments.
+
 ## Trace minimum
 
 Write $D$ for the supremum of constants $b$ in finite inequalities
@@ -67,6 +71,9 @@ with positive weights and nonzero integer polynomials. At zeros the inequality i
 | [Discriminant savings in the self test](Manuscripts/SelfTest.md) | Adaptive radius, single-logarithm estimate and an exact unit condition |
 | [Simultaneous finite-place bounds](Manuscripts/FinitePlaces.md) | Chordal profiles, the Gauss limit and partial splitting |
 | [A linear cost for local roots](Manuscripts/LocalPenalty.md) | Binary factor tests, height gaps and polynomial fields |
+| [Prescribing a finite set of places](Manuscripts/PrescribedPlaces.md) | Degree cutoffs and simultaneous finite and complex estimates |
+| [Exposing polynomials with no interval conjugates](Manuscripts/CubicFamily.md) | Sign criterion, sharp minimal degree and fixed-discriminant families |
+| [Real roots and a lower bound](Manuscripts/Signature.md) | Classification by the number of real roots on a unimodular orbit |
 | [Arithmetic moment bodies and extremal Frobenius distributions](Manuscripts/GeneralRigidity.md) | Further applications in prose |
 
 ## Reproducing the checks
