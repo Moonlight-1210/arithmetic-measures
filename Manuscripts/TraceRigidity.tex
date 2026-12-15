@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{7}{5}
+\DeclareMathSizes{10}{10}{7}{5}
+\pagestyle{empty}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-12pt plus -3pt minus -2pt}{5pt}{\normalfont\bfseries\fontsize{13}{15}\selectfont}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-10pt}{3pt}{\normalfont\bfseries}}
+\makeatother
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.05em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.035}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\AtBeginDocument{\DeclareFontFamily{U}{msb}{}\DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}}
+\begin{document}
+\begin{center}
+{\bfseries\fontsize{17}{21}\selectfont Quantitative rigidity at the\\[3pt] Schur--Siegel--Smyth trace minimum\par}
+\vspace{7pt}
+{\small Research manuscript for independent review \enspace / \enspace 15 December 2026}
+\end{center}
+\begin{abstract}
+\noindent
+We give a candidate proof of Conjectures 9.1 and 9.2 of Orloski and Talebizadeh Sardari. It would show that the arithmetic probability measure attaining the smallest limiting normalized trace of totally positive algebraic integers is unique and has logarithmic energy zero. More generally, the logarithmic energy of any arithmetic probability with mean at most $\lambda+\delta$ is bounded above by $O(1/\log\log(1/\delta))$. The constants are uniform in the support. The argument treats auxiliary polynomials with arbitrary complex roots. Its key estimates apply to finite dual inequalities. A Poisson integral bounds the change in mutual energy when circles replace algebraic roots. Resultants then control both the small coefficients and the number of larger coefficients. A degree bound for a rational derivative completes the argument. Applications include a quantitative estimate for actual conjugate distributions and a summability bound for polynomials below the limiting trace.
+
+\end{abstract}
+
+\section*{1. Statement}
+
+Write $\lambda$ for the smallest limiting value of $\operatorname{Tr}(\alpha)/\deg(\alpha)$ over totally positive algebraic integers. A probability $\mu$ on $[0,\infty)$ with finite first moment is \textbf{arithmetic} if
+\[
+ \int\log|P(x)|\,d\mu(x)\ge0\qquad (0\ne P\in\mathbb{Z}[X]).
+\]
+We use the positive logarithm convention
+\[
+ U_\eta(z)=\int\log|z-w|\,d\eta(w),\qquad
+ I(\eta,\sigma)=\int U_\eta\,d\sigma,\qquad I(\eta)=I(\eta,\eta).
+\]
+
+\textbf{Theorem 1.} There are absolute constants $C,\delta_0>0$ such that, whenever $0<\delta\le\delta_0$ and $\mu$ is arithmetic with $\int x\,d\mu\le\lambda+\delta$, one has
+\[
+ I(\mu)\le\frac{C}{\log\log(1/\delta)}.
+\]
+If $I(\mu)=-\infty$ the upper estimate is automatic. No uniform bound on the diameter of the support is assumed.
+
+\textbf{Corollary 2.} There is a unique arithmetic probability measure $\mu$ of finite first moment on $[0,\infty)$ satisfying $\int x\,d\mu=\lambda$. It has compact support and $I(\mu)=0$.
+
+For compactly supported probabilities the two assertions of Corollary 2 are precisely \href{https://arxiv.org/pdf/2304.10021}{Orloski--Talebizadeh Sardari, Conjectures 9.1 and 9.2, pp. 38--39}. The finite optimizations in \href{https://arxiv.org/pdf/2304.10021}{Orloski--Talebizadeh Sardari, Theorem 1.5} and \href{https://arxiv.org/pdf/2401.03252}{Orloski--Talebizadeh Sardari--Smith, Theorem 1.1} provide related results for finite constraints. The present argument addresses the full arithmetic constraint set. It gives no numerical improvement for $\lambda$.
+
+We use two results from A. Smith, \href{https://arxiv.org/pdf/2111.12660}{Algebraic integers with conjugates in a prescribed distribution}, \emph{Annals of Mathematics} 200 (2024), 71--122, \href{https://doi.org/10.4007/annals.2024.200.1.2}{DOI}.
+
+
+His Theorem 5.11 with Example 5.9 gives the existence of a compactly supported arithmetic minimizer and a sequence of inequalities
+\[
+ F_n(x):=\lambda_n+\sum_P a_{n,P}\log|P(x)|\le x\quad (x>0),\qquad
+ a_{n,P}\ge0,\qquad\lambda_n\longrightarrow\lambda. \tag{1}
+\]
+  Each sum is finite. For existence, see also the start of the proof of Smith's Proposition 5.13. Factor the polynomials and remove constant factors of absolute value at least one. Thus throughout $P$ denotes a primitive irreducible of positive degree in $\mathbb{Z}[X]$ with positive leading coefficient $\ell_P$. Each polynomial has distinct roots and different polynomials have disjoint sets of roots. Write $d_P=\deg P$. Terms of zero coefficient are omitted.
+
+Smith's Proposition 5.7 gives $I(\mu)\ge0$ for compactly supported arithmetic probabilities. Smith uses the opposite sign convention. In particular such probabilities have no atoms.
+
+For positive finite measures of finite logarithmic moment and finite energy we use
+\[
+ I(\eta-\sigma)\le0\quad\text{if }\|\eta\|=\|\sigma\|,
+ \qquad I(\eta-\sigma)=0\ \Longleftrightarrow\ \eta=\sigma. \tag{2}
+\]
+Here $\|\eta\|$ denotes total mass. One proof sends the plane to the unit sphere by inverse stereographic projection. Logarithms of chord lengths differ from planar logarithms by a constant and two one-variable terms, which cancel for equal masses. The one-variable terms are bounded in modulus by a constant times $1+\log^+|z|$, so compactness is unnecessary. For points $u,v$ on the sphere,
+\[
+ \log|u-v|=\tfrac12\log 2+\tfrac12\log(1-u\cdot v).
+\]
+Replace $u\cdot v$ by $r u\cdot v$ for $0<r<1$. The integral of the resulting kernel against the signed difference squared is
+\[
+ -\tfrac12\sum_{k\ge1}\frac{r^k}{k}
+ \left\|\int u^{\otimes k}\,d(\eta-\sigma)(u)\right\|^2.
+\]
+The self integrals have finite limits by bounded convergence on $u\cdot v\le0$ and monotone convergence on $u\cdot v>0$. Cauchy--Schwarz applied to the tensor sums gives a finite limit also for the mutual integral. Equality implies vanishing of all polynomial moments, including the constant by the mass assumption. Polynomial approximation on the sphere gives equality of measures.
+
+\section*{2. Uniform control of the dual inequalities}
+
+Put $L(z)=\log^+|z|$ with $L(0)=0$ and $\log M(P)=\log\ell_P+\sum_{P(\alpha)=0}L(\alpha)$. The potential of the arcsine probability of $[0,8]$ is continuous, at least $\log2$ everywhere, and equals $L(z)+o(1)$ at infinity. These facts also follow by substituting $x=4+4\cos t$ and applying the circle mean formula for a linear factor. By the uniform positive lower bound on compact sets and the asymptotic at infinity, this potential dominates $c(1+L(z))$ for some absolute $c>0$. Integrate (1) against this probability. Since $\lambda_n$ is bounded, there is a fixed constant $C_0$ with
+\[
+ \sum_P a_{n,P}(d_P+\log M(P))\le C_0. \tag{3}
+\]
+In particular $F_n(x)\le C_1(1+\log(1+x))$ for all $x\ge0$, by $|x-\alpha|\le(1+x)\max(1,|\alpha|)$. The inequalities at $x=0$ follow by one-sided limits.
+
+Let $T\ge2$ be a large parameter and take $0<\delta\le e^{-4T^2}$. Suppose $\mu$ is arithmetic and its mean is at most $\lambda+\delta$. Select \textbf{one} inequality (1) with $\lambda_n\ge\lambda-\delta$. Suppress $n$ on $F_n,a_{n,P}$ but retain it on $\lambda_n$. Define $\Delta(x)=x-F(x)$ and $\epsilon=\int x\,d\mu-\lambda_n$. By arithmeticity,
+\[
+ \int\Delta\,d\mu+\sum_P a_P\int\log|P|\,d\mu=\epsilon\le 2\delta, \tag{4}
+\]
+and every term on the left is nonnegative. We may assume
+\[
+ E:=I(\mu)\ge 1/\log T, \tag{5}
+\]
+since otherwise the desired estimate $I(\mu)\ll1/\log T$ holds immediately. The positive part of the energy is bounded above by $2\int x\,d\mu\le 2(\lambda+1)$, since $\log^+|x-y|\le x+y$ on the nonnegative half-line. The negative part is therefore at most $2(\lambda+1)$ too. In particular $\mu$ is atomless. All implicit constants below are independent of $T,\delta,\mu$ and of the choice of (1).
+
+\section*{3. A Poisson estimate}
+
+We claim that for every $x=s^2\ge0$ and $0<y\le1$,
+\[
+ \lambda_n+\sum_P a_P\!\left(\log\ell_P+
+   \sum_{P(\alpha)=0}\log\max(y^2,|x-\alpha|)\right)\le x+C_2 y .\tag{6}
+\]
+This bound is uniform in $x,y$ and the chosen dual inequality. It remains valid at roots, including zero. Apply the Poisson probability $p_y(t)\,dt=y\,dt/(\pi(t^2+y^2))$ to $F((s+t)^2)$. For $r=u+iv\in\mathbb C$,
+\[
+ \int \log|s+t-r|\,p_y(t)\,dt
+ =\tfrac12\log\!\big((s-u)^2+(|v|+y)^2\big)
+ \ge\log\max(y,|s-r|). \tag{7}
+\]
+For example, substitute $t=y\tan(\theta/2)$. Then $s+t-r=((s-r-iy)e^{i\theta}+s-r+iy)/(1+e^{i\theta})$. The circle mean formula gives the logarithm of the larger of $|s-r-iy|$ and $|s-r+iy|$, yielding (7). All integrals converge, including for $v=0$.
+
+For each $\alpha$ apply (7) to the two roots $r,-r$ with $r^2=\alpha$, counting zero twice. The sum is at least
+\[
+ \log\max(y,|s-r|)+\log\max(y,|s+r|)
+ \ \ge\ \log\max(y^2,|x-\alpha|).
+\]
+For the upper bound average $F((s+t)^2)-x$. On $|t|\le1$ use (1) to bound the integrand by $2st+t^2$. The odd term cancels and the quadratic contributes $O(y)$. On $|t|>1$ use the bound following (3) and $(s+t)^2\le2x+2t^2$ to obtain
+\[
+ F((s+t)^2)-x\le C(1+\log(1+x)+\log(1+|t|))-x
+ \le C'(1+\log(1+|t|)).
+\]
+This integrates to $O(y)$ with an absolute constant, proving (6). Subtract $F(x)$ at points where it is finite. Integrating in $x$ gives the bound used below, with $C_3=C_2$,
+\[
+ \int \sum_P a_P\sum_{P(\alpha)=0}\log^+\frac{y^2}{|x-\alpha|}\,d\mu(x)
+ \le C_3 y+\epsilon. \tag{8}
+\]
+In particular any subfamily satisfies (8).
+
+\section*{4. Circle regularization and the arithmetic estimate}
+
+For a finite list of the polynomials let $w_P>0$ and $0<r_P<1$. Put
+\[
+ \sigma=\sum_P w_P\sum_{P(\alpha)=0} \omega_{\alpha,r_P},\quad
+ M=\sum_P w_Pd_P,\qquad B=\sum_P w_P\log\ell_P,
+\]
+where $\omega_{\alpha,r}$ is normalized arclength on the circle with center $\alpha$ and radius $r$. We shall use
+\[
+ I(\sigma)+2MB\ \ge\ -\sum_P w_P^2d_P\log(1/r_P). \tag{9}
+\]
+Indeed the potential of a circle at $z$ is $\log\max(r,|z-\alpha|)$, so its self energy is $\log r$. The mutual energy of two different circles is at least the log distance between their centers, by applying the circle formula twice. No pairwise disjointness of circles is needed. For different $P,Q$, the unweighted ordered block, with its share $d_Q\log\ell_P+d_P\log\ell_Q$ of $2MB$, is at least $\log|\operatorname{Res}(P,Q)|\ge0$. The diagonal block with its share $2d_P\log\ell_P$ is at least
+\[
+ d_P\log r_P+\log|\operatorname{disc}(P)|+2\log\ell_P\ge d_P\log r_P
+\]
+by the discriminant formula, including degree one. This proves (9).
+
+Combining it with (2) applied to $M\mu-\sigma$ gives
+\[
+ M^2 I(\mu)\le2M\big(I(\mu,\sigma)+B\big)+\sum_P w_P^2 d_P\log(1/r_P). \tag{10}
+\]
+In this formula
+\[
+ I(\mu,\sigma)+B
+ = \sum_P w_P\int\log|P|\,d\mu
+ +\int \sum_P w_P\sum_{P(\alpha)=0}\log^+\frac{r_P}{|x-\alpha|}\,d\mu(x). \tag{11}
+\]
+The identity follows from the same circle potential, and all terms are finite.
+
+\section*{5. Two bounds for a single finite dual inequality}
+
+Throughout this section $t_P=\log^+(1/a_P)$ for the finitely many positive coefficients.
+
+\subsection*{5.1. Removing small coefficients}
+
+Fix $T\le s\le T^2$. Let $\mathcal S_s=\{P:t_P>s\}$, and set $S_s=\sum_{P\in\mathcal S_s}a_P\log|P|$. Use $w_P=a_P$, $r_P=e^{-2s}$ and $y=e^{-s}$ in (8), (10) and (11) for this family. The right side of (11) is at most $C_3 e^{-s}+2\epsilon$. Also $\sum w_P^2 d_P\le e^{-s}M$. Dividing by $M$ when nonzero gives
+\[
+ ME\le 2(C_3+s)e^{-s}+4\epsilon. \tag{12}
+\]
+For each $x$, replacing each factor in $S_s(x)$ by its circle average gives a sum bounded below by $-2sM$, since leading coefficients are at least one. Its difference from $S_s(x)$ is precisely the nonnegative correction in (11), pointwise. The integrated correction is at most $C_3e^{-s}+\epsilon$. Since $0\le\int S_s\,d\mu\le\epsilon$,
+\[
+ \int |S_s|\,d\mu\le 4sM+2C_3 e^{-s}+3\epsilon . \tag{13}
+\]
+Define the retained family $A_s=\{P:t_P\le s\}$, its total degree $D_s=\sum_{P\in A_s}d_P$, and
+\[
+ f_s(x)=x-\lambda_n-\sum_{P\in A_s}a_P\log|P(x)|.
+\]
+Since $f_s=\Delta+S_s$, (4), (5), (12), (13) and $\epsilon\le2e^{-4T^2}$ give
+\[
+ \int|f_s|\,d\mu\ll(1+s)^2(\log T)e^{-s}\qquad(T\le s\le T^2). \tag{14}
+\]
+
+\subsection*{5.2. A bound on the retained degrees}
+
+Apply (10) to $A_{T^2}$ with
+\[
+ y_P=e^{-2t_P-1},\qquad r_P=y_P^2,\qquad w_P=\frac1{4t_P+2}.
+\]
+By (4) and (8), using a single term at $y=y_P$ for each $P$, the right side of (11) is bounded by
+\[
+ \sum_{P\in A_{T^2}}\frac{w_P}{a_P}(C_3 y_P+2\epsilon).
+\]
+We have $y_P\le a_P^2$ and $1/a_P\le e^{2T^2}a_P$ for the listed terms. Therefore this is bounded by $(C_3+2\epsilon e^{2T^2})\sum a_P=O(1)$ using (3). The last sum of (10) is exactly $M$ for our weights, which proves
+\[
+ \sum_{P\in A_{T^2}}\frac{d_P}{4t_P+2}\ll \frac1E . \tag{15}
+\]
+Let $s_k=2^k T$ for $0\le k\le\lfloor\log_2 T\rfloor$. For each $t\in[0,T^2]$ the sum of $1/s_k$ over $s_k\ge t$ is at most $2/\max(T,t)\le12/(4t+2)$. Interchanging two finite sums gives
+\[
+ \sum_k \frac{D_{s_k}}{s_k}\le12\sum_{P\in A_{T^2}}\frac{d_P}{4t_P+2}\ll\frac1E . \tag{16}
+\]
+The next step gives an absolute positive lower bound for each summand on the left.
+
+\section*{6. Level sets and rational derivatives}
+
+There is a compact $K'\subset[0,R]$ for an absolute $R$ with $\mu(K')\ge1/2$ such that $\tau=\mu|_{K'}/\mu(K')$ satisfies
+\[
+ \sup_{z\in\mathbb C}\int\log^-|z-w|\,d\tau(w)\le C_4,\qquad
+ \sup_{z\in\mathbb C}|U_\tau(z)-L(z)|\le C_5. \tag{17}
+\]
+Here $\log^-u=\max(0,-\log u)$. Indeed, take $R=4(\lambda+1)$ and consider points $x\in[0,R]$ with $\int\log^-|x-w|\,d\mu(w)\le8(\lambda+1)$. This set is closed by lower semicontinuity and has mass at least $1/2$ by Markov's inequality and the bound following (5). For arbitrary $z$ take a closest point $x$ of $K'$. Then $|x-w|\le2|z-w|$ for all $w\in K'$, which gives the first bound in (17). Boundedness of $K'$ then gives the second, by considering $|z|\le 2R+1$ and its complement. In particular $\tau$ has uniformly bounded negative logarithmic energy.
+
+Fix $s\in[T,T^2]$.
+
+Away from poles,
+\[
+ g_s(x)=f_s'(x)=1-\sum_{P\in A_s}a_P \sum_{P(\alpha)=0}\frac1{x-\alpha}.
+\]
+This is the restriction of a quotient of two monic polynomials of degree $D_s$ with real coefficients. We claim
+\[
+ \int \log^-|g_s|\,d\tau\ll D_s+1. \tag{18}
+\]
+Here is a proof allowing nonreal poles. Denote the multisets of zeros and poles by $Z$ and $W$, keeping canceled factors if any. For $z$ uniformly distributed in a complex disk of radius $R_1$ centered at zero,
+\[
+ \sup_{\alpha\in\mathbb C}\mathbb{E}|z-\alpha|^{-1}\le 3/R_1.
+\]
+This follows by integrating over $|z-\alpha|\le R_1$ and its complement. Choose $R_1$ large compared with $C_0$ in (3). With probability at least $3/4$, $|g_s(z)-1|\le1/2$. Also
+\[
+ \mathbb{E}\sum_{\alpha\in W}\big(L(\alpha)-\log|z-\alpha|\big)^+\ll_{R_1} D_s
+\]
+by local integrability of $\log^-$ and the bound for $|\alpha|>2R_1$. Thus there is a point in the disk where $|g_s(z)|\ge1/2$ and the displayed sum is at most $C(D_s+1)$. Since $\log|z-\beta|\le \log(1+R_1)+L(\beta)$ at every zero $\beta$, factoring $g_s$ gives
+\[
+ \sum_{\beta\in Z}L(\beta)-\sum_{\alpha\in W}L(\alpha)\ge-C(D_s+1).
+\]
+Together with (17) this gives $\int\log|g_s|\,d\tau\ge-C'(D_s+1)$. On the other hand
+\[
+ \log^+|g_s(x)|\le\log(1+C_0)+\sum_{\alpha\in W}\log^-|x-\alpha|.
+\]
+Each term on the right has bounded integral uniformly in $\alpha$ by (17) and boundedness of $K'$. This proves (18).
+
+By (14), the $\tau$-measure of $\{|f_s|>e^{-s/2}\}$ is at most $C(1+s)^2(\log T)e^{-s/2}\le1/4$ for all sufficiently large $T$. By (18), the $\tau$-measure of $\{|g_s|<e^{-s/4}\}$ is at most $C'(D_s+1)/s$. If the latter upper bound exceeds $1/4$, then $D_s+1\gg s$. Otherwise the set on which
+\[
+ |f_s(x)|\le e^{-s/2},\qquad |g_s(x)|\ge e^{-s/4}
+\]
+has $\tau$-measure at least $1/2$. The real poles and solutions of $g_s(x)=\pm e^{-s/4}$ cut the real line into at most $3D_s+1$ intervals. The cut points have zero measure. On each eligible interval the derivative has constant sign and absolute value at least $e^{-s/4}$. By the mean value theorem the portion with $|f_s|\le e^{-s/2}$ has diameter at most $2e^{-s/4}$. Applying Cauchy--Schwarz to its masses in the separate intervals gives
+\[
+ (\tau\otimes\tau)\{|x-y|\le 2e^{-s/4}\}\ge\frac1{4(3D_s+1)}.
+\]
+The event on the left contributes at least $(s/4-\log2)/(4(3D_s+1))$ to $\iint\log^-|x-y|\,d\tau(x)d\tau(y)\le C_4$. Again $D_s+1\gg s$. Since $s\ge T$ is large, in both cases $D_s\gg s$.
+
+Summing over the dyadic scales in (16) now gives $\log T\ll1/E$. Taking $T=\tfrac12\sqrt{\log(1/\delta)}$ proves Theorem 1, including the case excluded temporarily in (5).
+
+To deduce Corollary 2, let $\mu$ have mean $\lambda$. For every inequality (1), its integrated slack is at most $\lambda-\lambda_n$ by arithmeticity. By (3) the slack is at least $x/2$ for $x$ beyond a fixed bound, so $\mu$ is compactly supported. Theorem 1 gives $I(\mu)\le0$, and Smith's Proposition 5.7 gives the reverse inequality. Existence was recalled in Section 1. If two distinct arithmetic minimizing probabilities existed, their average would be another arithmetic minimizing probability. By (2) its energy would be strictly positive. This proves uniqueness.
+
+\section*{7. Consequences and limitations}
+
+\textbf{Corollary 3 (quantitative stability).} Write $\mu_*$ for the minimizing measure. For every compactly supported arithmetic probability $\mu$ with mean at most $\lambda+\delta$ and $0<\delta\le\delta_0$,
+\[
+ W_1(\mu,\mu_*)\ll(\log\log(1/\delta))^{-1/2}.
+\]
+The bound is independent of the size of the supports. Indeed the average of the two measures is arithmetic. Put $\xi=\mu-\mu_*$. Smith's energy inequality and Theorem 1 yield
+\[
+ -I(\xi)=4 I((\mu+\mu_*)/2)-2I(\mu)-2I(\mu_*)\ll1/\log\log(1/\delta).
+\]
+For a compactly supported signed measure of mass zero on the real line whose positive and negative parts have finite energies, one has
+\[
+ -I(\xi)=\int_0^\infty|\widehat\xi(t)|^2\frac{dt}{t},
+ \qquad \widehat\xi(t)=\int e^{-itx}\,d\xi(x).
+\]
+To see this, insert $e^{-bt}$ into the integral, expand the square, and use $\int_0^\infty e^{-bt}(1-\cos(tu))\,dt/t=\tfrac12\log(1+u^2/b^2)$, obtained by differentiation in $u$. Before interchanging integrals, use zero mass to replace $\cos(tu)$ by $\cos(tu)-1$. On bounded differences $u$ this is uniformly $O(t^2)$ at zero, justifying Fubini, and the regularization handles infinity. The mass-zero condition cancels the constant term. Letting $b\downarrow0$ gives the identity by monotone convergence separately for the finite mutual and self energies.
+
+By the uniform slack bound following (3), there is an absolute $R_0$ with $\int_{x>R_0} x\,d\mu(x)\le2\delta$ and $\mu_*((R_0,\infty))=0$, by integrating (1) and taking $n\to\infty$. If $\phi$ is a real $1$-Lipschitz function on $[0,\infty)$, normalize $\phi(0)=0$. Replace it outside $[0,R_0]$ by a linear interpolation to zero at $2R_0$, extended by zero elsewhere on $\mathbb R$. This changes the integral against $\xi$ by $O(\delta)$ and gives a function $\psi$ with uniformly bounded $H^1(\mathbb R)$ norm. By Fourier inversion, Cauchy--Schwarz and Plancherel,
+\[
+ \left|\int\psi\,d\xi\right|
+ \ll \left(\int_{\mathbb R} |t|\,|\widehat\psi(t)|^2\,dt\right)^{1/2}
+ (-I(\xi))^{1/2}
+ \ll(-I(\xi))^{1/2}.
+\]
+Taking the supremum over $\phi$ and using the Kantorovich--Rubinstein formula proves the assertion.
+
+All sequences of arithmetic probabilities with means tending to $\lambda$ converge weakly to the same limit. Indeed any subsequential limit is arithmetic by upper semicontinuity of the log integrals and uniform integrability of their positive tails from the first-moment bound. Its mean is at most $\lambda$ by lower semicontinuity, and at least $\lambda$ by (1). Tightness and uniqueness finish the argument. The same argument applies to the conjugate distributions along any sequence of totally positive algebraic integers with pairwise distinct minimal polynomials with normalized trace tending to $\lambda$, since each fixed polynomial constraint holds eventually by the resultant identity.
+
+We do not determine the exact trace constant or the density of the minimizing distribution. The proof allows nonreal zeros of the auxiliary polynomials throughout.
+
+\section*{8. Finite conjugate sets}
+
+A conjugate distribution is atomic and violates the constraint for its own minimal polynomial. We show explicitly how to transfer Theorem 1 to such a distribution. The idea of correcting a smoothed measure by a small amount of an equilibrium measure is due to \href{https://arxiv.org/pdf/2111.12660}{Smith, Lemma 5.2, Definition 5.5 and Proposition 5.17}. Here we also keep track of the diagonal contribution of the polynomial itself.
+
+\textbf{Corollary 4.} Let $R$ be a monic irreducible integer polynomial of degree $d\ge2$ with positive real roots $x_1,\ldots,x_d$. Write $\eta=d^{-1}\sum_i\delta_{x_i}$, $m=d^{-1}\sum_i x_i$ and assume $m\le3$. There is a compactly supported arithmetic probability $\widetilde\eta$ such that
+\[
+ W_1(\eta,\widetilde\eta)\ll\frac{\log d}{d},\qquad
+ \frac{\log|\operatorname{disc} R|}{d^2}
+ \le I(\widetilde\eta)+O\!\left(\frac{\log d}{d}\right).                 \tag{19}
+\]
+In particular $m\ge\lambda-O((\log d)/d)$. For a sufficiently large absolute $C$ put $q=(m-\lambda)_++C(\log d)/d$. As $q$ tends to zero,
+\[
+ W_1(\eta,\mu_*)\ll\frac{1}{\sqrt{\log\log(1/q)}},
+ \qquad
+ \frac{\log|\operatorname{disc} R|}{d^2}\ll \frac{1}{\log\log(1/q)}.  \tag{20}
+\]
+
+Take $y=d^{-2}$ and let $V$ have the distribution $p_y(t)\,dt$ of Section 3 conditioned on $|t|\le1$. Put $\nu_x=\operatorname{Law}((\sqrt{x}+V)^2)$ for $x\ge0$. For an absolute $C'$ let $b=C'y\log(2/y)$. We claim
+\[
+ U_{\nu_x}(z)\ge\log\max(y^2,|x-z|)-b\qquad(z\in\mathbb C).             \tag{21}
+\]
+In fact the integral of $\log|w+t|-\log\max(y,|w|)$ against the full Poisson law is nonnegative by (7). Its integral on $|t|>1$ is at most
+\[
+ \int_{|t|>1}\log(1+|t|/y)\,p_y(t)\,dt\ll y\log(2/y).
+\]
+The probability of the retained interval is at least $1/2$. Apply the resulting estimate to $w=\sqrt{x}\pm\sqrt z$ and add. This proves (21), also when $x=z$.
+
+Let $\nu=d^{-1}\sum_i\nu_{x_i}$. For an irreducible integer polynomial $P$ distinct up to sign from $R$, the integer resultant gives
+\[
+ \int\log|P|\,d\nu\ge d^{-1}\log|\operatorname{Res}(R,P)|-b\deg P
+ \ge-b\deg P.
+\]
+For $R$ itself, the $d$ diagonal terms contribute $2\log y$ after averaging over $i$, and the off-diagonal terms contribute at least $d^{-1}\log|\operatorname{disc} R|$. Consequently the integral is at least $2\log y-bd$. If $\omega$ is the arcsine probability on $[0,8]$, take
+\[
+ h=\frac{b+2\log(1/y)/d}{\log2},\qquad
+ \widetilde\eta=\frac{\nu+h\omega}{1+h}.
+\]
+The lower bound $U_\omega\ge\log2$ makes all the polynomial constraints nonnegative. The coupling in the definition of $\nu_x$, the bound $d^{-1}\sum_i\sqrt{x_i}\le\sqrt{m}$ and $\mathbb{E}|V|\ll y\log(2/y)$ give $W_1(\eta,\nu)\ll y\log(2/y)$. Mixing costs $O(h)$ since the first moments are bounded. This proves the first inequality of (19).
+
+For $i\ne j$, applying (21) in both variables gives $I(\nu_{x_i},\nu_{x_j})\ge\log|x_i-x_j|-2b$. For the diagonal one application gives $I(\nu_{x_i})\ge2\log y-b$. Hence
+\[
+ I(\nu)\ge d^{-2}\log|\operatorname{disc} R|+2d^{-1}\log y-2b.
+\]
+The cross energy and the energy of $\omega$ are positive. Thus $I(\nu)\le(1+h)^2 I(\widetilde\eta)$, and $I(\widetilde\eta)$ is bounded above by twice its bounded first moment. This proves (19). The lower bound on $m$ follows from (1). Theorem 1, Corollary 3 and the triangle inequality now give (20).
+
+\section*{9. Exceptional polynomials and the support of the minimizer}
+
+The following summability estimate uses the regularized dual inequality alone. Thus it is independent of Theorem 1 and the level-set argument.
+
+\textbf{Proposition 5.} Let $\mathcal E$ consist of the distinct monic irreducible integer polynomials with nonnegative real roots and normalized trace $m_R<\lambda$. Write $\Delta_R=\lambda-m_R$. For an absolute $H>\lambda$,
+\[
+ \sum_{R\in\mathcal E}
+ \frac{\deg R\,\Delta_R}{\log(H/\Delta_R)} < \infty.                 \tag{22}
+\]
+For any minimizing measure the support has distance at least $c(\Delta_R/\log(H/\Delta_R))^2$ from every root of $R\in\mathcal E$, with $c>0$ absolute. In particular its support is bounded away from zero.
+
+Write $a_{n,R}=0$ when $R$ is absent. Apply (6) to the roots of $R$ and average. Every factor other than $R$ contributes at least zero by the integer resultant. At a root $z$ of $R$, its own regularized logarithm is at least $\log|R'(z)|+2\log y$. The sum of the logarithms of the absolute derivatives is $\log|\operatorname{disc} R|\ge0$, also in degree one. It follows that
+\[
+ \lambda_n-m_R\le C_2 y+2a_{n,R}\log(1/y).                         \tag{23}
+\]
+Fix $H>\max(4C_2,2\lambda,1)$ and use $y=\Delta_R/H$. For any finite subfamily of $\mathcal E$, all sufficiently large $n$ satisfy $\lambda-\lambda_n\le\Delta_R/4$ simultaneously on this subfamily. Thus
+\[
+ a_{n,R}\ge\frac{\Delta_R}{4\log(H/\Delta_R)}.
+\]
+Sum after multiplication by the degrees and apply (3). The bound is independent of the finite subfamily, which proves (22). The accompanying Lean proof uses the slightly weaker coefficient bound with denominator $8\log(H/\Delta_R)$ for the series. More explicitly, one may take
+\[
+ M_0=24+8/\log2,\qquad C_2=4+2M_0+(2+2M_0\log(2M_0))/\log2 .
+\]
+For the indicated $H$, the sum in (22) is then at most $64/\log2$. These nonoptimized constants follow from the circle-average bounds for (3) and (6) formalized in the accompanying files.
+
+There is also a bound for probabilities of mean at most $\lambda+\delta$. Set $k=\Delta_R/(4\log(H/\Delta_R))$ and take $y=k/(2(C_2+1))$. For $|x-z|<y^2/4$ the individual increase from regularizing the logarithm with root $z$ is at least $\log4>1$ away from the roots. The other increases are nonnegative. By (6), $x-F_n(x)\ge k-C_2y\ge k/2$ throughout this neighborhood up to a null set, for all sufficiently large $n$. Integrating (4) and sending $n$ to infinity gives
+\[
+ \mu\{|x-z|<y^2/4\}\le 2\delta/k .
+\]
+This proves the stated support gap by taking $\delta=0$. The factor $R=X$ deals with zero, since $\lambda\ge1$ by the arithmetic-geometric mean inequality. For strictly positive roots, see \href{https://arxiv.org/pdf/2111.12660}{Smith, Proposition 5.17}. \href{https://arxiv.org/pdf/2609.39505}{Qu and Yang, Propositions 10.2 and 10.3} prove a bound for each fixed exceptional polynomial and qualitative exclusion including zero. The uniform dependence on the trace deficit, its simultaneous summability and the explicit gap are the refinements at issue here.
+
+For example, (22) implies that the sum of the degrees of all polynomials with $m_R\le\lambda-u$ is $o(u^{-1}\log(H/u))$ as $u\downarrow0$. To see this, remove a fixed finite subfamily leaving an arbitrarily small tail of (22) and use monotonicity of $u/\log(H/u)$.
+
+
+\section*{10. Logarithmic statistics of two conjugate sets}
+
+Take two sequences $R_n,S_n$ as in Section 8 with no repetitions within either sequence. Suppose both normalized traces tend to $\lambda$. Write $d_n=\deg R_n$ and $e_n=\deg S_n$. Then
+\[
+ \frac{\log|\operatorname{disc} R_n|}{d_n^2}\longrightarrow 0,\qquad
+ \frac{\log|\operatorname{Res}(R_n,S_n)|}{d_n e_n}\longrightarrow 0
+\]
+where the second assertion assumes $R_n\ne S_n$ eventually. Both quantities are nonnegative by integrality. For the upper bound let $a(x)=\log(1+x^2)$ and $L(x,y)=a(x)+a(y)-2\log|x-y|$ off the diagonal. The continuous bounded functions
+\[
+ B_N(x,y)=\min(1,N|x-y|)\sum_{k=1}^N\frac{(1-(x-y)^2 e^{-a(x)-a(y)})^k}{k}
+\]
+vanish on the diagonal, increase to $L$ off it and are nonnegative. The sums of log distances over ordered pairs of conjugates, assigning zero to a diagonal pair, give the indicated normalized statistics after averaging. Twice either statistic is bounded above by the product average of $a(x)+a(y)-B_N(x,y)$. Section 7 gives weak convergence. The $a$ integrals converge since $a(x)=o(x)$ at infinity and the means are bounded. First pass to the limit in $n$, then increase $N$. Monotone convergence and atomlessness bound the limsup by twice the limiting energy, hence by zero.
+
+\section*{11. Verification scope}
+
+The arithmetic measure problem has been formalized with the dual value $D$ defined as the supremum of (1). The Lean development proves attainment, uniqueness, zero energy, the quantitative bound and the support restriction at $D$. A weighted determinant proof supplies nonnegative energy even without compact support. Compact separation with simultaneous lower cutoffs gives attainment. For distinct minimal polynomials with means tending to $D$, the code proves convergence of all continuous statistics of at most linear growth, as well as the discriminant and resultant limits in Section 10.
+
+The one arithmetic input for the two named conjectures is that every $t>D$ admits infinitely many totally positive algebraic integers of normalized trace below $t$. This direction follows in prose from Smith's trace comparison. In Lean it is isolated as a hypothesis equivalent to the equality of the cofinite trace liminf and $D$. The opposite bound is formalized. The effective transfer to finite conjugate sets and the Fourier argument for Wasserstein distance remain in prose. The manuscripts have not been peer reviewed.
+\section*{References}
+\begin{enumerate}
+\item N. Talebizadeh Sardari and B. J. Orloski. \emph{A quantitative converse of Fekete's theorem}. \href{https://arxiv.org/abs/2304.10021}{arXiv:2304.10021}. See Section 9 for the two conjectures.
+\item B. J. Orloski, N. Talebizadeh Sardari and A. Smith. \emph{New lower bounds for the Schur--Siegel--Smyth trace problem}. \href{https://arxiv.org/abs/2401.03252}{arXiv:2401.03252}.
+\item A. Smith. \emph{Algebraic integers with conjugates in a prescribed distribution}. Annals of Mathematics 200 (2024), 71--122. \href{https://doi.org/10.4007/annals.2024.200.1.2}{doi:10.4007/annals.2024.200.1.2}.
+\end{enumerate}
+\end{document}

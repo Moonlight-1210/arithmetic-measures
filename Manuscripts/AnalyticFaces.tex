@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{7}{5}
+\DeclareMathSizes{10}{10}{7}{5}
+\pagestyle{empty}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-12pt plus -3pt minus -2pt}{5pt}{\normalfont\bfseries\fontsize{13}{15}\selectfont}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-10pt}{3pt}{\normalfont\bfseries}}
+\makeatother
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.05em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.035}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\AtBeginDocument{\DeclareFontFamily{U}{msb}{}\DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}}
+\begin{document}
+\begin{center}
+{\bfseries\fontsize{17}{21}\selectfont Exposed faces of measures\\[3pt] under logarithmic constraints\par}
+\vspace{7pt}
+{\small Research manuscript for independent review \enspace / \enspace 15 December 2026}
+\end{center}
+\begin{abstract}
+\noindent
+Which linear statistics on measures can leave a whole face of optimizers? We study probabilities on an interval subject to nonnegative logarithmic energy and countably many logarithmic inequalities. Under two separation conditions on finite point configurations, every nonsingleton minimizing face exposed by a real analytic field is cut out by finitely many of the original constraints. Outside this exceptional class the minimizing measure is unique, has zero energy and obeys a quantitative stability estimate. A second result describes the limiting distribution of arbitrary portions of the dual point configurations. Applications include joint attainable Laplace statistics of conjugate distributions. The proof uses an energy estimate that controls the diffuse part of the dual measure, followed by uniform zero counting for holomorphic functions with the poles cleared.
+
+\end{abstract}
+
+\section*{1. The system of constraints}
+
+Let $J=[a,b]$ have length greater than four. A constraint consists of a nonempty finite conjugation-invariant set $Z_i\subset\mathbb C$, of size $d_i$, and a number $\ell_i\ge0$. Write
+\[
+ H_i(x)=\ell_i+\sum_{z\in Z_i}\log|x-z|,\qquad
+ h_i=\ell_i+\sum_{z\in Z_i}\log^+|z|.
+\]
+Assume the list is finite or countable, with only finitely many indices satisfying $d_i+h_i\le B$ for each $B$. The two separation conditions are
+\[
+ \sum_{z\in Z_i,w\in Z_j}\log|z-w|+d_j\ell_i+d_i\ell_j\ge0
+ \quad(i\ne j),                                                     \tag{1}
+\]
+\[
+ \sum_{z,w\in Z_i,\ z\ne w}\log|z-w|+2d_i\ell_i\ge0 .                 \tag{2}
+\]
+Pairs are ordered. In particular distinct sets do not intersect. The empty list is permitted. A model consists of any selection of primitive irreducible integer polynomials of positive degree with positive leading coefficients. Use their complex roots and the logarithm of their leading coefficients. In this case (1) and (2) follow from resultants and discriminants. Finiteness at bounded complexity follows by bounding coefficients by $2^{d_i}\exp(h_i)$. The conditions themselves are real inequalities and admit nonalgebraic configurations.
+
+In fact the local finiteness and countability assumptions can be dropped. If infinitely many indices had bounded $d_i+h_i$, pass to a sequence with fixed degree and uniformly bounded roots and constants. Order the finitely many roots arbitrarily and extract coordinatewise convergent tuples. Applying (1) to two distinct late tuples, at least one log distance tends to minus infinity, with all other terms bounded above. This is impossible. Taking a union over positive integer bounds gives countability.
+
+For probabilities on $J$ use $I(\mu,\nu)=\iint\log|x-y|\,d\mu(x)d\nu(y)$ and $I(\mu)=I(\mu,\mu)$. Put
+\[
+ \mathcal P=\{\mu:\int H_i\,d\mu\ge0\ \text{for every }i\},\qquad
+ \mathcal K=\{\mu\in\mathcal P:I(\mu)\ge0\}.
+\]
+Both are nonempty compact convex sets. The arcsine probability $\omega$ of $J$ is strictly feasible since its potential is everywhere at least $c_J=\log((b-a)/4)>0$. Upper semicontinuity follows by truncating negative logarithms. Convexity of the energy superlevel uses conditional negative definiteness, with our sign convention.
+
+Let $F$ be real analytic on an open neighborhood of $J$ and $\lambda=\min_{\mathcal K}\int F\,d\mu$.
+
+\textbf{Theorem 1 (proposed).} At least one of the following alternatives holds.
+
+* There is an exact identity on $J$
+\[
+             F=\lambda+\sum_{i\in B} \beta_i H_i,\qquad
+  |B|<\infty,\quad \beta_i>0,\quad Z_i\cap J=\varnothing .                \tag{3}
+\]
+  In that case the minimizing face is exactly the intersection of the equality sets $\int H_i\,d\mu=0$ for $i\in B$ inside $\mathcal K$. The list can be empty.
+* The minimizer $\mu_F$ is unique and $I(\mu_F)=0$. Uniformly over $\mu\in\mathcal K$ with $\int F\,d\mu\le\lambda+\delta$, as $\delta\downarrow0$,
+\[
+ I(\mu)\ll\frac1{\log\log(1/\delta)},\qquad
+ W_1(\mu,\mu_F)\ll\frac1{\sqrt{\log\log(1/\delta)}}.                   \tag{4}
+\]
+
+Constants may depend on the fixed system and field. The alternatives can overlap. In particular every exposed face with more than one measure cut out by an analytic field is defined by \textbf{finitely many original constraints}. Thus there are at most countably many distinct such nonsingleton faces, even though there are uncountably many analytic fields. The bounds (4) apply whenever (3) fails.
+
+The argument below includes the logarithmic kernel estimates and the dual reduction. The two principal arguments are the description of the limiting roots of arbitrary portions of a dual sequence and a small-value estimate for its holomorphic derivative after clearing the poles.
+
+\section*{2. The energy constraint and finite duality}
+
+For positive finite measures of equal mass, finite energy and finite logarithmic moment, the quantity $-I(\alpha-\beta)$ is nonnegative and vanishes only for equal measures. We also need the following limiting version. If two tight sequences of equal-mass positive measures of bounded mass converge weakly, have finite log moments and finite energies at each index, and $-I(\alpha_n-\beta_n)\to0$, their limits are equal. Here is a proof of both assertions. Put
+\[
+ v(x)=(1,|x|^2,\Re x,\Re x,\Im x,\Im x)/(1+|x|^2).
+\]
+Then $v$ is a continuous injection into the unit sphere of $\mathbb R^6$. The identity
+\[
+ 1-v(x)\cdot v(y)=\frac{|x-y|^2}{(1+|x|^2)(1+|y|^2)}
+\]
+and the inequality $|x-y|^2\le(1+|x|^2)(1+|y|^2)$ put $v(x)\cdot v(y)$ in $[0,1]$. The latter inequality follows by expanding $|1+x\overline y|^2$. Expand $-\log(1-t)=\sum_{k\ge1}t^k/k$ at this dot product. For each self integral the series is integrable by the log moment and energy assumptions. Each integrated power is the squared norm of the corresponding tensor moment. Cauchy--Schwarz on the tensor series thus bounds the cross integral, and monotone convergence justifies all three expansions. The one-variable terms cancel for equal masses. Consequently
+\[
+ -2I(\alpha-\beta)=\sum_{k\ge1}\frac1k
+ \left\|\int v(x)^{\otimes k}\,d(\alpha-\beta)(x)\right\|^2 .         \tag{5a}
+\]
+Vanishing forces equality of the pushforwards by polynomial approximation, including the constant test by equal mass. Injectivity gives equality of measures, since the inverse on the image is recovered by ratios of coordinates. Each individual monomial discrepancy of degree $k$ has square at most $-2kI(\alpha-\beta)$. Applying this bound before passing to weak limits gives the limiting assertion, since each monomial of $v$ is bounded continuous. No finiteness of the limiting energies is required.
+
+Write $\lambda_0=\min_{\mathcal P}\int F\,d\mu$. We first justify the use of finite-energy test measures and of dual inequalities. For the smoothing, choose a closer endpoint $A$ to $x\in J$, take $B$ to be the other one, and write
+\[
+ x=\phi(s),\quad 0\le s\le1,\qquad \phi(t)=\frac{A+B t^2}{1+t^2}.
+\]
+For $0<y\le1$ take the distribution $\nu_{x,y}$ of $\phi(s+t)$ with $t$ of density $y/(\pi(t^2+y^2))$. The endpoints use $s=0$. We claim, also for $z=B$,
+\[
+ U_{\nu_{x,y}}(z)\ge\log\max(y^2/2,|x-z|)-2y,\qquad
+ \int F\,d\nu_{x,y}=F(x)+O_F(y).                                   \tag{5}
+\]
+Indeed the mean of $\log|s+t-r|$ under this Cauchy law is $\log|s-\Re r+i(y+|\Im r|)|$, by substituting $t=y\tan(\theta/2)$ and using the circle mean for a linear polynomial. It is at least $\log\max(y,|s-r|)$. For $z\ne B$ factor the numerator of $\phi(u)-z$ as $(B-z)(u-r)(u+r)$. Its mean log modulus is at least the logarithm of $\max(y^2|B-z|,(1+s^2)|x-z|)$. This remains true for the constant numerator at $z=B$. If $|x-z|<y^2/2$, then $|B-z|>1$ since $A$ is closer to $x$ and $b-a>4$. The denominator has mean logarithm $\log(s^2+(1+y)^2)\le\log(1+s^2)+2y$, proving the first bound by $1+s^2\le2$. The second uses Taylor's formula for $F\circ\phi$ on $|t|\le1$ with the odd linear term canceled, followed by boundedness on the complement.
+
+For $\mu\in\mathcal P$ integrate this smoothing in $x$. Its energy is finite by the uniform lower bound in (5), and the constraint losses are at most $2yd_i$. Add $(2y/c_J)\omega$ and renormalize. The resulting measure lies in $\mathcal P$, has finite energy and mean field $\int F\,d\mu+O(y)$.
+
+If $\lambda_0<\lambda$, choose a finite-energy $\nu\in\mathcal P$ with mean $\lambda-\gamma$ for some $\gamma>0$. For any near minimizer $\mu\in\mathcal K$ with $E=I(\mu)>0$, the mixture $(1-t)\mu+t\nu$ lies in $\mathcal K$ at $t=E/(E+1+|I(\nu)|)$ by concavity of energy. Its mean is at least $\lambda$, so $E\gamma\le(1+|I(\nu)|)\delta$. This proves a stronger energy estimate. The uniqueness and distance conclusion follow from Section 6 below.
+
+It remains to treat $\lambda_0=\lambda$. For every $r<\lambda_0$, compactness gives finitely many constraints for which no probability is feasible with field mean at most $r$. Replacing each $H_i$ by $\max(H_i,-N)$ preserves infeasibility for some common finite $N$ by nested compactness. Separate the compact convex set of vectors of these continuous integrals and the field mean from the closed orthant of feasible vectors with mean at most $r$. The separating functional has nonnegative coefficients on constraint coordinates and a nonpositive coefficient on the mean when oriented toward this orthant. That last coefficient is strictly negative by feasibility of $\omega$ for the constraints. Normalize it to $-1$ and test on point masses. Lowering the truncated functions back to $H_i$ gives
+\[
+     b_n+\sum_i a_{n,i}H_i(x)\le F(x),\quad a_{n,i}\ge0,\quad
+     b_n\uparrow\lambda,                                             \tag{6}
+\]
+where each sum is finite. One may take $b_n=r_n$ for any increasing approximating sequence. For a zero coefficient the corresponding function is omitted.
+
+The arcsine potential is bounded below by a positive multiple of $1+\log^+|z|$ since it is positive everywhere and differs from $\log|z|$ by $o(1)$ at infinity. Integrating (6) against $\omega$ gives $\sum_i a_{n,i}(d_i+h_i)\le C$. Averaging (6) by (5), with $y=\sqrt2 v$, replaces each $\log|x-z|$ by $\log\max(v^2,|x-z|)$ at cost $Cv$, for $0<v\le1/\sqrt2$. Write $H_i^v$ for this replacement. For every $\mu\in\mathcal K$ and arbitrary subset $S$ of the finite list,
+\[
+ 0\le \sum_{i\in S}a_{n,i}\int H_i^v\,d\mu
+      \le \int F\,d\mu-b_n+Cv.                                     \tag{7}
+\]
+All the omitted integrals are nonnegative. This observation is useful even when the ordinary potentials of $\mu$ are discontinuous.
+
+
+\section*{3. Limits of portions of a dual system}
+
+For a finite collection of indices, positive $w_i$ and $0<r_i<1$, replace every $z\in Z_i$ by normalized arclength on its radius-$r_i$ circle, with weight $w_i$. Call the resulting measure $\sigma$, and put $M=\sum_iw_i d_i$, $B=\sum_i w_i\ell_i$. The elementary circle mean formula and (1)--(2) yield
+\[
+ I(\sigma)+2MB\ge-\sum_i w_i^2 d_i\log(1/r_i).
+\]
+Indeed the ordered blocks between different centers contribute at least the logarithms of the distances of their centers. This follows by applying the circle formula successively, even for intersecting circles. Each self term contributes $\log r_i$. Consequently
+\[
+ 0\le -I(M\mu-\sigma)\le
+  2M\sum_i w_i\int H_i^{\sqrt{r_i}}d\mu
+  +\sum_i w_i^2d_i\log(1/r_i)-M^2 I(\mu).                          \tag{8}
+\]
+The left side, usually discarded when estimating the mass, provides the compactness information.
+
+\textbf{Theorem 2 (limits of dual root measures).} Assume $\lambda_0=\lambda$. Fix any minimizer $\mu\in\mathcal K$. For any choice of sublists $S_n$ in (6) form
+\[
+ \rho_n=\sum_{i\in S_n}a_{n,i}\sum_{z\in Z_i}\delta_z .
+\]
+Pass to one subsequence on which both the root measures and all the retained coefficients converge. On this subsequence put $\beta_i=\lim_n\mathbb{I}_{i\in S_n}a_{n,i}$. Then along this same subsequence
+\[
+ \rho_n\rightharpoonup \sum_i \beta_i\sum_{z\in Z_i}\delta_z + m\mu,
+ \qquad m\ge0,\qquad m I(\mu)=0.                                    \tag{9}
+\]
+Every $\beta_i>0$ forces $\int H_i\,d\mu=0$ for every minimizer. If $m>0$ the minimizer is unique. The result only requires (6), the bounded complexity sum and (7), so it applies to fields with sufficient regularity for (5) independently of analyticity. The decomposition concerns \textbf{arbitrary} sublists and is not an assertion that the full coefficient limits are independent of the sequence chosen.
+
+\textit{Proof.} Uniform total mass and $\int\log^+|z|\,d\rho_n\le C$ give tightness. Take a weakly convergent subsequence and diagonalize the individual coefficients. Evaluating (6) at the level of integrals against an optimizer proves the saturation claim. The contribution of the first $k$ indices converges in total variation for fixed $k$. Let $k$ grow to infinity sufficiently slowly along this subsequence, so that its total variation error relative to the first $k$ limiting terms tends to zero. The series of limiting atomic contributions is finite in mass by Fatou's lemma. The remainder converges weakly to a positive measure $\rho'$. In the remainder the largest individual weight $u_n$ tends to zero, since every index ever carrying weight at least $u>0$ satisfies $d_i+h_i\le C/u$.
+
+Write $M_n$ for the remaining mass. If its limit $m$ is zero there is nothing to prove. Otherwise use these remaining weights in (8), with a common $v_n=\exp(-1/\sqrt{u_n})$ and $r_i=v_n^2$ for large $n$. The circle measures have the same weak limit as the unsmoothed remainder by tightness and vanishing radii. By (7) the first positive term is $O(\lambda-b_n+v_n)$ and the second at most $2M_n\sqrt{u_n}$. Nonnegativity forces $m I(\mu)=0$. The limiting version of the energy criterion from Section 2 gives $\rho'=m\mu$. The same subsequence and the same remainder work for every minimizer. This proves (9).
+
+\textbf{Lemma 3 (finiteness away from the interval).} Fix a finite-energy probability $\mu$ on $J$ with $I(\mu)\ge0$. For each $\eta>0$ only finitely many $i$ can have both $\int H_i\,d\mu=0$ and $\operatorname{dist}(Z_i,J)\ge\eta$.
+
+\textit{Proof.} At distance at least $\eta$ one has $\log|x-z|\ge\log^+|z|-C_{J,\eta}$ for every $x\in J$. Thus $h_i\le C_{J,\eta}d_i$. Along an infinite sequence we can assume $d_i\to\infty$. Its normalized root measures are tight by this same bound. In (8) take the single weight $1/d_i$ and $r_i=\exp(-\sqrt{d_i})<\eta$. The truncated integral vanishes, since truncation changes nothing. The right side is at most $1/\sqrt{d_i}$. Any weak limit must be $\mu$, whereas the normalized root measures stay outside a fixed open neighborhood of $J$. This contradiction proves the lemma.
+
+\section*{4. A holomorphic obstruction}
+
+Suppose now that (3) fails. Extend $F$ holomorphically to a bounded open ellipse $\Omega$ about $J$ with closure inside its domain of analyticity. For all sublists of (6) let
+\[
+ g(z)=F'(z)-\mathcal C\rho_n(z),\qquad
+ \mathcal C\rho_n(z)=\int (z-w)^{-1}\,d\rho_n(w).
+\]
+
+\textbf{Lemma 4.} There are a compact $K\subset\Omega$ and $c,\eta>0$ such that, for all sufficiently large $n$ and every sublist, $|g|\ge c$ on a subset of $K$ of planar area at least $\eta$.
+
+\textit{Proof.} Otherwise exhaust $\Omega$ by compact sets, send both constants to zero and select a sequence of sublists with $n\to\infty$ on which $g\to0$ locally in planar measure. Pass to (9). Bounded masses and weak convergence imply $L^1_{\mathrm{loc}}$ convergence of the Cauchy transforms. In fact a continuous cutoff of the kernel at radius $r$ introduces local $L^1$ error $O(r)$ times the mass. The bounded continuous cutoffs converge by testing against the measures and then integrating in $z$. Thus $\mathcal C\rho=F'$ almost everywhere in $\Omega$ for the limit $\rho$. The distributional identity $\partial_{\bar z}\mathcal C\rho=\pi\rho$ implies $\rho(\Omega)=0$. One obtains the identity by integrating the kernel against a test derivative off a small disk, then shrinking the disk.
+
+Since $J\subset\Omega$, (9) forces $m=0$. All surviving $Z_i$ are separated from $J$ by the fixed distance to the complement of $\Omega$. Lemma 3 makes their list finite. On $J$, $F'=\sum \beta_i H_i'$ by conjugation invariance. Integrate on the connected interval and use saturation at a minimizer to identify the constant as $\lambda$. This gives (3), a contradiction.
+
+
+\section*{5. Replacing rational degree by the number of removed poles}
+
+Here is a separate analytic estimate. Suppose $\tau$ is a probability on $J$ with
+\[
+       \sup_{z\in\mathbb C}\int\log^-|x-z|\,d\tau(x)\le L.             \tag{10}
+\]
+This implies in particular that $\tau$ has no atoms. Let $g$ be as in Section 4, with $D$ the total number of roots in its list. For all sufficiently large $n$ we have
+\[
+ \int\log^-|g|\,d\tau\le C_L(D+1),\qquad
+ \#\{x\in J:g(x)=u\}\le C(D+1)\quad(|u|\le c/2).                    \tag{11}
+\]
+At poles the integral can be defined arbitrarily. Constants use the fixed data in Lemma 4.
+
+To prove this, set
+\[
+ Q(z)=\prod_\alpha\frac{z-\alpha}{\max(1,|\alpha|)},\qquad
+ h_u=(g-u)Q,
+\]
+using all the roots in the list, with the empty product equal to one. Each $h_u$ is holomorphic on $\Omega$. Each factor of $Q$ is bounded by $1+\sup_\Omega|z|$. When one factor is canceled, the additional scalar $1/\max(1,|\alpha|)$ is at most one. Since the sum of the residues is bounded, both $|h_u|$ and $|Q|$ are bounded above by $\exp(C(D+1))$. On the compact set $K$ the area integral of $(\log^+|\alpha|-\log|z-\alpha|)_+$ is bounded uniformly for $\alpha\in\mathbb C$, by local integrability and comparison at infinity. Lemma 4 therefore gives a point $z_0\in K$, away from all poles, where $|g(z_0)|\ge c$ and $|Q(z_0)|\ge\exp(-C'(D+1))$. Thus $|h_u(z_0)|\ge\exp(-C''(D+1))$ simultaneously for $|u|\le c/2$.
+
+For completeness map $\Omega$ conformally onto the unit disk by $\psi$. Fix $0<r<R<1$ with $\psi(J\cup K)$ in the closed radius-$r$ disk. Normalize $h_u\circ\psi^{-1}$ by the preceding upper bound to a function $H$ of modulus at most one. Divide out the finite Blaschke product for all its zeros of modulus at most $R$, including multiplicities. The quotient has modulus at most one throughout the disk, by the maximum principle on concentric disks with radii tending to one. Each removed factor has modulus at most a fixed $\kappa<1$ at $\psi(z_0)$ by compactness and the strict pseudohyperbolic inequality. Thus their number is $O(D+1)$. The negative logarithm of the modulus of the quotient is nonnegative harmonic on the open radius-$R$ disk, bounded by $O(D+1)$ at $\psi(z_0)$ and hence throughout the radius-$r$ disk by Harnack's inequality.
+
+For a removed zero $w$, the corresponding factor has modulus at $\psi(x)$ at least $|\psi(x)-w|/2\ge c_0|x-\psi^{-1}(w)|$. This uses a derivative bound for $\psi^{-1}$ on the closed radius-$R$ disk. Its negative log therefore has integral bounded by a constant plus $L$ by (10). Reassembling the factors proves the zero count and the integral estimate for $h_0$. The upper bound for $|Q|$ gives (11). This proof does not require that $F'$ have meromorphic continuation to the plane.
+
+\section*{6. Completing the estimate}
+
+We give the details to identify precisely where (1)--(2) are used. Put $T\ge2$, $\delta\le e^{-4T^2}$, and choose an inequality (6) with $\lambda-b_n\le\delta$ and $n$ large enough for Lemma 4. Write $a_i=a_{n,i}>0$ on the finite list, $t_i=\log^+(1/a_i)$ and $E=I(\mu)$. We can assume $E\ge1/\log T$. The negative part of the energy integral is bounded by a constant depending on $J$ because the positive part is bounded and $E\ge0$. Restrict $\mu$ to the closed set where its negative logarithmic potential is at most twice that bound plus one and normalize. This gives a probability $\tau\le2\mu$ satisfying (10). Indeed a nearest point $x$ of this set to $z$ satisfies $|x-y|\le2|z-y|$ for every $y$ in it.
+
+For $T\le s\le T^2$ delete the indices with $t_i>s$, of total weighted degree $M=\sum_{\rm deleted} a_i d_i$. Apply (8) to the deleted list with weights $a_i$ and $r_i=e^{-2s}$. The estimate (7) and $a_i<e^{-s}$ yield
+\[
+ ME\le 4\delta+2(C+s)e^{-s}
+\]
+by division when $M>0$. Let $f_s=F-b_n-\sum_{\rm retained}a_i H_i$. Its integral is at most $2\delta$. The regularized inequality in Section 2 gives the pointwise bound $f_s\ge-2sM-Ce^{-s}$, because the deleted truncated logarithms are at least $-2s$ and $\ell_i\ge0$. Thus
+\[
+             \int |f_s|\,d\tau\ll(1+s)^2(\log T)e^{-s}.              \tag{12}
+\]
+
+To control the retained degrees $D_s=\sum_{t_i\le s}d_i$, apply (8) to $t_i\le T^2$ with $w_i=(4t_i+2)^{-1}$ and $\sqrt{r_i}=e^{-2t_i-1}$. By (7) applied separately to each index,
+\[
+ \sum w_i\int H_i^{\sqrt{r_i}}d\mu
+   \le\sum\frac{w_i}{a_i}(2\delta+C e^{-2t_i-1})\ll 1,
+\]
+since $e^{-2t_i}\le a_i^2$, $1/a_i\le e^{2T^2} a_i$ and $\sum a_i\le C$. The last sum in (8) before the energy term is exactly the total mass. Therefore
+\[
+           \sum_{t_i\le T^2}\frac{d_i}{4t_i+2}\ll1/E.               \tag{13}
+\]
+
+On $J$ away from its poles $f_s'=g$ for the retained list. By (12) the set $|f_s|>e^{-s/2}$ has $\tau$-mass at most $1/4$ for large $T$. By (11) the set $|g|<e^{-s/4}$ has mass $O((D_s+1)/s)$. If this exceeds $1/4$ then $D_s+1\gg s$. Otherwise at least half the mass remains. Cut at all real poles and the solutions of $g=\pm e^{-s/4}$, taking $T$ large enough that $e^{-T/4}\le c/2$. The cut points have zero mass and are discarded. The number of pieces is $O(D_s+1)$ by (11). Within each piece meeting the remaining set, $g$ has constant sign and modulus at least $e^{-s/4}$. The remaining points therein have diameter at most $2e^{-s/4}$ by the mean value theorem. Their mass is at most $L/(s/4-\log 2)$ by using one of the points as center in (10). Thus again $D_s+1\gg s$.
+
+For large $T$ we have $D_s\gg s$ throughout the indicated range. At $s_j=2^jT\le T^2$ sum $D_{s_j}/s_j$. Each index contributes at most $2d_i/\max(T,t_i)\le12d_i/(4t_i+2)$. By (13), $\log T\ll 1/E$. Taking $T=\frac12\sqrt{\log(1/\delta)}$ gives the energy bound in (4).
+
+An optimizer has zero energy. Two different optimizers would have a midpoint of strictly positive energy, which proves uniqueness. Applying the bound to the midpoint of $\mu$ and the optimizer bounds $-I(\mu-\mu_F)$ by four times the energy bound. For probabilities on a fixed real compact interval, $W_1(\alpha,\beta)^2\ll_J-I(\alpha-\beta)$ for finite energies, as follows. For $\xi=\alpha-\beta$ of zero mass,
+\[
+ -I(\xi)=\int_0^\infty|\widehat\xi(t)|^2\,dt/t,\qquad
+ \widehat\xi(t)=\int e^{-itx}d\xi(x).
+\]
+Insert $e^{-bt}$ with $b>0$, expand the square and replace $\cos(tu)$ by $\cos(tu)-1$ using zero mass. This is $O(t^2)$ at zero for bounded differences $u$, justifying Fubini. Integration gives $-\tfrac12\log(1+u^2/b^2)$ by differentiation in $u$. Discard the constant and let $b$ decrease to zero using monotone convergence separately on the finite self and mutual terms. Extend any real 1-Lipschitz test on $J$, normalized to vanish at its left endpoint, linearly to a compactly supported function with uniformly bounded $H^1$ norm. Fourier inversion and Cauchy--Schwarz against the displayed integral bound its pairing with $\xi$ by $O_J(\sqrt{-I(\xi)})$. Taking the supremum proves the Wasserstein estimate by Kantorovich--Rubinstein duality. This completes Theorem 1.
+
+
+\section*{7. Applications and sharpness}
+
+\subsection*{7.1. Analytic statistics of conjugates}
+
+Take all primitive irreducible integer polynomials of positive leading coefficient and degree. By \href{https://arxiv.org/pdf/2111.12660}{Smith, Proposition 5.7 and Theorem 1.5}, $\mathcal K=\mathcal P$ consists of the limiting conjugate distributions on $J$. In particular the nonnegative-energy hypothesis imposes no extra restriction in this application. The preceding argument establishes its own dual approximation in Section 2.
+
+Every nonconstant entire function real on $J$ has a unique arithmetic minimizer and maximizer of zero energy, with (4) at both ends. Indeed differentiation of a nonempty (3) gives a rational function with strictly positive residues at its poles, impossible for an entire derivative by the identity theorem. This also applies to any analytic field whose derivative cannot agree on $J$ with such a sum. Examples include $x^s$ on $J\subset(0,\infty)$ for nonintegral real $s$, since its derivative has nontrivial monodromy around zero.
+
+Consider finitely many entire real tests $F_1,\ldots,F_k$ linearly independent modulo constants. Their joint attainable expectation body in $\mathbb R^k$ is full dimensional and strictly convex, and every boundary point determines the entire limiting distribution of conjugates uniquely. To see this, every nonzero direction has a unique maximizer among measures. The equilibrium laws of two distinct subintervals of length greater than four are different feasible measures, so no such direction can be constant on the whole class. The rates in (4) are uniform over unit directions. In a putative failure of Lemma 4 for such directions and dual errors tending to zero, take a converging subsequence of the directions. The fields and their derivatives converge uniformly on the fixed closed ellipse. Apply (7) at a minimizer for the limiting direction, whose field error tends to zero by uniform convergence. The same proof gives (3) for the limiting nonconstant entire field, a contradiction. The other bounds are then uniform as well. In particular this works for finitely many distinct positive Laplace parameters $F_j(x)=e^{-t_j x}$. Consequently every supporting cap of height $\delta$ has inverse image of $W_1$-diameter $O(1/\sqrt{\log\log(1/\delta)})$. For the support function $h$ and its unique maximizers $y_u$ the inequality $0\le h(v)-h(u)-(v-u)\cdot y_u\le(v-u)\cdot(y_v-y_u)$ gives continuous differentiability away from zero. The gradient has the same continuity modulus on the unit sphere, by applying the cap bound to $h(u)-u\cdot y_v\le 2\sup\|y\|\|u-v\|$.
+
+For clarity one can transfer this to the empirical laws of monic irreducibles with all $d\ge2$ roots in $J$. Smooth each root by (5) with $y=d^{-2}$. The average smoothed law has integral of $\log|P|$ at least $-2y\deg P$ for any other primitive irreducible by the resultant. For the original polynomial the diagonal contributes $\log(y^2/2)$ and the off-diagonal sum divided by $d$ is nonnegative by the discriminant. Add the arcsine measure with weight $(2y+\log(2/y^2)/d)/c_J$ and renormalize. The corrected measure is arithmetic, hence of nonnegative energy. Its distance from the empirical law is $O_J((\log d)/d)$, since each chart is bounded Lipschitz and its smoothing costs $O_J(y\log(2/y))$. Apply (4) after increasing the mean error by $O_{J,F}((\log d)/d)$.
+
+\subsection*{7.2. Incomplete and nonarithmetic systems}
+
+The proof allows arbitrary deletion of constraints if $I\ge0$ is retained explicitly. There is no requirement that the remaining tests be multiplicatively complete or indexed by any ring. For an example with infinitely many nonalgebraic locations, take $Z_i=\{\pi+2i\}$, $i=1,2,\ldots$, and $\ell_i=0$, together with an optional singleton at zero. Both separation conditions hold. The portion of the list far from $J$ is redundant, so this simple example illustrates the hypotheses but does not test their full strength. A less trivial infinite system is obtained by translating the roots of \textbf{all} monic irreducible integer polynomials by the same transcendental real number. Distances and discriminants are unchanged, and bounded complexity still gives finiteness by translation back. One may superimpose an independent finite family separated by at least one from all other points if first restricting the initial list accordingly.
+
+\subsection*{7.3. A nonsingleton exposed face for the complete arithmetic system}
+
+Take $J=[1/10,10]$ and $F(x)=\log x$. For each $6<t\le8$ let $\tau_t$ be the arcsine probability on $[2,t]$. Above $u$ lift it with equal weights on the two roots of $x^2-ux+1=0$ to a measure $\sigma_t$ on $J$. The extreme roots for $u=8$ are $4\pm\sqrt{15}$, both inside $J$. Then $\int\log x\,d\sigma_t=0$ and
+\[
+  2 U_{\sigma_t}(z)=\log|z|+U_{\tau_t}(z+1/z)\quad(z\ne0).
+\]
+For any integer polynomial $P$ of leading coefficient $a$ with $P(0)\ne0$, summing this inequality at its roots gives
+\[
+  2\int\log|P|\,d\sigma_t\ge\log|a|+\log|P(0)|\ge0.
+\]
+Here $U_{\tau_t}\ge\log((t-2)/4)>0$. Factors $X$ contribute zero. Therefore the measures are arithmetic. Integrating the displayed potential identity on $J$ gives $I(\sigma_t)=\frac12\log((t-2)/4)>0$. Their pushforwards have different supports, hence they are distinct. This is an analytic nonconstant objective with a continuum of positive-energy minimizers, showing why the alternative (3) cannot be removed. The same lift at $t=6$ has energy zero. On the smaller interval $[3-2\sqrt2,3+2\sqrt2]$ that lift is the unique arithmetic minimizer even though (3) still holds there. Indeed $2U_{\sigma_6}(x)=\log x$ throughout that interval, whence $-I(\mu-\sigma_6)=\int\log x\,d\mu-I(\mu)$. At the minimum the right hand side is nonpositive, forcing equality of measures.
+
+Finally, analyticity cannot simply be weakened to smoothness. On $J=[0,12]$ let $F$ be zero on $[0,8]$ and $\exp(-1/(x-8)^2)$ to the right of 8. The arcsine measures of $[0,6]$ and $[1,8]$ are both arithmetic minimizers with positive energy. No (3) can hold, since its right hand side is analytic.
+
+\section*{8. Sources, checks and limitations}
+
+The integer-polynomial motivation comes from \href{https://arxiv.org/pdf/2304.10021}{Orloski and Talebizadeh Sardari, \S 9}, \href{https://arxiv.org/pdf/2401.03252}{Orloski, Talebizadeh Sardari and Smith} and \href{https://doi.org/10.4007/annals.2024.200.1.2}{A. Smith}. The recent paper \href{https://arxiv.org/pdf/2609.03939}{Arithmetic probability measures, Theorems B and C} gives tests for arithmeticity of specified mixtures of equilibrium and harmonic measures. The question here concerns arbitrary optimizers and the structure of supporting faces. Prior results on circle potentials, Cauchy transforms, analytic zero counts, compact separation and the energy inner product are used as classical tools.
+
+The individual monomial estimate following (5a) and the limiting criterion have been checked in Lean for finite measures under explicit integrability and convergence assumptions.
+
+The two hypotheses (1)--(2), the real interval, nonnegative energy and analyticity are explicit. We do not claim an analogue on arbitrary compact sets or for all smooth fields. This is a proposed proof. Its major verification needs are an independent audit of the two-stage weak limit in Theorem 2, the simultaneous estimate for $h_u$, and the rate transfer. The accompanying Lean files prove the kernel expansion and its equality criterion under explicit integrability hypotheses and parts of the arithmetic special case. They do not yet certify Theorems 1 and 2 end to end.\end{document}

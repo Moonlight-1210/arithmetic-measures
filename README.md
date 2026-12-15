@@ -1,0 +1,45 @@
+# Arithmetic measures and logarithmic energy
+
+Research drafts and Lean 4 proofs about extremal distributions of conjugates. These materials were developed with AI assistance and are open for independent verification. There is no claim of peer review or established priority.
+
+## Trace minimum
+
+Write $D$ for the supremum of constants $b$ in finite inequalities
+
+$$
+ b+\sum_i w_i\log |P_i(x)|\le x\qquad (x\ge0)
+$$
+
+with positive weights and nonzero integer polynomials. At zeros the inequality is interpreted by limits. The class of admissible probabilities on the nonnegative half-line has finite first moment and satisfies $\int\log |P|\,d\mu\ge0$ for every nonzero integer polynomial $P$. The code explicitly requires integrability and zero mass at roots because Lean defines the real logarithm at zero to be zero. We use $I(\mu)=\iint\log|x-y|\,d\mu(x)d\mu(y)$.
+
+* [TraceMain](Lean/TraceMain.lean) proves that the least mean is $D$, that the probability minimizing it is unique and that its energy is zero. The proof also gives a uniform upper bound of order $1/\log\log(1/\delta)$ on energy for mean at most $D+\delta$. Existence, finite-certificate normalization and the required energy inequality are proved in Lean.
+* [TraceAttainment](Lean/TraceAttainment.lean) gives a compact support bound strictly away from zero. [TraceLimit](Lean/TraceLimit.lean) proves convergence against continuous functions of at most linear growth for sequences passing each fixed polynomial test eventually and with mean tending to $D$. This includes the empirical conjugate distributions of pairwise distinct monic irreducibles with all roots nonnegative real and normalized traces tending to $D$.
+* [TraceRepulsionMain](Lean/TraceRepulsionMain.lean) proves vanishing of the log absolute discriminant divided by degree squared in that regime. For two such sequences with distinct polynomials at each sufficiently late index it also proves vanishing of the log absolute resultant divided by the product of degrees.
+
+**Boundary of the formal result.** [TraceAlgebraic](Lean/TraceAlgebraic.lean) defines the cofinite algebraic trace liminf and proves the lower bound $D$. The reverse comparison is equivalent to there being infinitely many totally nonnegative algebraic integers of normalized trace below each $t>D$. This approximation assertion is an explicit hypothesis in the two declarations for [Conjectures 9.1 and 9.2 of Orloski and Talebizadeh Sardari](https://arxiv.org/pdf/2304.10021v2#page=39). The manuscript invokes [Smith's trace comparison](https://arxiv.org/pdf/2111.12660v2#page=39) for that step. No numerical evaluation of the trace constant is claimed.
+
+## Other results
+
+* The [weighted determinant argument](Manuscripts/SmithEnergy.md) proves nonnegative energy on the full real line under the polynomial tests. [ChebEnergy](Lean/ChebEnergy.lean) allows a loss $H\deg P$ in each test for $H\ge0$ and proves $I(\mu)\ge-2H$ without a support or moment bound. [ChebSharp](Lean/ChebSharp.lean) proves that the coefficient 2 is optimal.
+* [ChebCertificate](Lean/ChebCertificate.lean) characterizes the inequalities $\|P\|_K\ge e^{-H\deg P}$ on compact real sets by a single probability satisfying the relaxed tests. [ChebValue](Lean/ChebValue.lean) proves attainment of the threshold on nondegenerate intervals.
+* [RootSplitOrdinary](Lean/RootSplitOrdinary.lean) studies the limiting root measures of sublists of auxiliary polynomials. [RootSplitTrace](Lean/RootSplitTrace.lean) extracts a common subsequence with the atomic and residual decomposition for ordinary trace certificates. The general analytic-field classification in the manuscript remains a paper proof. Consult the hypotheses of each declaration for the precise scope.
+
+## Manuscripts
+
+| Draft | Focus |
+|---|---|
+| [Quantitative rigidity at the Schur–Siegel–Smyth trace minimum](TraceRigidity.pdf) · [TeX](Manuscripts/TraceRigidity.tex) | Trace, stability, exceptional polynomials and conjugate statistics |
+| [Exposed faces of measures under logarithmic constraints](AnalyticFaces.pdf) · [TeX](Manuscripts/AnalyticFaces.tex) | Analytic fields, finite active constraints and limiting dual configurations |
+| [Arithmetic moment bodies and extremal Frobenius distributions](Manuscripts/GeneralRigidity.md) | Further applications in prose |
+
+## Reproducing the checks
+
+The toolchain is Lean 4.33.1 and the pinned [mathlib revision](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474) is recorded in the Lake configuration. With elan, Git and Python 3.10 or later installed, run the commands from the repository root.
+
+~~~sh
+lake update
+lake exe cache get
+python verify.py
+~~~
+
+For an existing checkout with built dependencies, use **python verify.py --packages PATH** where PATH contains mathlib and its sibling packages. Pass a module name such as **TraceMain** to check its dependency closure. Each run builds local modules in a fresh temporary directory. The [verification record](Verification.md) includes SHA-256 hashes and the exact declarations checked with Lean's axiom printer. Reviewing the statements and their mathematical interpretation remains essential.
