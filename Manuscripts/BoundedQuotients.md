@@ -1,6 +1,6 @@
 # The integer self-test and continued fraction digits on a unimodular orbit
 
-**Status.** Research note for independent review. [DigitBlocks](../Lean/DigitBlocks.lean) verifies the real diagonal and the inequalities for individual pairs in the disk product. The global bounds, continued fractions and asymptotics here are paper arguments. For the connection with polynomial fields see the [sign criterion](CubicFamily.md) and for the other root signatures see the [classification](Signature.md).
+**Status.** Research note for independent review. [DigitBlocks](../Lean/DigitBlocks.lean) verifies the real diagonal and the inequalities for individual pairs in the disk product. [NeonDigitLower](../Lean/NeonDigitLower.lean) verifies the factorization lower bound and the height comparisons for the specified root data. [NeonCF](../Lean/NeonCF.lean) verifies the continued fraction and lattice estimates. See the [main draft](../Orbit.pdf) for the stronger reduction and counting results. For the connection with polynomial fields see the [sign criterion](CubicFamily.md) and for the other root signatures see the [classification](Signature.md).
 
 ## 1. Setup and results
 
@@ -252,7 +252,7 @@ Divide by $\log Y$, use $S/H=(2/d)\log E/\log Y$, and let $\varepsilon\downarrow
 
 ## 6. Scope
 
-Equations (2), (3) and (14) are elementary consequences of the ordered disk product, the unimodular determinant and continued fraction identities. Equation (4) uses Roth's theorem and gives no effective constant at the critical exponent. The statements concern the restricted unimodular orbit of one fixed form. No distribution law for algebraic continued fractions is used or deduced. This is an analytic proof for review. The continued fraction estimates and asymptotics have not been verified in Lean.
+Equations (2), (3) and (14) are elementary consequences of the ordered disk product, the unimodular determinant and continued fraction identities. Equation (4) uses Roth's theorem and gives no effective constant at the critical exponent. The statements concern the restricted unimodular orbit of one fixed form. No distribution law for algebraic continued fractions is used or deduced. This is an analytic proof for review. The uniform asymptotics and the full theorem have not been verified in Lean.
 
 
 

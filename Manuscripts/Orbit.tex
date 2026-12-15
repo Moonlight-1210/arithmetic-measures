@@ -1,0 +1,1406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[width=148mm,height=225mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exceptional polynomials on unimodular orbits and continued fractions},
+pdfsubject={Weighted integer Chebyshev inequalities and binary forms}}
+\DeclareMathSizes{10.95}{10.95}{7}{5}
+\DeclareMathSizes{10}{10}{7}{5}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prop}[lem]{Proposition}
+\newtheorem{cor}[lem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[lem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathrm{GL}_2(\Z)}
+\newcommand{\adm}{\mathcal A_f}
+\newcommand{\Orb}{\mathcal O_f}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ds}{\operatorname{disc}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\dis}{\displaystyle}
+\newcommand{\vphi}{\varphi}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.2em}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 3pt}
+\clubpenalty=8000 \widowpenalty=8000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@orbit{\def\@oddhead{\small\itshape Exceptional polynomials on unimodular orbits\hfil\normalfont\small\thepage}%
+\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{orbit}
+\AtBeginDocument{\DeclareFontFamily{U}{msb}{}\DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-14pt plus -3pt minus -2pt}{6pt}{\normalfont\bfseries\fontsize{13}{16}\selectfont}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-11pt plus -2pt minus -2pt}{4pt}{\normalfont\bfseries}}
+\makeatother
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\bfseries\fontsize{17}{21}\selectfont Exceptional polynomials on unimodular\\[4pt]
+orbits and continued fractions\par}
+\medskip
+{\small Research draft \enspace$\cdot$\enspace 15 December 2026}
+\end{center}
+\begin{abstract}
+For a primitive irreducible integer polynomial with no zero in $[0,1]$,
+we ask how far its swept root measure can violate a weighted integer
+Chebyshev inequality as the external field varies. We compute the
+largest positive violation and the rate at which polynomial fields
+approach it. A finite matrix criterion detects simultaneous
+violations for a prescribed list of irreducible factors. On a fixed unimodular orbit the violations are unbounded
+exactly when the form has one real root. In that case we reduce the
+minimization of the height-normalized functional to consecutive
+continued fraction convergents, up to a finite set. We give a uniform
+gap for intermediate fractions and an asymptotic formula for the minimum
+in terms of weighted partial quotients. A count with bounded error
+shows that unbounded partial quotients are equivalent to the
+occurrence of every nonnegative real number as a limiting value
+of the normalized functional.
+\end{abstract}
+
+\section{Introduction}
+
+Which irreducible factors can be forced into every nearly optimal
+integer polynomial by varying the weight on $I=[0,1]$? We study
+this question for factors with no zero in $I$. For a continuous real
+field $W$, write
+\begin{equation}\label{V}
+ V(W)=\sup_{\substack{Q\in\Z[X]\\ e=\deg Q\ge1}}
+ \inf_{x\in I}\left(W(x)-\frac1e\log|Q(x)|\right).
+\end{equation}
+Each test has value $-e^{-1}\log\norm{\exp(-eW)Q}_I$, where
+the norm is uniform and $e$ is the actual degree. At a zero of $Q$ the expression in parentheses is $+\infty$. The value is finite,
+as follows for example by integration against the arcsine probability
+in Section~\ref{sec:sweep}.
+
+Fix a primitive irreducible $P\in\Z[X]$ of degree $d\ge1$ and leading
+coefficient $L>0$, with no zero in $I$. Sweeping its roots onto $I$
+gives a probability $\mu_P$ and a height $H(P)$. For every $Q$ coprime
+to $P$ the nonzero integer resultant gives
+\[
+ \frac{1}{e}\int_I\log|Q|\dd\mu_P\ge -H(P).
+\]
+If this inequality also holds for $P$, averaging in \eqref{V} gives
+$V(W)\le H(P)+\int_I W\dd\mu_P$ for every $W$. Our question is how
+far the single missing test can invalidate this conclusion. The answer
+changes substantially as one varies the integral coordinates of the
+same binary form.
+
+\subsection{The test and the external field}
+Let
+\[
+ J(u)=\frac{2+u+u^{-1}}4,\qquad J(u(z))=z,\qquad 0<|u(z)|<1
+ \quad(z\in\C\setminus I).
+\]
+The two possible values are reciprocal and $J$ maps the unit circle
+onto $I$. Write $\sigma$ for normalized arc length on that circle
+and $\nu_z$ for its image under
+\[
+ \zeta\longmapsto J\left(\frac{u(z)+\zeta}{1+\overline{u(z)}\zeta}\right).
+\]
+For the roots $z_1,\ldots,z_d$ of $P$, put $u_i=u(z_i)$ and set
+\begin{equation}\label{H}
+ \mu_P=\frac1d\sum_i\nu_{z_i},\qquad
+ H(P)=\frac1d\left(\log L-\sum_i\log|u_i|\right).
+\end{equation}
+Thus $H(P)>0$. Define
+\begin{equation}\label{S}
+ L_P=\frac1d\log|P|,\qquad
+ S(P)=H(P)+\int_I L_P\dd\mu_P,\qquad
+ D_W(P)=V(W)-H(P)-\int_I W\dd\mu_P .
+\end{equation}
+We call $P$ exceptional if $D_W(P)>0$ for some continuous field $W$.
+Throughout the paper $\log$ is the natural logarithm and $t_+=\max(t,0)$.
+
+\begin{thm}[Field optimization]\label{thm:A}
+For each such $P$,
+\[
+ \sup_{W\in\Q[X]}(D_W(P))_+
+ =\sup_{W\in C(I,\R)}(D_W(P))_+=(-S(P))_+ .
+\]
+If $S(P)<0$, the maximizing continuous fields are exactly $L_P$
+plus a constant. Put $R_P=\max_i|u_i|$. For $n\ge1$,
+\begin{equation}\label{degree}
+ -S(P)-\sup_{\substack{W\in\R[X]\\ \deg W\le n}}D_W(P)
+ \asymp_P \frac{R_P^{n+1}}{n+1}.
+\end{equation}
+The same estimate holds with rational coefficients. The least degree
+of an exceptional polynomial is three.
+\end{thm}
+
+The constants in \eqref{degree} can depend on the polynomial. The
+lower estimate requires control of all the tests in \eqref{V}, even
+when a near-optimal test contains a large power of $P$. We obtain it by
+showing that a small loss in the deficit forces the field to be close
+to $L_P$ modulo constants in $L^1(\mu_P)$. For several polynomials
+we give a finite positive definiteness criterion for a common field
+and determine their limiting proportions in optimal products
+(Proposition~\ref{prop:multi}).
+
+\subsection{Changing integral coordinates}
+Fix a primitive irreducible $f\in\Z[X]$ of degree $d\ge2$ and leading
+coefficient $a_0>0$. For
+$T=\left(\begin{smallmatrix}a&b\\c&h\end{smallmatrix}\right)\in\G$
+let
+\begin{equation}\label{action}
+ T\xi=\frac{a\xi+b}{c\xi+h},\quad F(X,Y)=Y^d f(X/Y),\quad
+ P_T(X)=\pm F(hX-b,a-cX),
+\end{equation}
+where the sign makes the leading coefficient positive. We write
+$\adm$ for the matrices for which $P_T$ has no zero in $I$ and
+$\Orb=\{P_T:T\in\adm\}$. Integer translations show that $\adm$ is
+nonempty. All members of $\Orb$ have the same discriminant and
+splitting field as $f$.
+
+Let $k$ be the number of real roots of $f$ and let
+$\alpha_1,\ldots,\alpha_m$ be its roots in the upper half-plane,
+so $d=k+2m$. Define
+\begin{equation}\label{E}
+ E(T)=\exp(d^2 S(P_T)/2),\qquad Y(T)=\exp(dH(P_T)),\qquad
+ C_f=a_0^d\prod_{i,j=1}^m|\alpha_i-\overline{\alpha_j}|^2 .
+\end{equation}
+Products over $i,j$ include the diagonal. We use $\ll_f$ and $\asymp_f$
+for bounds up to positive constants depending only on $f$.
+
+\begin{thm}[Real roots]\label{thm:B}
+The behavior on $\adm$ is as follows.
+\begin{enumerate}
+\item If $k=0$, then $\inf E=C_f$ and the infimum is never
+attained. In particular, an exceptional member exists exactly when
+$C_f<1$.
+\item If $k\ge2$, then $S(P_T)\ge H(P_T)-O_f(1)$.
+Every sublevel set of $S$ in $\Orb$ is finite.
+\item If $k=1$, then $\inf S=-\infty$ and
+\[
+ \liminf_{\substack{T\in\adm\\H(P_T)\to\infty}}
+ \frac{S(P_T)}{H(P_T)}=-\frac{2}{d(d-2)} .
+\]
+\end{enumerate}
+Consequently the positive deficits on $\Orb$, with the field allowed
+to vary, are unbounded if and only if $k=1$.
+\end{thm}
+
+For a fixed continuous field the deficit tends to $-\infty$ with
+height. The order of the quantifiers in the last assertion is essential.
+For example $X^3-X-1$ gives infinitely many exceptional cubics of
+discriminant $-23$. More generally $X^d-2$ supplies examples in every
+odd degree $d\ge3$.
+
+\subsection{Reduction to convergents}
+Assume henceforth in this subsection that $k=1$, with real root $\beta$.
+The exponent suggested by Theorem~\ref{thm:B} leads to
+\begin{equation}\label{normal}
+ \Psi(T)=E(T)Y(T)^{1/(d-2)},\qquad
+ Q(T)=\max\{|a|,|a-c|\}.
+\end{equation}
+The two coefficients in $Q$ come from testing the endpoints $0$ and
+$1$. This cutoff belongs to the matrix. We also give a reduction for
+the intrinsic cutoff $H(P_T)$. Matrices are considered equivalent
+under $T\mapsto -T$ and reflection of the image, $T\xi\mapsto1-T\xi$.
+These operations preserve $Q,H,S$.
+
+Write $\beta=[b_0;b_1,b_2,\ldots]$, with convergents $p_j/q_j$,
+$p_{-1}=1$ and $q_{-1}=0$. Set
+\[
+ \tau_j=[b_{j+1};b_{j+2},\ldots],\qquad
+ \rho_j=\frac{q_{j-1}}{q_j},\qquad
+ T_j=\begin{pmatrix}
+ q_j&-p_j\\q_j+q_{j-1}&-p_j-p_{j-1}
+ \end{pmatrix}.
+\]
+In particular $T_j\beta=-1/(\tau_j-1)$ and $Q(T_j)=q_j$.
+For $x>1$, $s\ge0$, define
+\begin{align}
+ r&=\frac{d-1}{d-2},\quad
+ c_f=2C_f\prod_{i=1}^m|\beta-\alpha_i|^2,\quad
+ K_f=c_f|f'(\beta)|^{1/(d-2)},\label{K}\\
+ \Phi(x,s)&=\sqrt{x}\,(1+\sqrt{x})^{2/(d-2)}
+               \left(\frac{1+s}{x+s}\right)^r .\label{Phi}
+\end{align}
+When $d=3$, $K_f=2|\ds f|$ by the discriminant formula.
+
+\begin{thm}[Reduction of minima]\label{thm:C}
+There is a finite set $\mathcal F\subset\adm$ with the following
+property. Every minimizer of $\Psi$ under either $Q(T)\le X$ or
+$H(P_T)\le X$ is equivalent to a member of $\mathcal F$ or to
+a $T_j$, whenever the constraint set is nonempty. More precisely,
+for any $1<\gamma<3/(2\sqrt2)$, outside a finite set each $T$ not
+equivalent to a $T_j$ admits an index $j$ with
+\begin{equation}\label{gap}
+ Q(T_j)\le Q(T),\qquad H(P_{T_j})\le H(P_T),\qquad
+ \Psi(T)\ge\gamma\Psi(T_j).
+\end{equation}
+Along the convergents we have, uniformly in the digits,
+\begin{equation}\label{eq:T}
+ \Psi(T_j)=K_f\Phi(\tau_j,\rho_j)\big(1+O_f(q_j^{-3/2})\big).
+\end{equation}
+In particular,
+\[
+ \liminf_{\substack{T\in\adm\\ H(P_T)\to\infty}}\Psi(T)
+ =K_f\liminf_{j\to\infty}\Phi(\tau_j,\rho_j).
+\]
+\end{thm}
+
+No description of the digits of an individual algebraic number is
+assumed. The next statement records exactly what the minimum detects.
+For $X\ge1$ let
+\[
+ M(X)=\min_{\substack{T\in\adm\\ Q(T)\le X}}\Psi(T),\qquad
+ W_*(X)=\max_{q_j\le X}\frac{b_{j+1}}{(1+\rho_j)^{2r}} .
+\]
+
+\begin{thm}[Partial quotients]\label{thm:D}
+For all $X\ge1$,
+\[
+ M(X)\asymp_f \big(1+\max_{q_j\le X} b_{j+1}\big)^{-1/2}.
+\]
+If the partial quotients are unbounded, then
+\begin{equation}\label{record}
+ M(X)=\frac{K_f}{\sqrt{W_*(X)}}\big(1+O_f(W_*(X)^{-1/2})\big)
+ \qquad (X\to\infty).
+\end{equation}
+In particular $\inf_{\adm}\Psi>0$ if and only if $\beta$ has bounded
+partial quotients.
+\end{thm}
+
+The intermediate fractions also give a distribution law within
+one continued fraction step. For example, when $b_{j+1}\to\infty$
+along a subsequence, all nonnegative real numbers occur as limits of
+$\Psi$ at large height. Section~\ref{sec:count} proves a uniform count
+with bounded additive error.
+
+Our proof gives no effective threshold for \eqref{gap}. We use
+Roth's theorem to exclude a family of matrices under the height cutoff
+and to obtain the error term in \eqref{record}. We give elementary
+proofs of the reduction for $Q$ alone and of the boundedness criterion.
+The equivalence leaves open which alternative occurs for any given
+$\beta$ of degree greater than two.
+
+\subsection{Context and proof strategy}
+Pritsker \cite{Pritsker} uses weighted potential theory to study
+integer Chebyshev polynomials, their factors and their zero distributions.
+Qu and Yang \cite[Theorem 1.6]{QY} identify the negative logarithm
+of the integer Chebyshev constant with an essential minimum.
+The duality approach to essential minima is developed by
+Burgos Gil, Menares, Qu and Sombra \cite{BMQS}. For the numerical
+constant on $[0,1]$, see also Niedbala Giraudin \cite{NG}.
+Here the field may depend on an individual irreducible factor.
+We study the resulting deficit within a single integral equivalence
+class, keeping the degree and discriminant fixed. We use a positive
+deficit as a sufficient condition for a factor to be forced.
+We make no converse assertion for forced factors of zero deficit.
+
+Our main calculation keeps all diagonal terms when the swept integral
+is expressed as a product in the disk. Choosing either root of a conjugate
+pair gives two decompositions of the same block. Comparing
+them controls the error even when the transformed roots approach an
+endpoint. For one real root, the terms that survive cancellation are
+the values of two integral linear forms at $\beta$. Their signs and
+determinant select adjacent fractions bracketing $\beta$. The last
+step compares every such pair with consecutive convergents at the
+same or smaller cost.
+
+\subsection{Methodology and access to computations}
+This research draft was produced with substantial AI assistance.
+The human project initiator set the research and verification goals
+and directed the choice of scope. OpenAI Codex (GPT-6) was used in
+the mathematical exploration, formulation of the results, development
+and checking of the arguments, literature searches, preparation of
+references and drafting of the text. Codex and Google Antigravity
+(Gemini 4 Neon, Extra High) were used for Lean development.
+Python was used for exploratory computations and rational checks
+of the cubic example. All estimates needed below are proved in
+the text. There is no numerical input to the asymptotic results.
+
+The accompanying \href{https://github.com/Moonlight-1210/arithmetic-measures}{public source repository}
+contains Lean 4 and Mathlib proofs of selected results. In particular
+\texttt{CubicKernel} treats the integral identity and \texttt{CubicMain}
+contains the sign criterion, the minimal degree and a cubic witness.
+The stability estimate, the simultaneous criterion, the orbit
+reduction and the asymptotics in this draft are paper proofs. Independent mathematical review and
+author verification remain outstanding.
+
+
+\section{Sweeping and the optimization of the field}\label{sec:sweep}
+
+Let $\omega=J_*\sigma$ be the arcsine probability on $I$, with density
+$1/(\pi\sqrt{x(1-x)})$. Each $\nu_z$ is comparable with $\omega$.
+Indeed the disk automorphism in its definition takes $\sigma$ to
+a measure with density $(1-|u(z)|^2)/|\eta-u(z)|^2$ on the circle,
+by the derivative of its inverse. Thus $\mu_P$ has full support,
+and its density with respect to $\omega$ is bounded above and below
+by positive constants depending on $P$.
+
+\begin{lem}[Potential formula]\label{lem:potential}
+Take $z\notin I$, put $U=u(z)$ and let $w=J(V)$ with $0<|V|\le1$.
+Then
+\begin{equation}\label{potential}
+ \int_I\log|x-w|\dd\nu_z(x)
+ =\log|1-\overline U V|+\log|1-UV|-\log(4|V|).
+\end{equation}
+For $\omega$ the answer is $-\log(4|V|)$.
+If $w\ne z$, the right side of \eqref{potential} is at least
+$\log|z-w|+\log|U|$.
+\end{lem}
+
+\begin{proof}
+For $|\eta|=1$,
+\[
+ |J(\eta)-J(V)|=\frac{|1-\eta\overline V|\,|1-\eta V|}{4|V|}.
+\]
+If $|V|<1$, the logarithms of the numerator factors are harmonic on
+a neighborhood of the closed disk. Compose with the disk automorphism
+and apply the mean-value property at zero. For $\omega$ omit the
+automorphism. When $|V|=1$, first replace $V$ by $tV$ with
+$1/2\le t<1$. The identity
+\[
+ |1-te^{i\theta}|^2=(1-t)^2+t|1-e^{i\theta}|^2
+\]
+gives an integrable majorant for the absolute logarithm, including
+after a rotation or composition with the circle diffeomorphism.
+This proves the limit and integrability at the endpoints. Finally,
+\begin{align}
+ 4|UV|\,|J(U)-J(V)|&=|U-V|\,|1-UV|,\label{diffJ}\\
+ |1-\overline U V|^2-|U-V|^2&=(1-|U|^2)(1-|V|^2).\label{disk}
+\end{align}
+Together they imply the asserted inequality.
+\end{proof}
+
+Averaging the logarithm of a test polynomial against $\omega$ now
+gives a lower bound $-e\log 4$, since the leading coefficient is
+a nonzero integer. Thus $V(W)\le\int W\dd\omega+\log 4$.
+It follows directly from \eqref{V} that $V$ is $1$-Lipschitz in
+the uniform norm and $V(W+t)=V(W)+t$ for a constant $t$.
+
+\begin{prop}[The missing test]\label{prop:sign}
+For any continuous field $W$ we have $D_W(P)\le(-S(P))_+$.
+If $S(P)<0$ then $D_{L_P}(P)=-S(P)$.
+\end{prop}
+\begin{proof}
+For an integral $Q_0$ coprime to $P$, of degree $e_0$, use
+Lemma~\ref{lem:potential} for each root of $Q_0$ counted with
+multiplicity. Including the leading coefficient gives
+\begin{equation}\label{res}
+ \int_I\log|Q_0|\dd\mu_P
+ \ge -e_0H(P)+\frac1d\log|\Res(P,Q_0)|\ge -e_0H(P).
+\end{equation}
+This also holds for nonzero integer constants.
+By primitivity we may write every test $Q=P^\ell Q_0$ in $\Z[X]$
+with $Q_0$ coprime to $P$. Put $\lambda=e_0/e$. Then
+\begin{equation}\label{weighted}
+ \int_I \frac{\log|Q|}{e}\dd\mu_P
+ \ge -H(P)+(1-\lambda)S(P).
+\end{equation}
+Bounding the infimum in \eqref{V} by the integral proves the upper
+bound. Taking $Q=P$ shows $V(L_P)\ge0$ and gives the reverse
+inequality for this field if $S(P)<0$.
+\end{proof}
+
+Since $D_W(P)$ is $2$-Lipschitz in $W$, approximation by rational
+polynomials gives the equality of suprema in Theorem~\ref{thm:A}.
+For the uniqueness and rate assertions, we need a converse to this
+continuity estimate. Write
+\[
+ \mathcal N(g)=\inf_{t\in\R}\int_I|g-t|\dd\mu_P .
+\]
+
+\begin{lem}[Stability]\label{lem:stability}
+If $S(P)<0$, there is $B_P<\infty$ such that for all $W\in C(I,\R)$,
+\begin{equation}\label{stability}
+ \mathcal N(W-L_P)\le B_P\big(-S(P)-D_W(P)\big).
+\end{equation}
+\end{lem}
+\begin{proof}
+First, $\mathcal N(e^{-1}\log|Q|)$ is bounded uniformly over all
+tests. To see this, factor $Q$ into linear factors. For a single root
+$w=J(V)$ remove the constant $-\log(4|V|)$. Each of the two remaining
+logarithms on the circle has mean zero with respect to $\sigma$ and
+positive part at most $\log2$. Its absolute integral is at most
+$2\log2$. The comparison $\mu_P\ll_P\omega$ and the triangle
+inequality give a uniform bound $B$ for the normalized sum.
+
+Set $\Delta=-S(P)-D_W(P)$. For $\eps>0$, take a test $Q$ whose
+infimum in \eqref{V} is greater than $V(W)-\eps$. With
+$g=e^{-1}\log|Q|$ and the notation of \eqref{weighted}, the
+nonnegative function $W-g-V(W)+\eps$ has integral at most
+\[
+ \int_I W\dd\mu_P+H(P)-(1-\lambda)S(P)-V(W)+\eps
+ =\Delta+\eps-\lambda|S(P)|.
+\]
+In particular $\lambda\le(\Delta+\eps)/|S(P)|$ and
+$\mathcal N(W-g)\le\Delta+\eps$. For $\lambda>0$ we have
+$g-L_P=\lambda(e_0^{-1}\log|Q_0|-L_P)$.
+When $\lambda=0$ the difference is constant. Hence
+$\mathcal N(W-L_P)\le(1+2B/|S(P)|)(\Delta+\eps)$.
+Let $\eps$ decrease to zero.
+\end{proof}
+
+If equality holds in the optimization, \eqref{stability} and full
+support imply that $W-L_P$ is constant. Conversely adding a constant
+does not change $D_W(P)$.
+
+\begin{proof}[Proof of the degree estimate \eqref{degree}]
+Put $s_k=\sum_{i=1}^d u_i^k$. Conjugation invariance makes these
+numbers real. On writing $x=J(e^{i\theta})=(1+\cos\theta)/2$, the
+absolutely convergent Fourier expansion is
+\begin{equation}\label{fourier}
+ L_P(x)=H(P)-\log4-\frac{2}{d}
+                 \sum_{k=1}^\infty\frac{s_k}{k}\cos(k\theta).
+\end{equation}
+This follows by expanding the two logarithms in
+Lemma~\ref{lem:potential} on the unit circle. Truncation after $n$
+gives a polynomial in $x$ of degree at most $n$. Since
+$|s_k|\le dR_P^k$, the uniform error is at most
+$2R_P^{n+1}/((n+1)(1-R_P))$. Lipschitz continuity gives the desired
+upper bound for the loss.
+
+For a polynomial $W$ of degree at most $n$ and any $k>n$, integrate
+$(W-L_P-t)\cos(k\theta)$ against normalized arc length. The absolute
+value of the mean is $|s_k|/(dk)$ by orthogonality. Consequently
+\[
+ \frac{|s_k|}{dk}
+ \le \inf_{t\in\R}\int_I|W-L_P-t|\dd\omega
+ \ll_P\mathcal N(W-L_P).
+\]
+Let $V_*=(u_i^\ell)_{0\le\ell<d,\,1\le i\le d}$. Then
+\[
+ (s_{n+1},\ldots,s_{n+d})^{\top}
+      = V_* (u_1^{n+1},\ldots,u_d^{n+1})^{\top}.
+\]
+The Vandermonde matrix $V_*$ is invertible since the $u_i$ are
+distinct. Applying $V_*^{-1}$ gives $\max_{n<k\le n+d}|s_k|\gg_P R_P^{n+1}$. This block of $d$
+coefficients avoids any possible cancellation at a single index.
+Lemma~\ref{lem:stability} proves the lower bound. Rational
+approximation of the finitely many coefficients preserves the
+supremum at each fixed degree.
+\end{proof}
+
+\section{Several factors in one field}\label{sec:multiple}
+
+The argument with one missing test extends to simultaneous constraints.
+It also explains why a positive deficit forces the corresponding
+irreducible factor to occur with positive multiplicity.
+
+Let $P_1,\ldots,P_l$ be distinct polynomials as in Theorem~\ref{thm:A},
+of degrees $d_i$. Write $H_i=H(P_i)$, $\mu_i=\mu_{P_i}$ and
+$L_i=L_{P_i}$. Define the real matrix
+\begin{equation}\label{matrix}
+ \mathcal B_{ij}=-H_i-\int_I L_j\dd\mu_i .
+\end{equation}
+Its diagonal is $-S(P_i)$. For the roots of $P_i$ write $u_{i,a}$
+for their disk coordinates. Lemma~\ref{lem:potential} gives
+\[
+ \mathcal B_{ij}=\log4-H_i-H_j
+ -\frac{2}{d_i d_j}\sum_{a,b}\log|1-u_{i,a}u_{j,b}|.
+\]
+Thus $\mathcal B$ is symmetric. Its off-diagonal entries are strictly
+negative by \eqref{res}, since distinct irreducibles are coprime
+and the inequality in \eqref{disk} is strict for two interior points.
+
+\begin{prop}[Simultaneous deficits]\label{prop:multi}
+Suppose $l\ge1$. Let $\iota$ be the column of ones and let $t=(t_i)$ be
+componentwise nonnegative. There is a rational polynomial field
+$W$ for which $D_W(P_i)>t_i$ for all $i$ if and only if
+\begin{equation}\label{feasible}
+ \mathcal B\succ0,\qquad
+ \iota^\top\mathcal B^{-1}t<1.
+\end{equation}
+Here $\succ0$ denotes positive definiteness. The same criterion
+holds for continuous fields. If $\mathcal B$
+is positive definite, the largest common deficit is
+\begin{equation}\label{maxmin}
+ \max_{W\in C(I,\R)}\min_i D_W(P_i)
+ =\frac1{\iota^\top\mathcal B^{-1}\iota}=\eta.
+\end{equation}
+It is attained by $W_*=\sum_i\lambda_i^* L_i$, where
+$\lambda^*=\eta\mathcal B^{-1}\iota$. For this field all the
+deficits are $\eta$.
+\end{prop}
+
+\begin{proof}
+Given $W$, choose a test $Q$ of degree $e$ with value in \eqref{V}
+above $V(W)-\eps$, and write
+\[
+ Q=Q_0\prod_{j=1}^l P_j^{m_j},\qquad \lambda_j=m_jd_j/e,
+ \qquad \sum_j\lambda_j\le1
+\]
+with $Q_0$ coprime to every $P_j$. Integrating against each $\mu_i$
+and using \eqref{res} for $Q_0$ yields
+\begin{equation}\label{factorineq}
+ D_W(P_i)\le(\mathcal B\lambda)_i+\eps .
+\end{equation}
+By compactness there is a nonnegative vector $\lambda$ of sum at
+most one with $\mathcal B\lambda\ge(D_W(P_i))_i$.
+
+Suppose first that all the deficits exceed $t_i$. Then
+$\mathcal B\lambda>0$ and each $\lambda_i>0$ by the off-diagonal
+signs. If $\Lambda=\operatorname{diag}(\lambda_i)$, the matrix
+$\Lambda\mathcal B\Lambda$ has positive row sums and nonpositive
+off-diagonal entries. Its quadratic form is
+\[
+ \sum_i\lambda_i(\mathcal B\lambda)_i x_i^2+
+ \sum_{i<j}(-\mathcal B_{ij})\lambda_i\lambda_j(x_i-x_j)^2 .
+\]
+This proves positive definiteness. Conversely, every positive definite
+matrix with these off-diagonal signs has entrywise nonnegative inverse.
+Indeed for $y\ge0$ replacing $x$ by its componentwise absolute
+value can only decrease $x^\top\mathcal B x/2-y^\top x$.
+Uniqueness of the minimizer implies $\mathcal B^{-1}y\ge0$.
+The diagonal of the inverse is strictly positive, so applying the
+inverse to $\mathcal B\lambda>t$ proves \eqref{feasible}.
+
+Assume now \eqref{feasible}. Choose $s>0$ so that
+$\lambda=\mathcal B^{-1}(t+s\iota)$ has sum one.
+Its entries are positive. For $W=\sum_j\lambda_j L_j$ we have
+$V(W)\ge0$. Indeed rational probability vectors tending to $\lambda$
+are realized by products of the $P_j$, after clearing denominators
+in the weights divided by $d_j$. Their normalized logarithms converge
+uniformly to $W$. Hence $D_W(P_i)\ge t_i+s$. Approximate $W$ uniformly
+by a rational polynomial to retain all strict inequalities.
+
+Finally, applying $\iota^\top\mathcal B^{-1}$ to
+\eqref{factorineq} and letting $\eps\downarrow0$ gives
+$\iota^\top\mathcal B^{-1}(D_W(P_i))_i\le1$. Every coefficient
+in this row is positive. This proves the upper bound in
+\eqref{maxmin} and forces equality in every coordinate for the field
+constructed with $t=0$.
+\end{proof}
+
+In particular a fixed field has only finitely many deficits above
+any given positive threshold. Indeed \eqref{factorineq} for a single
+polynomial shows that every such polynomial divides a single test
+whose error is below the threshold. Moreover, for $S(P)<0$ the
+field $L_P$ exposes $P$ alone. We have $V(L_P)=0$ by
+Proposition~\ref{prop:sign}, and every other admissible irreducible
+has strictly negative deficit by the strict off-diagonal inequality.
+
+Two individually exceptional polynomials can be
+exceptional for the same field precisely when
+$\mathcal B_{12}^2<S(P_1)S(P_2)$. More generally, whenever
+$D_W(P)>0$, the one-factor case of \eqref{factorineq} gives
+\[
+ \frac{\deg(P)\operatorname{ord}_P(Q)}{\deg Q}
+ \ge\frac{D_W(P)-\eps}{-S(P)}
+\]
+for every test within $\eps$ of $V(W)$. At the maximizing field
+$W_*$ in \eqref{maxmin} the proportions are determined simultaneously.
+Multiplying \eqref{factorineq} by the nonnegative inverse gives
+$\lambda\ge\lambda^*-\eps\mathcal B^{-1}\iota$ coordinatewise.
+Since $\sum_j\lambda_j^*=1$, each proportion differs from
+$\lambda_j^*$ by $O_{\mathcal B}(\eps)$, and
+$\deg Q_0/\deg Q=O_{\mathcal B}(\eps)$.
+
+\section{The product formula and the least degree}\label{sec:degree}
+
+Summing \eqref{potential} over both root indices, with $w$ a root
+of $P$, gives
+\[
+ S(P)=2H(P)-\log4+\frac{2}{d^2}\sum_{i,j=1}^d\log|1-u_i u_j|.
+\]
+Here one sum was reindexed by conjugation. Equivalently,
+\begin{equation}\label{product}
+ \exp(d^2 S(P)/2)=
+ \left(\frac{\exp(dH(P))}{2^d}\right)^d
+             \prod_{i,j=1}^d |1-u_i u_j|.
+\end{equation}
+This is an ordered product. In particular the terms with $i=j$
+have not been removed.
+
+If every root of $P$ is real, then $\log|P|$ is concave on $I$.
+Both endpoint values are nonnegative by integrality. This gives
+$S(P)\ge H(P)$. For the remaining quadratic case, let $z,\bar z$
+be the roots and put $U=u(z)$ and $r_0=|U|$. By \eqref{diffJ},
+$4r_0^2|z-\bar z|=|U-\bar U|(1-r_0^2)$. Thus \eqref{product} becomes
+\[
+ e^{2S(P)}=|\ds P|\,\frac{|1-U^2|^2}{|U-\bar U|^2}\ge1
+\]
+since $|1-U^2|^2=|U-\bar U|^2+(1-r_0^2)^2$ and $|\ds P|\ge1$.
+
+\begin{prop}[An exceptional cubic]\label{prop:cubic}
+For $P=83X^3+199X^2-274X+77$ we have
+$\ds P=-23$, no zero on $I$, and $\exp(9S(P)/2)<2/3$.
+\end{prop}
+\begin{proof}
+The reduction modulo two is $X^3+X^2+1$, with no zero in
+$\mathbb F_2$, and $P$ is primitive. The cubic discriminant formula
+gives $-23$, so there is one real zero $\xi$. Substitution at
+$-7/2$ and $-17/5$ gives opposite signs. Writing the other roots
+as $z=x+iy$ and $\bar z$ with $y>0$, we obtain
+\[
+ -7/2<\xi<-17/5,\qquad
+ 1/2<x=(-199/83-\xi)/2<3/5.
+\]
+Since $|z-\xi|>39/10$, the product formula for the discriminant gives
+\[
+ y=\frac{\sqrt{23}}{2\cdot83^2|z-\xi|^2}<\frac1{40000}.
+\]
+
+Put $u(\xi)=-s$, $u(z)=U$ and $t=|U|$. Directly from $J$,
+\begin{equation}\label{focal}
+ |z|+|1-z|=\frac{t+t^{-1}}2,\qquad
+ (1-t^2)^2=2t(1+t)^2(|z|+|1-z|-1).
+\end{equation}
+Since $s+s^{-1}=2-4\xi$, we have $1/17<s<2/15$.
+Rationalizing the two distances gives
+\[
+ |z|+|1-z|-1
+ \le\frac{y^2}{2}\left(\frac1x+\frac1{1-x}\right)<3y^2 .
+\]
+It follows that $1-t^2<5y<1/8000$ and $t>99/100$. Group the
+nine factors in \eqref{product} as
+$(1-s^2)|1+sU|^4 |1-U^2|^2(1-t^2)^2$. We find
+\[
+ e^{9S(P)/2}
+ <\left(\frac{83\cdot17}{8}\right)^3\!
+ \left(\frac{100}{99}\right)^6
+ \left(\frac{17}{15}\right)^4\frac{4}{8000^2}
+ <\frac23 .
+\]
+All bounds here are rational after squaring the positive quantities
+in the bound for $y$.
+\end{proof}
+This completes the proof of Theorem~\ref{thm:A}.
+
+\section{Integral coordinates and the cases with several real roots}
+\label{sec:action}
+
+The linear substitution in \eqref{action} has integral inverse.
+Hence it preserves primitivity of the binary form. No root $\xi$
+of $f$ is rational, so $c\xi+h\ne0$. Factoring $F$ gives
+\begin{equation}\label{leading}
+ \lc(P_T)=a_0\prod_\xi |c\xi+h|,\qquad
+ T\xi-T\eta=\frac{\det(T)(\xi-\eta)}
+                  {(c\xi+h)(c\eta+h)} .
+\end{equation}
+The roots of $P_T$ are exactly the $T\xi$. The inverse map gives
+$\Q(T\xi)=\Q(\xi)$, proving irreducibility and invariance of the
+splitting field. In the discriminant the denominator factors from
+the differences cancel the factors in the leading coefficient,
+and $\det(T)^{d(d-1)}=1$. The real root count is also unchanged.
+Reflection preserves the height and the product \eqref{product},
+since $J(-u)=1-J(u)$. Its effect on the two rows $(a,b)$ and
+$(a-c,b-h)$ is to interchange and negate them.
+
+The constants appearing in the sharp estimates also have an intrinsic
+interpretation. In the following lemma $P_T$ may be taken for any
+$T\in\G$, without the restriction on its zeros.
+
+\begin{lem}[Independence of the representative]\label{lem:invariance}
+If $k=0$, then $C_{P_T}=C_f$. If $k=1$, then $K_{P_T}=K_f$.
+\end{lem}
+\begin{proof}
+Set $d_\xi=|c\xi+h|$. If $T$ reverses the half-planes we conjugate
+all representatives at once, which preserves the absolute products.
+By \eqref{leading}, each $d_{\alpha_i}$ occurs in $C_{P_T}/C_f$
+with exponent $2d-4m=2k$. Thus for $k=0$ the ratio is one,
+while for $k=1$ it is $d_\beta^d\prod_i d_{\alpha_i}^2$.
+In the latter case the extra product in $c_f$ contributes
+$d_\beta^{-2m}\prod_i d_{\alpha_i}^{-2}$. Consequently
+$c_{P_T}=d_\beta c_f$. Applying \eqref{leading} to the derivative,
+which is the leading coefficient times the product of differences
+from the real root, gives
+$|P_T'(T\beta)|=d_\beta^{2-d}|f'(\beta)|$.
+This cancels $d_\beta$ in \eqref{K}.
+\end{proof}
+
+\begin{prop}\label{prop:several}
+If $k\ge2$, there is a constant $c_*>0$ depending only on $f$ such
+that for every $T\in\adm$,
+\[
+ |P_T(x)|\ge c_*\,|P_T(0)|^{1-x}|P_T(1)|^x\qquad(0\le x\le1).
+\]
+\end{prop}
+\begin{proof}
+Choose two distinct real roots of $f$. Evaluation of a real linear
+form at these two points is an invertible linear map. One of the
+two roots, say $\xi$, satisfies $|c\xi+h|\gg_f(c^2+h^2)^{1/2}$.
+Its image $y=T\xi$ lies outside $I$. For a nonreal root $\alpha$
+set $z=T\alpha$ and $h_z=|\im z|$. By \eqref{leading} and the
+imaginary part formula,
+\[
+ \frac{|y-z|}{h_z}
+ =\frac{|\xi-\alpha|\,|c\alpha+h|}
+        {|c\xi+h|\,|\im\alpha|}\ll_f1 .
+\]
+It follows from the triangle inequality and $h_z\le|x-z|$ that
+$|x-z|\asymp_f |x-y|+h_z$ on $I$. Replace each nonreal factor
+$|x-z|$ of $|P_T|$ by $|x-y|+h_z$. The resulting positive function
+is comparable to $|P_T|$ uniformly in $T$, and is a constant times
+a product of positive affine functions on $I$. Its logarithm is
+concave. Interpolating at the endpoints proves the assertion.
+\end{proof}
+
+Both endpoint values of $P_T$ are nonzero integers. Integrating
+therefore gives $S(P_T)\ge H(P_T)-O_f(1)$. For any $P$ as in
+\eqref{H}, $|z_i|\le|u_i|^{-1}$, so each coefficient has modulus
+at most $2^d L\prod_i\max(1,|z_i|)\le 2^d\exp(dH(P))$.
+This proves the finiteness assertion of Theorem~\ref{thm:B}(2),
+including when a polynomial has infinitely many matrix representatives.
+
+
+\section{An exact factorization by conjugate pairs}\label{sec:block}
+
+For $T\in\adm$ and a root $\xi$ of $f$, introduce the linear forms
+and disk parameters
+\begin{align*}
+ X_\xi&=a\xi+b,\qquad Z_\xi=(a-c)\xi+b-h,\qquad
+ L_\xi=|X_\xi|+|Z_\xi|,\\
+ U_\xi&=u(T\xi),\qquad M_\xi=\frac{|c\xi+h|}{|U_\xi|},\qquad
+ \Delta_\xi=\sqrt{L_\xi^2-|c\xi+h|^2}.
+\end{align*}
+We use a subscript $i$ instead of $\alpha_i$ for these quantities.
+Since $X_\xi-Z_\xi=c\xi+h$, \eqref{focal} gives
+\begin{equation}\label{M}
+ Y=a_0\prod_\xi M_\xi,\qquad M_\xi=L_\xi+\Delta_\xi,\qquad
+ M_\xi(1-|U_\xi|^2)=2\Delta_\xi .
+\end{equation}
+For each nonreal root in the upper half-plane,
+$|\im(X_i\overline{Z_i})|=\im\alpha_i$ by unimodularity. Hence
+\begin{equation}\label{Delta}
+ \Delta_i^2=2\big(|X_i||Z_i|+\re(X_i\overline{Z_i})\big)
+ =\frac{2(\im\alpha_i)^2}
+             {|X_i||Z_i|-\re(X_i\overline{Z_i})}.
+\end{equation}
+The denominator is positive. The two expressions are useful in
+opposite sign configurations.
+
+For $1\le i,j\le m$ define
+\[
+ B_{ij}=\frac{M_iM_j}{4}|1-U_iU_j|^2,\qquad
+ D_{ij}=\frac{M_iM_j}{4}|1-U_i\overline{U_j}|^2 .
+\]
+These symbols are local to the disk calculation. Their product
+accounts for the four ordered factors contributed by the two
+conjugate pairs, with a scaling that cancels against $Y^d$.
+
+\begin{lem}[Two decompositions]\label{lem:blocks}
+For every $i,j$, including $i=j$,
+\begin{align}
+ B_{ij}D_{ij}
+ &=|\alpha_i-\overline{\alpha_j}|^2+\Delta_i\Delta_j D_{ij}
+ \label{block1}\\
+ &=|\alpha_i-\alpha_j|^2+\Delta_i\Delta_j B_{ij}.\label{block2}
+\end{align}
+In particular, if
+$R_{ij}=B_{ij}D_{ij}/|\alpha_i-\overline{\alpha_j}|^2$, then
+\begin{equation}\label{ratio}
+ R_{ij}>1,\qquad
+ R_{ii}=1+\frac{\Delta_i^4}{4(\im\alpha_i)^2},\qquad
+ R_{ij}=1+O_f((\Delta_i\Delta_j)^2)
+ \quad\mathrm{as}\ \Delta_i\Delta_j\to0 .
+\end{equation}
+\end{lem}
+\begin{proof}
+By \eqref{diffJ} and \eqref{leading},
+\[
+ \frac{M_\xi M_\eta}{4}
+ |U_\xi-U_\eta|\,|1-U_\xi U_\eta|=|\xi-\eta|.
+\]
+Use $\eta=\overline{\alpha_j}$ and \eqref{disk} for the first
+decomposition, and $\eta=\alpha_j$ for the second. In both,
+\eqref{M} supplies the term $\Delta_i\Delta_j$.
+All $\Delta_i$ are strictly positive. For $i=j$ we have
+$D_{ii}=\Delta_i^2$. For the remaining estimate put $v=\Delta_i\Delta_j$.
+Subtracting \eqref{block2} from \eqref{block1} gives
+\[
+ v(B_{ij}-D_{ij})=4\im\alpha_i\im\alpha_j .
+\]
+Thus $B_{ij}-v\gg_f v^{-1}$ for small $v$, and
+$D_{ij}=|\alpha_i-\overline{\alpha_j}|^2/(B_{ij}-v)\ll_f v$.
+Equation \eqref{block1} proves the relative error estimate.
+\end{proof}
+
+\subsection{No real roots}
+When $k=0$, the factors of $Y^d$ in \eqref{product} cancel exactly
+to give
+\begin{equation}\label{noreal}
+ E(T)=C_f\prod_{i,j}R_{ij}.
+\end{equation}
+Indeed each block contributes
+$16B_{ij}D_{ij}/(M_i^2M_j^2)$ and $16^{m^2}=2^{d^2}$.
+Every ratio is strictly greater than one.
+Now take $T$ with first row $(q,1)$ and second row $(2q-1,2)$,
+where $q$ tends to infinity through positive integers. The determinant
+is one and the endpoint forms are $q\alpha_i+1$ and
+$-(q-1)\alpha_i-1$. The denominator on the right of \eqref{Delta}
+is asymptotic to $2q^2|\alpha_i|^2$. Thus $\Delta_i\ll_f q^{-1}$
+and $E(T)=C_f(1+O_f(q^{-4}))$. This proves Theorem~\ref{thm:B}(1).
+
+\subsection{One real root}
+Assume $k=1$ from now on. Set
+\[
+ A=|X_\beta|,\qquad B=|Z_\beta|,\qquad t=U_\beta .
+\]
+Admissibility is equivalent to $X_\beta Z_\beta>0$ because
+$T\beta(T\beta-1)=X_\beta Z_\beta/(c\beta+h)^2$.
+In particular,
+\begin{equation}\label{betam}
+ M_\beta=(\sqrt A+\sqrt B)^2,\qquad
+ M_\beta(1-t^2)=4\sqrt{AB}.
+\end{equation}
+For the real root and the $i$th conjugate pair define
+$G_i=M_\beta M_i|1-t U_i|^2/4$.
+Since $t$ is real, the same difference formula gives
+\begin{equation}\label{realblock}
+ G_i^2=|\beta-\alpha_i|^2+2\sqrt{AB}\,\Delta_iG_i .
+\end{equation}
+Consequently $R_i=G_i^2/|\beta-\alpha_i|^2$ is greater than one
+and is $1+O_f(\sqrt{AB}\,\Delta_i)$ when $\sqrt{AB}\,\Delta_i$
+is small, by the positive root of this quadratic.
+
+\begin{prop}[Endpoint factorization]\label{prop:factor}
+If $k=1$ and $T\in\adm$, then
+\begin{align}
+ Y(T)&=a_0(\sqrt A+\sqrt B)^2\prod_i M_i^2,\label{Yexact}\\
+ E(T)&=c_f\sqrt{AB}\prod_i R_i\prod_{i,j}R_{ij}.\label{Eexact}
+\end{align}
+In particular $E(T)\ge c_f\sqrt{AB}$.
+\end{prop}
+\begin{proof}
+Equation \eqref{Yexact} follows from \eqref{M} and \eqref{betam}.
+In \eqref{product} the real diagonal contributes $4\sqrt{AB}/M_\beta$.
+Each real and complex block contributes
+$16G_i^2/(M_\beta^2 M_i^2)$. Including the complex blocks of
+\eqref{noreal} cancels the powers of $M_\beta$ and $M_i$, since
+$1+2m=d$ and $2+4m=2d$. The numerical factor left over is
+$2^{-d^2}4\cdot16^{m+m^2}=2$.
+\end{proof}
+
+Let $N=\max(|a|,|b|,|c|,|h|)$ and $Q=Q(T)$. The two endpoint
+rows determine $T$ by subtraction. For fixed nonreal $\alpha_i$
+the real-linear map $(u,v)\mapsto u\alpha_i+v$ is invertible, so
+$M_i\asymp_f L_i\asymp_f N$. Since
+\[
+ 1=|aZ_\beta-(a-c)X_\beta|\le Q(A+B),\qquad 1\le Q\le 2N,
+\]
+we obtain
+\begin{equation}\label{coarse}
+ Y\asymp_f N^{d-1}(A+B)\gg_f N^{d-2},\qquad
+ \Psi^2\gg_f (NA)(NB)^{d/(d-2)}\quad(A\le B).
+\end{equation}
+For the second inequality use \eqref{Eexact} and
+$Y\gg_f N^{d-1}B$. If $A\le B$, then $NB\ge1/4$.
+In particular $H(P_T)$ tends to infinity with $N$.
+A fixed bound on $Q$ also allows only finitely many matrices with
+$\Psi$ bounded. Indeed both $A$ and $B$ have a positive lower bound
+when the two coefficients of $\beta$ range over a fixed finite set,
+by irrationality and the nonzero rows. This proves that both minima
+in Theorem~\ref{thm:C} exist whenever the constraints are feasible.
+
+
+\section{Bracketing fractions and uniform asymptotics}\label{sec:brackets}
+
+The pairs of endpoint rows can be viewed as lattice bases. We first
+describe the bases for which their two coefficients of $\beta$ have
+opposite signs. The other possibility is treated in
+Section~\ref{sec:reduce}.
+
+\subsection{Description of the bases}
+The usual recurrence, with $(q_{-1},p_{-1})=(0,1)$ and
+$(q_0,p_0)=(1,b_0)$, is
+\[
+ (q_{j+1},p_{j+1})=b_{j+1}(q_j,p_j)+(q_{j-1},p_{j-1}).
+\]
+In particular the consecutive determinants alternate between $1$
+and $-1$. For a chosen index $j$ abbreviate
+\[
+ q=q_j,\quad p=p_j,\quad v=q_{j-1},\quad u=p_{j-1},
+ \quad\tau=\tau_j,\quad \rho=\rho_j .
+\]
+Expanding the continued fraction gives
+\begin{equation}\label{cf}
+ \beta=\frac{p\tau+u}{q\tau+v},\qquad
+ |q\beta-p|=\frac1{q\tau+v},\qquad v\beta-u=-\tau(q\beta-p).
+\end{equation}
+
+We recall the best approximation inequality, including the indexing
+convention if the first two denominators coincide. For $k'\ge1$
+choose the largest $j$ with $q_j\le k'$. Then
+\begin{equation}\label{best}
+ |k'\beta-\ell|\ge |q_j\beta-p_j|\qquad(\ell\in\Z).
+\end{equation}
+Indeed, write $(k',\ell)=i(q,p)+h'(v,u)$ in the unimodular basis.
+A strict improvement requires $|i-\tau h'|<1$. If $h'=0$ this
+forces $k'=0$. If $h'>0$ it forces $i\ge b_{j+1}h'$ and hence
+$k'\ge q_{j+1}$. If $h'<0$ it gives $k'<0$. These are contradictions.
+
+After reflection and an overall sign we may suppose $A<B$ and
+$a=q>0$ whenever the coefficient of the smaller form is nonzero.
+Equality $A=B$ is impossible since the signed forms have the same
+sign and $c\beta+h\ne0$. Write the two endpoint rows as
+\begin{equation}\label{rows}
+ (q,-p),\quad(-w,s),\qquad w>0
+\end{equation}
+in the opposite-sign case. The fractions $p/q$ and $s/w$ bracket
+$\beta$ and satisfy $|qs-wp|=1$. In particular $qB+wA=1$.
+
+\begin{lem}\label{lem:farey}
+If \eqref{rows} holds, $A<B$ and $q\ge2$, then $p/q=p_j/q_j$
+for some $j$. The matrix is
+\begin{equation}\label{Tjn}
+ T_{j,n}=\begin{pmatrix}q&-p\\q+w&-p-s\end{pmatrix},
+ \qquad (w,s)=(v+nq,u+np),\qquad 0\le n<b_{j+1}.
+\end{equation}
+Conversely these matrices are admissible and have $A<B$.
+\end{lem}
+\begin{proof}
+If $0<k'<q$, express $(k',\ell)=i(q,p)+l(w,s)$.
+We have $l\ne0$. If $i=0$, the error is at least $B$.
+Otherwise the two coefficients must have opposite signs, since
+the denominators are positive. The errors $q\beta-p$ and
+$w\beta-s$ also have opposite signs. Their contributions therefore
+add in absolute value, giving an error greater than $A$.
+By \eqref{best} with $k'=q$ and $\ell=p$, the last convergent
+with denominator at most $q$ must have denominator $q$. Its
+numerator is $p$, since both errors are at most $A<1/q\le1/2$.
+
+The integers $qs-wp=q(s-w\beta)+w(q\beta-p)$ and
+$qu-vp=q(u-v\beta)+v(q\beta-p)$ have absolute value one and the
+same sign by \eqref{cf}. Their equality implies
+$(w,s)=(v,u)+n(q,p)$ with integral $n$. As $0<v<q$, we have
+$n\ge0$. Now $s-w\beta=(\tau-n)(q\beta-p)$, so the sign and
+ordering of the errors require $\tau-n>1$. This is equivalent to
+$n<b_{j+1}$. The calculation also proves the converse.
+\end{proof}
+
+Here $T_{j,0}=T_j$. We call the terms with $n\ge1$ intermediate
+fractions. There may be many of them between two consecutive
+convergents. The following estimate is uniform in their number.
+
+\begin{prop}[Uniform evaluation]\label{prop:uniform}
+In \eqref{Tjn} put $x=\tau-n$ and $s'=w/q=\rho+n$. Then
+\[
+ A=\frac1{q(x+s')},\qquad B=\frac{x}{q(x+s')}.
+\]
+As $j\to\infty$, uniformly for $0\le n<b_{j+1}$,
+\begin{align}
+ E(T_{j,n})&=c_f\sqrt{AB}\big(1+O_f(q^{-3/2})\big),\label{asymE}\\
+ Y(T_{j,n})&=|f'(\beta)|(q+w)^{d-1}(\sqrt A+\sqrt B)^2
+                  \big(1+O_f(q^{-3/2})\big),\label{asymY}\\
+ \Psi(T_{j,n})&=K_f\Phi(x,s')\big(1+O_f(q^{-3/2})\big).\label{asymPsi}
+\end{align}
+\end{prop}
+\begin{proof}
+The formulas for $A,B$ follow from \eqref{cf} and
+$x+s'=\tau+\rho$. In particular $A<B\le1/q$. Write
+$\zeta_i=\alpha_i-\beta$. Then
+\[
+ X_i=q\zeta_i+O(1/q),\qquad Z_i=-w\zeta_i+O(1/q).
+\]
+After division by $q$ and $w$ respectively, the errors tend
+uniformly to zero since $w\ge1$. Thus
+$|X_i||Z_i|-\re(X_i\overline{Z_i})\asymp_f qw$.
+By \eqref{Delta},
+\[
+ \Delta_i\ll_f(qw)^{-1/2},\qquad
+ M_i=(q+w)|\zeta_i|+O_f\big(q^{-1}+(qw)^{-1/2}\big).
+\]
+In the second formula the relative error is $O_f(q^{-3/2})$.
+Since $a_0\prod_i|\zeta_i|^2=|f'(\beta)|$, this proves \eqref{asymY}.
+In \eqref{Eexact} each $R_i$ differs from one by
+$O_f(q^{-1}(qw)^{-1/2})$ and each $R_{ij}$ by $O_f((qw)^{-2})$.
+There are only finitely many factors for a fixed $f$, proving
+\eqref{asymE}. Multiplication and cancellation of the powers of $q$
+give \eqref{asymPsi}.
+\end{proof}
+
+For the consecutive convergents, $0\le\rho\le1$ and $\tau>1$.
+We obtain
+\begin{equation}\label{onconv}
+ Y(T_j)\asymp_f q_j^{d-2},\qquad
+ E(T_j)\asymp_f(q_jq_{j+1})^{-1/2},\qquad
+ \Psi(T_j)\asymp_f b_{j+1}^{-1/2}.
+\end{equation}
+In particular $S(P_{T_j})\to-\infty$. The heights tend to infinity,
+so these polynomials contain infinitely many distinct members of
+$\Orb$. This proves the unboundedness assertion of
+Theorem~\ref{thm:B}(3).
+
+
+\subsection{The cubic example revisited}
+Take $f(X)=X^3-X-1$ and let $\beta$ be its real zero. There is no
+rational zero, and the discriminant is $-23$. With
+$F(X,Y)=X^3-XY^2-Y^3$ one has
+\[
+ F(102,77)=-83,\qquad F(53,40)=77.
+\]
+Hence $102/77<\beta<53/40$. This interval is the image of
+$1<\tau<\infty$ under $\tau\mapsto(53\tau+49)/(40\tau+37)$.
+Since $[1;3,12,1,\tau]=(53\tau+49)/(40\tau+37)$, the first
+four convergents are $1$, $4/3$, $49/37$ and $53/40$. We obtain
+\[
+ T_3=\begin{pmatrix}40&-53\\77&-102\end{pmatrix},\qquad
+ P_{T_3}(X)=F(53-102X,40-77X).
+\]
+Expanding gives precisely $83X^3+199X^2-274X+77$ from
+Proposition~\ref{prop:cubic}. The direct estimate there proves
+exceptionality already at this index. The asymptotic argument
+only asserts it for all sufficiently large indices.
+
+\section{Reduction under two cutoffs}\label{sec:reduce}
+
+\subsection{The cost of an intermediate fraction}
+We start with a comparison that is independent of all estimates
+for algebraic irrational numbers.
+
+\begin{lem}\label{lem:cost}
+Let $0\le\rho\le1$ and let $n$ be an integer with $1\le n<\tau-1$.
+Put $h_0=1/(d-2)$ and
+\[
+ U=\frac{1+\rho+n}{1+\rho},\qquad
+ V_0=\frac{1+\sqrt{\tau-n}}{1+\sqrt{\tau}}.
+\]
+Then
+\begin{align}
+ \frac{\Phi(\tau-n,\rho+n)}{\Phi(\tau,\rho)}
+ &=U\sqrt{\frac{\tau-n}{\tau}}\,(UV_0^2)^{h_0}
+ \ge\frac{3}{2\sqrt2},\label{intermediate}\\
+ U^{d-1}V_0^2&\ge(3/2)^{d-2}.\label{heightgap}
+\end{align}
+\end{lem}
+\begin{proof}
+We have $U\ge(n+2)/2$, $(\tau-n)/\tau\ge1/(n+1)$ and
+$V_0\ge2/(1+\sqrt{n+1})$. For the last inequality the function
+$(1+\sqrt t)/(1+\sqrt{t+n})$ is increasing for $t\ge1$,
+as is seen by taking a logarithmic derivative. Therefore
+\[
+ UV_0^2\ge\frac{2(n+2)}{(1+\sqrt{n+1})^2}\ge1,\qquad
+ U\sqrt{\frac{\tau-n}{\tau}}\ge\frac{n+2}{2\sqrt{n+1}}
+                              \ge\frac3{2\sqrt2}.
+\]
+Substitution into \eqref{Phi} proves \eqref{intermediate}, and
+$U^{d-1}V_0^2=U^{d-2}(UV_0^2)$ proves \eqref{heightgap}.
+\end{proof}
+
+By \eqref{asymY} the ratio $Y(T_{j,n})/Y(T_j)$ is
+$U^{d-1}V_0^2(1+O_f(q_j^{-3/2}))$ because $A$ is unchanged.
+Likewise \eqref{asymPsi} gives the ratio in \eqref{intermediate}
+up to the same relative error. Thus every intermediate fraction
+with $j$ sufficiently large loses a fixed factor in $\Psi$ and
+has strictly larger height. Also $Q(T_{j,n})\ge q_j$.
+
+\subsection{The other sign configuration}
+We analyze any sequence with $N\to\infty$ and $\Psi$ bounded.
+Orient the smaller form first as in Section~\ref{sec:brackets}.
+From \eqref{coarse}, $NA\ll_f 1$ along the sequence, with the
+constant also depending on the bound for $\Psi$. In particular
+$A\to0$. The first coefficient must eventually be nonzero, and
+after changing sign it is $q>0$ with $q\to\infty$ by irrationality.
+Writing $\ell=a-c$, the determinant gives
+\[
+ qB\le1+|\ell|A\le1+2NA .
+\]
+Thus $B\to0$ as well, and $\ell\ne0$ eventually.
+
+Suppose that $\ell>0$ along a subsequence. We have
+$X_i=q(\alpha_i-\beta)+O(A)$ and
+$Z_i=\ell(\alpha_i-\beta)+O(B)$. The two leading terms now have
+the same direction. The first expression in \eqref{Delta} yields
+$\Delta_i^2\gg_f q\ell$ eventually. Since $m\ge1$, keeping even
+one diagonal factor in \eqref{ratio} gives
+\begin{equation}\label{same}
+ \Psi(T)\gg_f(q\ell)^2\sqrt{Q A}.
+\end{equation}
+Indeed $E(T)\gg_f(q\ell)^2\sqrt{AB}$, $Y(T)\gg_f Q^{d-2}$
+and $QB\ge1/2$.
+
+For the denominator cutoff alone choose the last convergent with
+$q_j\le q$. By \eqref{best} its error $A_j$ is at most $A$.
+Equations \eqref{cf} and \eqref{onconv} give
+$\Psi(T_j)\ll_f\sqrt{q_j A_j}\le\sqrt{Q A}$.
+Thus $\Psi(T)/\Psi(T_j)\to\infty$ on this subsequence, with
+$Q(T_j)\le Q(T)$. This proves that these matrices cannot minimize
+under the denominator cutoff as $N$ tends to infinity.
+
+For simultaneous control of height we invoke Roth's theorem
+\cite{Roth}. Since $\beta$ is a real algebraic irrational, for
+every $\eps>0$ we have
+\begin{equation}\label{roth}
+ |k'\beta-p'|\gg_{f,\eps}|k'|^{-1-\eps}
+       \qquad(k',p'\in\Z,\ k'\ne0).
+\end{equation}
+The finitely many exceptions for reduced fractions are absorbed in
+the constant. Clearing a common factor preserves the estimate.
+Taking $\eps=1$ in \eqref{roth} gives $QA\gg_f q^{-1}$.
+This contradicts boundedness in \eqref{same}. We have proved that
+every sequence with $N\to\infty$ and bounded $\Psi$ eventually has
+oppositely signed coefficients. By Lemma~\ref{lem:farey} its members
+are equivalent to $T_{j,n}$ with $j\to\infty$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Fix $\gamma$ as in the theorem. If infinitely many inequivalent
+failures of \eqref{gap} existed outside the family $T_j$, we could
+take a sequence with $N\to\infty$. Both constraints on the right
+candidate $T_0$ are then satisfied eventually because $Q(T_0)=1$
+and $H(P_T)\to\infty$. Failure therefore implies
+$\Psi(T)<\gamma\Psi(T_0)$. The preceding argument reduces this
+sequence to intermediate fractions with $j\to\infty$, contradicting
+Lemma~\ref{lem:cost} and Proposition~\ref{prop:uniform}. Each
+equivalence class of matrices has at most four elements, so the
+exceptional set is finite. The same argument with only the
+denominator constraint uses \eqref{same} and \eqref{best} in place
+of \eqref{roth}.
+
+Equation \eqref{eq:T} is \eqref{asymPsi} with $n=0$. To compute
+the lower limit, \eqref{onconv} provides a bounded comparison
+sequence. Any sequence realizing the lower limit has bounded
+$\Psi$ after passing to a tail. The reduction above replaces each
+term by a convergent with index tending to infinity and no larger
+value of $\Psi$. The reverse inequality follows by taking the
+convergents themselves.
+\end{proof}
+
+The same proof describes all finite accumulation values, including
+those above the lower limit.
+\begin{cor}\label{cor:acc}
+The finite limits of $\Psi(T)$ along sequences with $H(P_T)\to\infty$
+are precisely the finite limits of
+\[
+ K_f\Phi(\tau_j-n,\rho_j+n),\qquad
+ j\to\infty,\quad 0\le n<b_{j+1},\quad n\in\Z,
+\]
+where subsequences of indices are allowed.
+\end{cor}
+\begin{proof}
+One inclusion follows from the sign exclusion and \eqref{asymPsi}.
+For the other, use the corresponding matrices $T_{j,n}$. Their
+heights tend to infinity by \eqref{coarse}.
+\end{proof}
+
+\section{Partial quotients and the limiting slope}\label{sec:records}
+
+\subsection{An elementary estimate for every cutoff}
+Put $D(X)=\max_{q_j\le X} b_{j+1}$. For $1\le k'\le X$ choose
+$j$ as in \eqref{best}. Equations \eqref{best} and \eqref{cf} give
+\[
+ |k'\beta-\ell|\ge\frac1{q_j\tau_j+q_{j-1}}
+                  \ge\frac1{k'(D(X)+2)} .
+\]
+For $Q(T)\le X$ we may apply this to both endpoint forms, changing
+signs as needed. A zero coefficient gives a nonzero integer. Thus
+\[
+ \min(A,B)\ge\frac1{Q(T)(D(X)+2)},\qquad
+ \max(A,B)\ge\frac1{2Q(T)}.
+\]
+Combining \eqref{Eexact} with $Y\gg_f Q(T)^{d-2}$ proves the lower
+bound $M(X)\gg_f(1+D(X))^{-1/2}$. For the upper bound choose a
+maximizing index and use \eqref{onconv}, enlarging the constant to
+include the finitely many initial indices. This proves the two-sided
+estimate and the equivalence in Theorem~\ref{thm:D}.
+
+\subsection{The leading constant for large partial quotients}
+Let $w_j=b_{j+1}/(1+\rho_j)^{2r}$. Factoring out the highest powers
+of $\tau_j$ in \eqref{Phi} gives
+\begin{align*}
+ \Phi(\tau_j,\rho_j)
+ &=(1+\rho_j)^r\tau_j^{-1/2}
+ \frac{(1+\tau_j^{-1/2})^{2/(d-2)}}{(1+\rho_j/\tau_j)^r}\\
+ &=w_j^{-1/2}\big(1+O_d(b_{j+1}^{-1/2})\big).
+\end{align*}
+Here $0<\tau_j-b_{j+1}<1$. For instance \eqref{roth} with
+$\eps=1$ and \eqref{cf} yield $b_{j+1}\ll_f q_j$. Hence the
+$q_j^{-3/2}$ error in \eqref{eq:T} is absorbed, and
+\begin{equation}\label{weightedvalue}
+ \Psi(T_j)=K_f w_j^{-1/2}\big(1+O_f(w_j^{-1/2})\big)
+ \qquad(w_j\to\infty).
+\end{equation}
+
+Suppose that $W_*(X)\to\infty$. An index maximizing $w_j$ provides
+the upper bound in \eqref{record}. In particular $M(X)\to0$.
+The finite exceptional set in Theorem~\ref{thm:C} has strictly
+positive values, so eventually a minimizer is equivalent to $T_i$
+with $q_i\le X$. By \eqref{onconv} and the upper bound just proved,
+$w_i\gg_f W_*(X)$. Applying \eqref{weightedvalue} to this index and
+using $w_i\le W_*(X)$ gives the matching lower bound, proving
+Theorem~\ref{thm:D}. The asymptotic equivalence with relative
+error $o(1)$ follows without \eqref{roth}, since the indices of
+both the maximizing weight and the minimizing value tend to infinity.
+
+\subsection{The slope}
+Finally \eqref{roth} gives $\min(A,B)\gg_{f,\eps} Q^{-1-\eps}$.
+Since $\max(A,B)\ge1/(2Q)$, we have
+\[
+ \log E\ge -(1+\eps/2)\log Q-O_{f,\eps}(1)
+ \ge -\frac{1+\eps/2}{d-2}\log Y-O_{f,\eps}(1).
+\]
+Using $S/H=(2/d)\log E/\log Y$ and letting $\eps$ decrease to
+zero gives the lower bound in Theorem~\ref{thm:B}(3).
+Along $T_j$, \eqref{onconv} gives $E(T_j)\ll_f q_j^{-1}$ and
+$\log Y(T_j)=(d-2)\log q_j+O_f(1)$. This proves the reverse
+inequality and completes the theorem.
+
+\begin{cor}\label{cor:linear}
+For one real root put $\mathcal D(P)=\sup_{W\in\Q[X]}(D_W(P))_+$.
+Then
+\[
+ \limsup_{\substack{P\in\Orb\\H(P)\to\infty}}
+        \frac{\mathcal D(P)}{H(P)}=\frac{2}{d(d-2)}.
+\]
+Moreover there is a constant $B_f$ such that
+$\mathcal D(P)\le 2H(P)/(d(d-2))+B_f$ on the whole orbit if
+and only if the partial quotients of $\beta$ are bounded.
+\end{cor}
+\begin{proof}
+The limit follows from Theorems~\ref{thm:A} and~\ref{thm:B}.
+For the additive bound, observe that
+\[
+ \frac{2}{d^2}\log\Psi(T)
+     =S(P_T)+\frac{2}{d(d-2)}H(P_T).
+\]
+Since $H(P_T)>0$, the asserted bound, with $B_f$ taken nonnegative,
+is equivalent to a uniform positive lower bound for $\Psi$.
+Apply Theorem~\ref{thm:D}.
+\end{proof}
+
+\section{Counting the bounded values in one continued fraction step}
+\label{sec:count}
+
+The minimum in Theorem~\ref{thm:D} only sees the consecutive
+convergents. The intermediate fractions determine which other
+values survive at large height. In this section put
+\[
+ b=b_{j+1},\qquad
+ \delta=\frac{1}{2r}=\frac{d-2}{2(d-1)},\qquad
+ N_j(t)=\#\{0\le n<b:\ \Psi(T_{j,n})\le t\}.
+\]
+The count uses the oriented representatives of \eqref{Tjn}. For
+$j$ large these are distinct even modulo reflection and overall
+sign, since the smaller error comes first and $q>0$.
+
+\begin{prop}\label{prop:count}
+For every fixed $R>0$ we have
+\begin{equation}\label{count}
+ \sup_{0\le t\le R}
+ \left|N_j(t)-b^\delta(t/K_f)^{1/r}\right|\ll_{f,R}1
+\end{equation}
+for all sufficiently large $j$. This estimate does not require
+Roth's theorem.
+\end{prop}
+\begin{proof}
+We sharpen the relative error in \eqref{asymPsi} for $n\ge1$.
+Since $w\ge nq$ and $A\le1/(qb)$, the proof of
+Proposition~\ref{prop:uniform} gives
+\[
+ \Delta_i\ll_f\frac1{q\sqrt n},\qquad
+ \sqrt{AB}\,\Delta_i\ll_f\frac1{q^2\sqrt{bn}},\qquad
+ \frac{M_i}{(q+w)|\alpha_i-\beta|}
+ =1+O_f\left(\frac1{q^2n}\right).
+\]
+By \eqref{ratio}, \eqref{realblock}
+and $n<b$, the relative error in \eqref{asymPsi} is
+$O_f(1/(q^2n))$. Including $n=0$ by the original estimate, it is
+in particular $O_f(1/(1+n))$ for the whole range.
+
+Write $x=\tau-n$ and $s'=\rho+n$. For $n>b/2$ the quotient
+$(1+s')/(x+s')$ is bounded below by an absolute positive constant.
+Consequently $\Psi(T_{j,n})\gg_f\sqrt x$. Only $O_{f,R}(1)$ of
+these indices can occur in $N_j(R)$, since $x=\tau-n$ decreases
+in steps of one.
+
+For $0\le n\le b/2$, $x\asymp b$ and $x+s'=\tau+\rho=b+O(1)$.
+Hence
+\[
+ \Psi(T_{j,n})\asymp_f (1+n)^r b^{-1/2}.
+\]
+Fix $C=C(f,R)$ sufficiently large that all contributing indices
+in this half satisfy $n\le Cb^\delta$ and that
+$(R/K_f)^{1/r}<C$. We may take $b$ large, since bounded $b$
+contributes a bounded error to \eqref{count}. On $n\le Cb^\delta$,
+substitution into \eqref{Phi} gives
+\[
+ b^\delta\left(\frac{\Psi(T_{j,n})}{K_f}\right)^{1/r}
+ =(1+\rho+n)\left(1+
+ O_{f,R}\left(b^{-1/2}+\frac{n}{b}+\frac1{1+n}\right)\right)
+ =n+O_{f,R}(1).
+\]
+For the first equality use $x/b=1+O((n+1)/b)$ and
+$(1+x^{-1/2})^{2/(d-2)}=1+O_d(b^{-1/2})$. The second uses
+$\delta<1/2$. Thus the set counted on the left half contains
+every nonnegative integer below $b^\delta(t/K_f)^{1/r}-O_{f,R}(1)$
+and contains none above $b^\delta(t/K_f)^{1/r}+O_{f,R}(1)$.
+Adding the right half proves \eqref{count}.
+\end{proof}
+
+\begin{cor}[A dichotomy for limiting values]\label{cor:range}
+If the partial quotients of $\beta$ are bounded, the set of finite
+limits of $\Psi(T)$ as $H(P_T)\to\infty$ is a nonempty compact
+subset of $(0,\infty)$. If they are unbounded, this set is
+$[0,\infty)$. In the latter case, for each $R>0$, along every subsequence with
+$b_{j+1}\to\infty$ the convergence
+\[
+ \frac{N_j(t)}{N_j(R)}\longrightarrow(t/R)^{1/r}
+ \qquad(0\le t\le R)
+\]
+is uniform.
+\end{cor}
+\begin{proof}
+For bounded digits the parameters in Corollary~\ref{cor:acc} range
+in a bounded rectangle with $x\ge1$ and $s\ge0$. The continuous
+extension of $\Phi$ to this rectangle is strictly positive.
+Nonemptiness and closedness follow by subsequence extraction and a
+diagonal argument. For unbounded digits choose $b_{j+1}\to\infty$.
+The ratio follows by dividing \eqref{count} at $t$ by its value at
+$R$. Every fixed subinterval of $(0,R)$ of positive length then
+contains a value for all sufficiently large indices in the subsequence.
+Shrinking intervals and letting $R$ vary realizes every positive
+limit. The terms with $n=0$ give zero. All these matrices escape
+in height by \eqref{coarse}.
+\end{proof}
+
+There is also an interpretation without exponentials. If the digits
+are unbounded, the quantity
+\[
+ \mathcal D(P)-\frac{2}{d(d-2)}H(P),\qquad P\in\Orb,
+\]
+has every real number as a limit along a sequence of increasing
+heights. Indeed choose a positive limit for $\Psi$ and observe that
+$S$ then tends to $-\infty$, so the displayed difference eventually
+equals $-2\log\Psi/d^2$. This concerns fields optimized separately
+for each polynomial. The count \eqref{count} is within a single
+continued fraction step and makes no assertion about the frequency
+of large digits of $\beta$.
+\begin{thebibliography}{BMQS}
+\bibitem[BMQS]{BMQS}
+J.~I. Burgos Gil, R.~Menares, B.~Qu and M.~Sombra,
+\emph{Closing the gap around the essential minimum of height functions
+with linear programming}, preprint,
+\href{https://arxiv.org/abs/2601.18978}{arXiv:2601.18978}.
+
+\bibitem[NG]{NG}
+D.~Niedbala Giraudin,
+\emph{New bounds for the integer Chebyshev constant of $[0,1]$},
+preprint, \href{https://arxiv.org/abs/2610.00386}{arXiv:2610.00386}.
+
+\bibitem[P]{Pritsker}
+I.~E. Pritsker, \emph{Small polynomials with integer coefficients},
+J. Anal. Math. \textbf{96} (2005), 151--190.
+\href{https://arxiv.org/abs/math/0101166}{arXiv:math/0101166}.
+
+\bibitem[QY]{QY}
+B.~Qu and C.~Yang, \emph{Limit distribution of algebraic integral
+points on curves}, preprint,
+\href{https://arxiv.org/abs/2609.39505}{arXiv:2609.39505}.
+
+\bibitem[R]{Roth}
+K.~F. Roth, \emph{Rational approximations to algebraic numbers},
+Mathematika \textbf{2} (1955), 1--20.
+\href{https://doi.org/10.1112/S0025579300000644}{doi:10.1112/S0025579300000644}.
+\end{thebibliography}
+\end{document}

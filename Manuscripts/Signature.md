@@ -1,6 +1,6 @@
 # Real roots and the lower bound for a swept logarithmic integral
 
-**Status.** Paper proof for independent review. The classification of whole unimodular orbits has not been verified in Lean.
+**Status.** Paper proof for independent review. [NeonOrbitAction](../Lean/NeonOrbitAction.lean) verifies the change of coordinates and real root count. The full classification remains a paper proof. The [main draft](../Orbit.pdf) sharpens the bound for no real roots to an exact infimum and treats the slope for one real root.
 
 Let $f\in\mathbb Z[X]$ be primitive and irreducible of degree $d\ge2$, and put $I=[0,1]$. Write $F(X,Y)=Y^d f(X/Y)$ for its homogenization. For
 $$

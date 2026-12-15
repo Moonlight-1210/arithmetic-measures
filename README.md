@@ -2,6 +2,16 @@
 
 Research drafts and Lean 4 proofs about extremal distributions of conjugates. These materials were developed with AI assistance and are open for independent verification. There is no claim of peer review or established priority.
 
+## Exceptional polynomials on unimodular orbits
+
+**[Read the main draft](Orbit.pdf) · [LaTeX source](Manuscripts/Orbit.tex)**
+
+For a primitive irreducible integer polynomial with no zero in $[0,1]$, the paper studies how large a deficit its swept root measure can have as the weight varies. Theorem A gives the best deficit and the approximation rate for fields of bounded degree. Proposition 3.1 gives a matrix criterion for simultaneous positive deficits and determines the limiting degree proportions in near-optimal products for the maximizing field.
+
+Theorem B classifies the orbits by their number of real roots. In the one-real-root case, Theorems C and D reduce minima up to finitely many exceptions to consecutive continued fraction convergents and give the asymptotic constant for large partial quotients. Proposition 10.1 counts bounded values within one continued fraction step. The draft does not decide boundedness of the digits for any individual algebraic irrational of degree greater than two.
+
+**Proof status.** The full theorems are for independent mathematical review. The Lean results below cover parts of the argument. In particular the optimization rate, simultaneous criterion, sharp infimum without real roots, uniform orbit asymptotics, minimizer reduction and counting law are paper proofs. The proof of the slope and the exclusion for a height cutoff use Roth's theorem.
+
 ## Weighted integer Chebyshev rigidity on [0,1]
 
 For $f=\Re F$ on $[0,1]$ with $F$ entire, write $D(f)=\sup_P -\log\|e^{-d f}P\|_{[0,1]}/d$, using the actual positive degree $d$ of each integer polynomial. A probability $\mu$ supported on the interval is feasible at allowance $H$ if each nonzero integer polynomial has integrable log absolute value, zero mass at its roots and integral at least $-H\deg P$.
@@ -35,7 +45,7 @@ Write $G(J(u))=-\log|u|$ for $0<|u|\le 1$, where $J(u)=(1+u)^2/(4u)$. Let $\beta
 
 **[Which orbits can become exceptional?](Manuscripts/CubicFamily.md)** [LocalReconstruction](Lean/LocalReconstruction.lean) recovers the feasible pairs from the values on rational polynomial fields. For an orbit disjoint from the interval [CubicMain](Lean/CubicMain.lean) gives an exact sign test, proves that the least possible degree is three and verifies the example $83X^3+199X^2-274X+77$ of discriminant $-23$. The [infinite families and signature classification](Manuscripts/Signature.md) are paper arguments.
 
-The [continued fraction note](Manuscripts/BoundedQuotients.md) compares a finite-scale minimum on a unimodular orbit to the largest next partial quotient up to a denominator cutoff. Only the [disk factor estimates](Lean/DigitBlocks.lean) in this argument have been formalized. The equivalence leaves the boundedness of the digits undecided.
+For the [earlier continued fraction note](Manuscripts/BoundedQuotients.md), [NeonCF](Lean/NeonCF.lean) proves the cutoff lattice estimate and [NeonDigitLower](Lean/NeonDigitLower.lean) proves the disk product lower bound and height comparisons from a specified root enumeration in the case of one real root. [NeonOrbitAction](Lean/NeonOrbitAction.lean) verifies the change of coordinates and the discriminant, field and root-count identities. These modules use separate representations. No formal composition into Theorems B to D is claimed.
 
 ## Trace minimum
 
@@ -55,7 +65,7 @@ with positive weights and nonzero integer polynomials. At zeros the inequality i
 
 ## Other results
 
-* [NeonIntervalCore](Lean/NeonIntervalCore.lean) verifies the rescaled arcsine competitor for interval systems of length greater than four and the complexity bound for finite logarithmic minorants. These are preliminary steps in the [analytic faces manuscript](Manuscripts/AnalyticFaces.tex).
+* [NeonIntervalCore](Lean/NeonIntervalCore.lean) verifies the rescaled arcsine competitor for interval systems of length greater than four and the complexity bound for finite logarithmic minorants. [NeonMixture](Lean/NeonMixture.lean) covers mixtures, [NeonDual](Lean/NeonDual.lean) gives the dual alternative and attainment under the stated hypotheses, and [NeonSmooth](Lean/NeonSmooth.lean) proves the smooth-field approximation result for its root configurations and minorant sequences. See the [analytic faces manuscript](Manuscripts/AnalyticFaces.tex).
 
 * The [weighted determinant argument](Manuscripts/SmithEnergy.md) proves nonnegative energy on the full real line under the polynomial tests. [ChebEnergy](Lean/ChebEnergy.lean) allows a loss $H\deg P$ in each test for $H\ge0$ and proves $I(\mu)\ge-2H$ without a support or moment bound. [ChebSharp](Lean/ChebSharp.lean) proves that the coefficient 2 is optimal. [ChebEveryHeight](Lean/ChebEveryHeight.lean) constructs a reciprocal arcsine law attaining equality at every $H\ge0$.
 * [ChebCertificate](Lean/ChebCertificate.lean) characterizes the inequalities $\|P\|_K\ge e^{-H\deg P}$ on compact real sets by a single probability satisfying the relaxed tests. [ChebValue](Lean/ChebValue.lean) proves attainment of the threshold on nondegenerate intervals. [ChebWeightedDual](Lean/ChebWeightedDual.lean) extends the minimax alternative to any continuous external field. [ChebMain](Lean/ChebMain.lean) proves attainment whenever a finite unweighted threshold is available. [ChebStrict](Lean/ChebStrict.lean) and [ChebFactors](Lean/ChebFactors.lean) exclude bounded degree and any fixed finite factor list along a norm-minimizing sequence on an interval. [ChebEscape](Lean/ChebEscape.lean) gives a positive proportion of the degree outside each prescribed finite list. The proportion can depend on the list. Compare [Pritsker's earlier theorem on infinitely many factors](https://arxiv.org/pdf/math/0101166#page=7).
@@ -66,6 +76,7 @@ with positive weights and nonzero integer polynomials. At zeros the inequality i
 
 | Draft | Focus |
 |---|---|
+| [Exceptional polynomials on unimodular orbits and continued fractions](Orbit.pdf) · [TeX](Manuscripts/Orbit.tex) | Main draft on the sign criterion, joint deficits, real roots and continued fractions |
 | [Quantitative rigidity at the Schur–Siegel–Smyth trace minimum](TraceRigidity.pdf) · [TeX](Manuscripts/TraceRigidity.tex) | Trace, stability, exceptional polynomials and conjugate statistics |
 | [Exposed faces of measures under logarithmic constraints](AnalyticFaces.pdf) · [TeX](Manuscripts/AnalyticFaces.tex) | Analytic fields, finite active constraints and limiting dual configurations |
 | [A variational approach to weighted integer Chebyshev polynomials](ChebyshevRigidity.pdf) · [TeX](Manuscripts/ChebyshevRigidity.tex) | Weighted duality and candidate quantitative equidistribution estimates over the complex and finite places. For updated scope see the notes below. |

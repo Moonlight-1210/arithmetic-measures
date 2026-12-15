@@ -1,6 +1,6 @@
 # Verification record
 
-Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **252 modules and 926 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
+Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **258 modules and 978 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
 
 Rebuild with the instructions in [README](README.md). Hashes cover the exact checked source bytes, including line endings.
 
@@ -874,11 +874,47 @@ SHA-256 `b01f295ba5934c48f28ede26fdb04cac3dd4d5c11c52117020ba7f052aa1a811`
 
 `LogKernel.cube_ext`, `LogKernel.equality_iff`
 
+### [NeonCF.lean](Lean/NeonCF.lean)
+
+SHA-256 `54ff076ee44912ebd7a8036dd6216482989b2f7e567a16ecc10a1213bf6f492a`
+
+`NeonCF.rem_irrational`, `NeonCF.det_eq`, `NeonCF.beta_eq_convergent_tau`, `NeonCF.q_mul_beta_sub_p`, `NeonCF.qPrev_mul_beta_sub_pPrev`, `NeonCF.cutoff_lattice_lower_with_index`, `NeonCF.cutoff_lattice_lower`, `NeonCF.cutoff_lattice_lower_abs`, `NeonCF.bddAbove_digits_iff_D_bdd`
+
+### [NeonDigitLower.lean](Lean/NeonDigitLower.lean)
+
+SHA-256 `9c9260878e87eb40e4dd83bb6aa2939999439e4bca897d26a973d3cf78622fb1`
+
+`NeonDigitLower.rawTransform_map_eq`, `NeonDigitLower.rawTransform_irred`, `NeonDigitLower.polyTransform_factor`, `NeonDigitLower.M_val_eq_L_add_sqrt`, `NeonDigitLower.M_val_beta_eq`, `NeonDigitLower.one_le_Q_mul_A_add_B`, `NeonDigitLower.M_val_nonreal_bounds`, `NeonDigitLower.Y_val_eq_prod`, `NeonDigitLower.E_val_eq_disk_prod`, `NeonDigitLower.E_val_exact_ratio`, `NeonDigitLower.E_val_lower`, `NeonDigitLower.Y_val_equiv`, `NeonDigitLower.Y_val_lower_Q_N`
+
+### [NeonDual.lean](Lean/NeonDual.lean)
+
+SHA-256 `44681d5e1d4a0caa45284860bb5808fca5d6e4c8ff08f5156f64d98780c4d7a9`
+
+`NeonInterval.dual_alternative`, `NeonInterval.strong_duality`, `NeonInterval.attains_P`, `NeonInterval.weak_limit_mem_K`, `NeonInterval.attains_K`
+
 ### [NeonIntervalCore.lean](Lean/NeonIntervalCore.lean)
 
 SHA-256 `6dbe0c4304ac180989b0c6a30f025fa82fa5d30dfd81854ad21ab653667e4e91`
 
 `NeonInterval.arcsine_mem_K`, `NeonInterval.complexity_budget`
+
+### [NeonMixture.lean](Lean/NeonMixture.lean)
+
+SHA-256 `9821e51a552ccda791d27b8b4b9a8e29328d745d84b5a46f77fc129f007af815`
+
+`NeonInterval.mix_feasibleP`, `NeonInterval.convex_energy`, `NeonInterval.mix_feasibleK`
+
+### [NeonOrbitAction.lean](Lean/NeonOrbitAction.lean)
+
+SHA-256 `5f0fd922316696ba90f7b331bcc0a2b505af5176d5efa907044c8ef6608fcd36`
+
+`NeonOrbitAction.disk_product_log`, `NeonOrbitAction.disk_product`, `NeonOrbitAction.orbitPoly_natDegree`, `NeonOrbitAction.orbitPoly_leadingCoeff_pos`, `NeonOrbitAction.orbitPoly_irreducible`, `NeonOrbitAction.orbitPoly_isPrimitive`, `NeonOrbitAction.orbitPoly_factor`, `NeonOrbitAction.orbitPoly_roots`, `NeonOrbitAction.orbitPoly_leadingCoeff_prod`, `NeonOrbitAction.orbitPoly_discr`, `NeonOrbitAction.orbitPoly_adjoin_root`, `NeonOrbitAction.orbitPoly_splittingField_eq`, `NeonOrbitAction.orbitPoly_splittingField_equiv`, `NeonOrbitAction.orbitPoly_realRootCount`, `NeonOrbitAction.avoid_I_iff`, `NeonOrbitAction.avoid_I_iff_complex`, `NeonOrbitAction.exists_admissible`
+
+### [NeonSmooth.lean](Lean/NeonSmooth.lean)
+
+SHA-256 `1619a019f24393e9dbfeabc76a9bc9194e73f965095e1bc0d728186a9c680b5e`
+
+`NeonSmooth.smooth_potential_lower`, `NeonSmooth.smooth_field_bound`, `NeonSmooth.regularized_minorant`, `NeonSmooth.linear_rate_of_gap`, `NeonSmooth.theorem_2`
 
 ### [RadialAnchors.lean](Lean/RadialAnchors.lean)
 

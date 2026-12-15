@@ -1,6 +1,6 @@
 # Exposing integral polynomials with no conjugate in the interval
 
-**Status.** The sign criterion for polynomial fields, minimal degree and a cubic of discriminant $-23$ have been checked in Lean. The explicit example in Section 5 is a second, paper-only certificate. The continued-fraction family and its asymptotics remain paper proofs. See Section 8 for the precise scope.
+**Status.** The sign criterion for polynomial fields, minimal degree and a cubic of discriminant $-23$ have been checked in Lean. The explicit example in Section 5 is a second, paper-only certificate. [NeonOrbitAction](../Lean/NeonOrbitAction.lean) checks the orbit change of variables. The continued-fraction family and its asymptotics remain paper proofs. The [main draft](../Orbit.pdf) uses the cubic in Section 8 and the sum of successive rows from [the continued fraction note](BoundedQuotients.md). See Section 8 for the precise scope.
 
 ## 1. Statement
 
