@@ -25,6 +25,8 @@ Write $G(J(u))=-\log|u|$ for $0<|u|\le 1$, where $J(u)=(1+u)^2/(4u)$. Let $\beta
 
 **[Finite degree estimates](Manuscripts/FiniteSweep.md).** Set $b_C(d)=(C+4+4\log(d+1))/d$. [RadialRate](Lean/RadialRate.lean) proves $D(f)\le h_f(R)+b_C(d)$. If the right side is at most $D(f)+\delta$ for sufficiently small positive $\delta$, the normalized log discriminant plus one eighth of the squared mean disk defect is at most $A/\log\log(1/\delta)$. [RadialUniform](Lean/RadialUniform.lean) gives a uniform bounded Lipschitz estimate for the original roots. [RadialHeights](Lean/RadialHeights.lean) gives finite errors for both heights. The constants depend on the field and have not been evaluated.
 
+**[A single logarithm in the degree](Manuscripts/SelfTest.md).** Retaining the discriminant in the self test gives a smaller allowance in [RadialRefund](Lean/RadialRefund.lean). For $h_f(R)\le D(f)+\exp(-\sqrt d)$ and large $d$, [RadialMain.arithmetic](Lean/RadialMain.lean) bounds the normalized log discriminant and the squared mean defect by $O_f(1/\log d)$. It also proves a simultaneous inequality for resultants with exceptional factors. In the unweighted case [RadialSharp](Lean/RadialSharp.lean) gives a lower bound with explicit constants and [RadialAnchors](Lean/RadialAnchors.lean) gives a sufficient condition for three integer resultants to be units.
+
 ## Trace minimum
 
 Write $D$ for the supremum of constants $b$ in finite inequalities
@@ -58,6 +60,7 @@ with positive weights and nonzero integer polynomials. At zeros the inequality i
 | [Rigidity at the weighted integer Chebyshev threshold](Manuscripts/UnitInterval.md) | Unit interval proofs, formal coverage and comparison with the literature |
 | [A direct kernel argument for unrestricted orbits](Manuscripts/UnitSweep.md) | Alternative compactification proof and a proposed finite-place extension |
 | [Finite orbit estimates at the weighted integer Chebyshev threshold](Manuscripts/FiniteSweep.md) | Radial repair, finite energy bounds, transport and moving exceptional lists |
+| [Discriminant savings in the self test](Manuscripts/SelfTest.md) | Adaptive radius, single-logarithm estimate and an exact unit condition |
 | [Arithmetic moment bodies and extremal Frobenius distributions](Manuscripts/GeneralRigidity.md) | Further applications in prose |
 
 ## Reproducing the checks

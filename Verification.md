@@ -1,6 +1,6 @@
 # Verification record
 
-Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **172 modules and 607 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
+Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **186 modules and 655 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
 
 Rebuild with the instructions in [README](README.md). Hashes cover the exact checked source bytes, including line endings.
 
@@ -484,17 +484,35 @@ SHA-256 `b01f295ba5934c48f28ede26fdb04cac3dd4d5c11c52117020ba7f052aa1a811`
 
 `LogKernel.cube_ext`, `LogKernel.equality_iff`
 
+### [RadialAnchors.lean](Lean/RadialAnchors.lean)
+
+SHA-256 `7a9a7933b5661f9c561f3f058ff3053444881237c3c26c4fd52a829a2ca516d9`
+
+`RadialAnchors.threshold`, `RadialAnchors.anchors`
+
 ### [RadialBase.lean](Lean/RadialBase.lean)
 
 SHA-256 `9a7de518b16394e0494259d3b20aec9a345d3a42b888002fcc560028f3aaf189`
 
 `RadialBase.probability`, `RadialBase.support`
 
+### [RadialControl.lean](Lean/RadialControl.lean)
+
+SHA-256 `8aa684b2c6843d026353d4085af02be4edce4bcbaba0204b749c109d3ed073d9`
+
+`RadialControl.average`, `RadialControl.strong`, `RadialControl.Strong.control`, `RadialControl.Strong.bounds`, `RadialControl.bound`
+
 ### [RadialCross.lean](Lean/RadialCross.lean)
 
 SHA-256 `09e76066986b2925134f8ede0baf239a45c05eaffc45e4719792e668272ce622`
 
 `RadialCross.midpoint_clip`, `RadialCross.remove`, `RadialCross.cross`
+
+### [RadialDepth.lean](Lean/RadialDepth.lean)
+
+SHA-256 `c7fc68ae7624c4ba5b6ee715bd6575119aa4f2eef31a0e21a0ddef3afc65e09e`
+
+`RadialDepth.radius`, `RadialDepth.price`, `RadialDepth.sqrt_charge`, `RadialDepth.charge`, `RadialDepth.difference`
 
 ### [RadialEnergy.lean](Lean/RadialEnergy.lean)
 
@@ -507,6 +525,12 @@ SHA-256 `c24d6f82ed8a05be42cb688d3c4a7b929d18e6cbff16bb0b9bc2a9e64c1c443b`
 SHA-256 `739316264390f76046a03d33ee91be3ea214952ac444a574d6193ec7f8a45d9c`
 
 `RadialBase.disk_exact`, `RadialBase.exact`
+
+### [RadialExponential.lean](Lean/RadialExponential.lean)
+
+SHA-256 `5fc67af090f7904feb9fdfa6464428bac9cadd9ee42218b7f11ed0c9109aee1e`
+
+`RadialExponential.bound`, `RadialExponential.below`, `RadialExponential.additive`
 
 ### [RadialField.lean](Lean/RadialField.lean)
 
@@ -526,6 +550,24 @@ SHA-256 `7e5669543feb9842c54c4c20ded739455ff93326b0658b1eabfb09c292eca65a`
 
 `RadialKernel.bound`
 
+### [RadialLinear.lean](Lean/RadialLinear.lean)
+
+SHA-256 `b9a4e4775d431ed4e1f929091195b063f97b570d6ca0ad4b1d1e8fbdfd9f3b6c`
+
+`RadialLinear.smooth`, `RadialLinear.bound`
+
+### [RadialMain.lean](Lean/RadialMain.lean)
+
+SHA-256 `355e3a56f325d5d277e8897d486c8a42fcfa32f58e5a9c2664bb5cda21b615df`
+
+`RadialMain.arithmetic`
+
+### [RadialMean.lean](Lean/RadialMean.lean)
+
+SHA-256 `e9ce0639929c22205a773aed74fd1010e3374002cafffd9f264c9fef3612fb51`
+
+`RadialMean.mem`, `RadialMean.integrable`, `RadialMean.mean`, `RadialMean.chord`, `RadialMean.move`
+
 ### [RadialObjective.lean](Lean/RadialObjective.lean)
 
 SHA-256 `466c4283c950ec56c35f6be061eb8aba71aac4a05e35c6619598340e867ca979`
@@ -544,6 +586,12 @@ SHA-256 `5d9cdca28058034993413504093e6843786256e94ef945c7f3d23f762c215d18`
 
 `RadialRate.approx`, `RadialRate.finite`, `RadialRate.cross`, `RadialRate.fixed`
 
+### [RadialRefund.lean](Lean/RadialRefund.lean)
+
+SHA-256 `f7cd2b2e06eec7799454a9b40e8cab3d071aec5d4910f8b38bf224c52418bf17`
+
+`RadialRefund.self_raw`, `RadialRefund.self`, `RadialRefund.other`, `RadialRefund.feasible`, `RadialRefund.cost_le`, `RadialRefund.gain`
+
 ### [RadialRepair.lean](Lean/RadialRepair.lean)
 
 SHA-256 `1979aacade0fa3c52461e31dd2aa70221cb5726a9ea435647ad8c80e64e08edb`
@@ -556,6 +604,24 @@ SHA-256 `8daaff1f0d9edb4ac6c81053f050b03761689ab6aa1281e080a4fca790b1abd2`
 
 `RadialScale.budget`, `RadialScale.tendsto_zero`, `RadialScale.tendsto_zero_nat`
 
+### [RadialSharp.lean](Lean/RadialSharp.lean)
+
+SHA-256 `f837c64519f032cd1383e6ab89982eb3fb240cd137c2ff18dd153fa01527d882`
+
+`RadialSharp.control`, `RadialSharp.sharp`, `RadialSharp.optimal`, `RadialSharp.optimized`, `RadialSharp.bound`
+
+### [RadialSingleLog.lean](Lean/RadialSingleLog.lean)
+
+SHA-256 `682ddb7f3fab86fb13be5230a8705bac494b6ecc1b805c1820965b3084787468`
+
+`RadialSingleLog.paid`, `RadialSingleLog.bound`, `RadialSingleLog.expanded`
+
+### [RadialSmooth.lean](Lean/RadialSmooth.lean)
+
+SHA-256 `7e75e0b8d00a0afb767130bc3e15cb88c370df75a31ea8d8b1bf8f267c841b4f`
+
+`RadialSmooth.linearize`, `RadialSmooth.estimate`
+
 ### [RadialTransport.lean](Lean/RadialTransport.lean)
 
 SHA-256 `cc0db69f98a323f578f038e1c1413a549221684532bead2c91d8de1392ced409`
@@ -567,6 +633,24 @@ SHA-256 `cc0db69f98a323f578f038e1c1413a549221684532bead2c91d8de1392ced409`
 SHA-256 `6235d87b1c84ac0c70f8a5a0a25dc4b5c5d0154809308e75bfe9d9fb8f19a9b2`
 
 `RadialUniform.integral_gap`, `RadialUniform.finite`
+
+### [RadialUnit.lean](Lean/RadialUnit.lean)
+
+SHA-256 `0dc1bfe791f7793409ab13852e339a9bce0a7bdb13580b115a125a16bab365cd`
+
+`RadialUnit.finite`, `RadialUnit.bound`, `RadialUnit.unit`
+
+### [RadialWeighted.lean](Lean/RadialWeighted.lean)
+
+SHA-256 `77ac5ed7c265cb25030133708d71ea77f1e33d55e3ed615a37357e98b1081757`
+
+`RadialWeighted.adaptive`, `RadialWeighted.strong`, `RadialWeighted.exponential`, `RadialWeighted.degree`
+
+### [RadialWindow.lean](Lean/RadialWindow.lean)
+
+SHA-256 `855dbc2bc837b0bc3fac06509d6839d235bad445e664edb39b1448f282191cfc`
+
+`RadialWindow.window`, `RadialWindow.rate`
 
 ### [RootSplit.lean](Lean/RootSplit.lean)
 
