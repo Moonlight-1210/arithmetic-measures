@@ -1,6 +1,6 @@
 # Verification record
 
-Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **186 modules and 655 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
+Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **203 modules and 731 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
 
 Rebuild with the instructions in [README](README.md). Hashes cover the exact checked source bytes, including line endings.
 
@@ -459,6 +459,108 @@ SHA-256 `7858cfb4a8dca55c27a8d564d3e56eb49d585811fbf60c3e6121f982efe38856`
 SHA-256 `6fba4d88e4911b8e666532aa89c712187e0d130a1673cd3be4f28a0ac8397416`
 
 `IntervalRigidity.chart_lower`, `IntervalRigidity.folded_log`, `IntervalRigidity.inverted_log`, `IntervalRigidity.fold_rigidity`
+
+### [LocalChord.lean](Lean/LocalChord.lean)
+
+SHA-256 `28183c39cb7edf828e6b82f7f5d7d083c3dd5e42a8629fbfbb0b6ede4355113a`
+
+`LocalChord.triangle`, `LocalChord.kernel_nonneg`, `LocalChord.product`
+
+### [LocalClusters.lean](Lean/LocalClusters.lean)
+
+SHA-256 `52c21ec5c82252d96d1d747fd1498e1a87b5945d952020e83b2dcc8eb7320edf`
+
+`LocalClusters.counting`, `LocalClusters.overlap`, `LocalClusters.tiers`, `LocalClusters.bound`, `LocalClusters.tree`
+
+### [LocalDiscr.lean](Lean/LocalDiscr.lean)
+
+SHA-256 `7a409e27a96a052dae7b028308613d79fa7d9e64698cc28ca3fad64e882b75a1`
+
+`LocalDiscr.log_deriv`, `LocalDiscr.discr_product`, `LocalDiscr.log_discr`
+
+### [LocalEnergy.lean](Lean/LocalEnergy.lean)
+
+SHA-256 `920ee4d2952af0d1097ddb28f14dec95827506a1e573cc1e0954bc84dad6ad94`
+
+`LocalEnergy.exact_cost`, `LocalEnergy.square`, `LocalEnergy.excess`, `LocalEnergy.upper`
+
+### [LocalGauss.lean](Lean/LocalGauss.lean)
+
+SHA-256 `068fa12dd4e878e79c5023e08e00f1857d86b07e8fe82eb128010fa635431fdf`
+
+`LocalGauss.primitive_norm`, `LocalGauss.gauss`
+
+### [LocalLayers.lean](Lean/LocalLayers.lean)
+
+SHA-256 `c03a0140f395c860d33f1e4b6510ce331e69c98a2fa4480bcbcbf0babfcaf725`
+
+`LocalLayers.sharp`, `LocalLayers.bound`, `LocalLayers.k_le`, `LocalLayers.layers`
+
+### [LocalLimit.lean](Lean/LocalLimit.lean)
+
+SHA-256 `97f622861dd24bdbfdbd66e5a49eb481a5587ef91939a3eccd11c759bbc3e495`
+
+`LocalLimit.polynomial`, `LocalLimit.finite`, `LocalLimit.weak`, `LocalLimit.tests`
+
+### [LocalPacking.lean](Lean/LocalPacking.lean)
+
+SHA-256 `2f15ea8a9123a462dadbbf24ce5a701ec2f761a1de2df5baf54b029ec75fba5b`
+
+`LocalPacking.card`, `LocalPacking.tier_cost`, `LocalPacking.layers`, `LocalPacking.collisions_ge`, `LocalPacking.collisions_nonneg`, `LocalPacking.sharp_layers`, `LocalPacking.trees`, `LocalPacking.packing`
+
+### [LocalPadic.lean](Lean/LocalPadic.lean)
+
+SHA-256 `6eff97926a96c5fc4fd67a7e16fb3bceaf646af306fe5fa7d4671d61c799bee3`
+
+`PadicComplex.normedField`, `PadicComplex.charZero`, `PadicComplex.isAlgClosed`, `PadicComplex.isUltrametricDist`, `LocalPadic.formula`, `LocalPadic.product_formula`, `LocalPadic.sum_bound`, `LocalPadic.bound`
+
+### [LocalPlaces.lean](Lean/LocalPlaces.lean)
+
+SHA-256 `69e0d27e7ba897808a22a678f36be7e309401db06e41bc7db4c432d48e28f4e6`
+
+`LocalPlaces.total`, `LocalPlaces.simultaneous`, `LocalPlaces.uniform`, `LocalPlaces.limit`, `LocalPlaces.moving`
+
+### [LocalPolyRate.lean](Lean/LocalPolyRate.lean)
+
+SHA-256 `53bdb20afe1913b887634f73c487da49705951ffecf8e664bbb456a8c701a0f5`
+
+`LocalPolyRate.point`, `LocalPolyRate.total`, `LocalPolyRate.average`, `LocalPolyRate.average_eval`
+
+### [LocalProfile.lean](Lean/LocalProfile.lean)
+
+SHA-256 `1ae9824caedae0d7eeef8b0ddb11e343a249be119fef830112918082aeb6b93a`
+
+`LocalProfile.continuous_extend`, `LocalProfile.at_one`, `LocalProfile.at_chord`
+
+### [LocalResidue.lean](Lean/LocalResidue.lean)
+
+SHA-256 `6b6c67ff5c77dad9a476a8dd031ee135fd82f6f7258033eb176ef9b0b49c7d53`
+
+`LocalResidue.close`, `LocalResidue.disjoint`, `LocalResidue.size`, `LocalResidue.count`, `LocalResidue.diam`
+
+### [LocalResultant.lean](Lean/LocalResultant.lean)
+
+SHA-256 `5fc37f40f097a66c3889bacc6b3f651cae5cb35ee02884941aa4ef154b2042c3`
+
+`LocalResultant.centers_limit`, `LocalResultant.exact_cost`, `LocalResultant.unit`, `LocalResultant.product_formula`, `LocalResultant.total`, `LocalResultant.sum_bound`, `LocalResultant.centers`, `LocalResultant.finite`, `LocalResultant.limit`
+
+### [LocalRoots.lean](Lean/LocalRoots.lean)
+
+SHA-256 `2e65682599536d9ae6cf0970c9d239ef1d8d647de50a254fba41fc6973dec6f9`
+
+`LocalDiscr.simple`, `LocalDiscr.card`
+
+### [LocalUnits.lean](Lean/LocalUnits.lean)
+
+SHA-256 `3cb7b00f3e87a7aaae70367152211eccd2fe457348b4dcf1a3fa8907b85a6a59`
+
+`LocalUnits.norm`, `LocalUnits.threshold`, `LocalUnits.all_places`
+
+### [LocalWeak.lean](Lean/LocalWeak.lean)
+
+SHA-256 `f54a376f7d40914b124dde6d4b224d0f5d8b006b0162634284bbfb9eb8dd20c4`
+
+`LocalWeak.control`, `LocalWeak.test`, `LocalWeak.law_integral`, `LocalWeak.weak`
 
 ### [LogCross.lean](Lean/LogCross.lean)
 

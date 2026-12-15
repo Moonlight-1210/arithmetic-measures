@@ -13,7 +13,7 @@ For $f=\Re F$ on $[0,1]$ with $F$ entire, write $D(f)=\sup_P -\log\|e^{-d f}P\|_
 * [ChebLimit](Lean/ChebLimit.lean) proves convergence of every sequence of distinct normalized irreducibles with all conjugates in the interval and $\log A/d$ plus the orbit average of $f$ tending to $D(f)$, where $A$ is the leading coefficient. [ChebDiscriminant](Lean/ChebDiscriminant.lean) and [ChebFixedLimit](Lean/ChebFixedLimit.lean) give the associated log discriminant and resultant limits.
 * [ChebResponse](Lean/ChebResponse.lean) gives the directional derivative for continuous perturbations. [ChebUniform](Lean/ChebUniform.lean) proves uniform first variation and a Fréchet derivative for linear parametrizations with relatively compact directions on the interval.
 
-The algebraic sequence limits are implications. Existence of such sequences uses an [external approximation argument](Manuscripts/UnitInterval.md#6-actual-orbit-limits-and-where-existence-enters). The finite-place part of the [unrestricted orbit argument](Manuscripts/UnitSweep.md) remains a paper proof.
+The algebraic sequence limits are implications. Existence of such sequences uses an [external approximation argument](Manuscripts/UnitInterval.md#6-actual-orbit-limits-and-where-existence-enters). The [finite-place proof](Manuscripts/FinitePlaces.md) uses chordal and polynomial coordinates. Identification with the usual Berkovich model remains external.
 
 ## Complex conjugates without a location hypothesis
 
@@ -26,6 +26,8 @@ Write $G(J(u))=-\log|u|$ for $0<|u|\le 1$, where $J(u)=(1+u)^2/(4u)$. Let $\beta
 **[Finite degree estimates](Manuscripts/FiniteSweep.md).** Set $b_C(d)=(C+4+4\log(d+1))/d$. [RadialRate](Lean/RadialRate.lean) proves $D(f)\le h_f(R)+b_C(d)$. If the right side is at most $D(f)+\delta$ for sufficiently small positive $\delta$, the normalized log discriminant plus one eighth of the squared mean disk defect is at most $A/\log\log(1/\delta)$. [RadialUniform](Lean/RadialUniform.lean) gives a uniform bounded Lipschitz estimate for the original roots. [RadialHeights](Lean/RadialHeights.lean) gives finite errors for both heights. The constants depend on the field and have not been evaluated.
 
 **[A single logarithm in the degree](Manuscripts/SelfTest.md).** Retaining the discriminant in the self test gives a smaller allowance in [RadialRefund](Lean/RadialRefund.lean). For $h_f(R)\le D(f)+\exp(-\sqrt d)$ and large $d$, [RadialMain.arithmetic](Lean/RadialMain.lean) bounds the normalized log discriminant and the squared mean defect by $O_f(1/\log d)$. It also proves a simultaneous inequality for resultants with exceptional factors. In the unweighted case [RadialSharp](Lean/RadialSharp.lean) gives a lower bound with explicit constants and [RadialAnchors](Lean/RadialAnchors.lean) gives a sufficient condition for three integer resultants to be units.
+
+**[All finite places](Manuscripts/FinitePlaces.md).** [LocalPlaces](Lean/LocalPlaces.lean) controls concentrations around independently chosen centres at all primes by a single discriminant. [LocalLimit](Lean/LocalLimit.lean) proves weak convergence to the Gauss profile and bounds polynomial tests. [LocalLayers](Lean/LocalLayers.lean) counts rational conjugates across several primes and residue depths. [LocalUnits](Lean/LocalUnits.lean) turns exceptional factors into simultaneous local equalities.
 
 ## Trace minimum
 
@@ -58,9 +60,10 @@ with positive weights and nonzero integer polynomials. At zeros the inequality i
 | [Exposed faces of measures under logarithmic constraints](AnalyticFaces.pdf) · [TeX](Manuscripts/AnalyticFaces.tex) | Analytic fields, finite active constraints and limiting dual configurations |
 | [A variational approach to weighted integer Chebyshev polynomials](ChebyshevRigidity.pdf) · [TeX](Manuscripts/ChebyshevRigidity.tex) | Weighted duality and candidate quantitative equidistribution estimates over the complex and finite places. For updated scope see the notes below. |
 | [Rigidity at the weighted integer Chebyshev threshold](Manuscripts/UnitInterval.md) | Unit interval proofs, formal coverage and comparison with the literature |
-| [A direct kernel argument for unrestricted orbits](Manuscripts/UnitSweep.md) | Alternative compactification proof and a proposed finite-place extension |
+| [A direct kernel argument for unrestricted orbits](Manuscripts/UnitSweep.md) | Alternative compactification proof and the finite-place interpretation |
 | [Finite orbit estimates at the weighted integer Chebyshev threshold](Manuscripts/FiniteSweep.md) | Radial repair, finite energy bounds, transport and moving exceptional lists |
 | [Discriminant savings in the self test](Manuscripts/SelfTest.md) | Adaptive radius, single-logarithm estimate and an exact unit condition |
+| [Simultaneous finite-place bounds](Manuscripts/FinitePlaces.md) | Chordal profiles, the Gauss limit and partial splitting |
 | [Arithmetic moment bodies and extremal Frobenius distributions](Manuscripts/GeneralRigidity.md) | Further applications in prose |
 
 ## Reproducing the checks
