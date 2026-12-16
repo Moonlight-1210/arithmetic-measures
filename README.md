@@ -111,3 +111,7 @@ python verify.py
 ~~~
 
 For an existing checkout with built dependencies, use **python verify.py --packages PATH** where PATH contains mathlib and its sibling packages. Pass a module name such as **TraceMain** to check its dependency closure. Each run builds local modules in a fresh temporary directory. The [verification record](Verification.md) includes SHA-256 hashes and the exact declarations checked with Lean's axiom printer. Reviewing the statements and their mathematical interpretation remains essential.
+
+## Copyright
+
+Copyright © 2026 Zichen Huang. All rights reserved. This repository is made publicly available for academic reading, peer review, and independent verification only. No open-source license is granted for redistribution, modification, or commercial use without prior written permission from the author (except where an archival release on Zenodo explicitly specifies a separate license for that archived version).
