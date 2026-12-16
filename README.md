@@ -4,7 +4,7 @@ Research drafts and Lean 4 proofs about extremal distributions of conjugates. Th
 
 ## Arithmetic measures under logarithmic constraints
 
-[Combined manuscript](ArithmeticMeasures.pdf) · [LaTeX source](Manuscripts/ArithmeticMeasures.tex) · [Lean supplement v6 and proof scope](Checks/Paper5-v6/README.md) · [Clean v6 build log](Checks/Paper5-v6/verify.log)
+[Combined manuscript](ArithmeticMeasures.pdf) · [LaTeX source](Manuscripts/ArithmeticMeasures.tex) · [Zenodo v2 (doi:10.5281/zenodo.25295277)](https://doi.org/10.5281/zenodo.25295277) ([all versions](https://doi.org/10.5281/zenodo.25245082)) · [Lean supplement v6 and proof scope](Checks/Paper5-v6/README.md) · [Clean v6 build log](Checks/Paper5-v6/verify.log)
 
 [Paper5Complete](Lean/Paper5Complete.lean) connects selected earlier results to 20 additional modules (7,837 lines, 177 `theorem`/`lemma` declarations, 139 explicit axiom checks). Theorem 4.2 derives circle-block pair energies directly from discrete separation axioms (1.3)–(1.4), closes the deleted-mass and signed Bochner `L¹` bounds (`step1_fs_L1_bound`) with explicit large-`T` non-vacuity (`exists_T0_thresholds`), and derives both dyadic bounds. The exposed-face chain (`Lemma61CauchyPompeiu` + `HolomorphicObstruction`) formalizes the 2D Cauchy–Pompeiu identity on rectangles and derives the finite logarithmic representation from `L¹` convergence with a.e. smoothing error bounds. The [v6 scope notes](Checks/Paper5-v6/README.md) list the remaining hypotheses and per-module SHA-256 hashes.
 
@@ -12,7 +12,7 @@ With the dependencies built, run `python3 verify.py Paper5Complete` to check thi
 
 ## Exceptional polynomials on unimodular orbits
 
-**[Read the main draft](Orbit.pdf) · [LaTeX source](Manuscripts/Orbit.tex)**
+**[Read the main draft](Orbit.pdf) · [LaTeX source](Manuscripts/Orbit.tex) · [Zenodo (doi:10.5281/zenodo.25238183)](https://doi.org/10.5281/zenodo.25238183)**
 
 For a primitive irreducible integer polynomial with no zero in $[0,1]$, the paper studies how large a deficit its swept root measure can have as the weight varies. Theorem A gives the best deficit and the approximation rate for fields of bounded degree. Proposition 3.1 gives a matrix criterion for simultaneous positive deficits and determines the limiting degree proportions in near-optimal products for the maximizing field.
 
