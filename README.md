@@ -2,6 +2,14 @@
 
 Research drafts and Lean 4 proofs about extremal distributions of conjugates. These materials were developed with AI assistance and are open for independent verification. There is no claim of peer review or established priority.
 
+## Arithmetic measures under logarithmic constraints
+
+[Combined manuscript](ArithmeticMeasures.pdf) · [Lean supplement v3 and proof scope](Checks/Paper5-v3/README.md) · [Build log](Checks/Paper5-v3/verify.log)
+
+[Paper5Complete](Lean/Paper5Complete.lean) connects selected earlier results to 19 additional modules. Theorem 4.2 now has a conditional derivation of both dyadic estimates using a retained degree bound and an interval partition. The exposed-face argument starts from a finite Cauchy identity. The [scope notes](Checks/Paper5-v3/README.md) list the remaining hypotheses and clarify the kernel formula on page 24.
+
+With the dependencies built, run `python3 verify.py Paper5Complete` to check this target and its imports. The supplied log covers 182 modules and 697 explicit axiom reports, including the 19 new modules and their 101 reports.
+
 ## Exceptional polynomials on unimodular orbits
 
 **[Read the main draft](Orbit.pdf) · [LaTeX source](Manuscripts/Orbit.tex)**

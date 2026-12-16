@@ -1,5 +1,7 @@
 # Verification record
 
+This record covers the earlier 258 modules. See the [Paper 5 v3 supplement](Checks/Paper5-v3/README.md) for the 19 additional modules and their [verification log](Checks/Paper5-v3/verify.log). The two runs share 163 modules.
+
 Lean 4.33.1 with mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The build started in an empty directory. Further batches were added after checking existing source hashes. The record covers **258 modules and 978 explicit axiom reports**. Each report contains a subset of propext, Classical.choice and Quot.sound. These reports track dependencies of the stated declarations. They do not test whether a mathematical conjecture has been faithfully encoded.
 
 Rebuild with the instructions in [README](README.md). Hashes cover the exact checked source bytes, including line endings.

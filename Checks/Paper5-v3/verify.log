@@ -1,0 +1,1065 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking SmithEnergyBox
+'SmithEnergy.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+f1bd9e2de8a067f7b58f3ae5105b68b138af3e0c54dff4632115e44e3e9c703a SmithEnergyBox.lean
+Checking TraceFull
+'TracePoisson.circle_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePoisson.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePoisson.pair_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePoisson.circle_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePoisson.paired_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRoots.finite_regularization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRoots.finite_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRoots.algebraic_circle_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRoots.resultant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRoots.log_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceExceptions.eval_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceExceptions.log_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceExceptions.target_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceExceptions.exceptional_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceExceptions.minorant_of_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceExceptions.exceptional_from_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+748a96cdd7cd63f4b10dd700f4fc2fa6f876e5d6d2de578f2df14d69da893704 TraceFull.lean
+Checking TracePoissonUpper
+'TraceMajorant.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceMajorant.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceMajorant.sym_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceMajorant.avg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceMajorant.ae_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceMajorant.mean_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceMajorant.ae_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceMajorant.shift_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+b23cdb634f6b42c5543e66d5401f17d60b3c669e1f18715fa400e208c39858bf TracePoissonUpper.lean
+Checking TraceArcsine
+'TraceArcsine.series_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArcsine.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArcsine.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArcsine.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+e8d784d2856e6d0e38ea27c1011fac781819f9d24ca5689f59d00cc64723210d TraceArcsine.lean
+Checking TraceSupport
+'TraceSupport.support_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSupport.near_root_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSupport.forced_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+fe28e2f940bf5ff05cd143139d0fcb2c5b21c54e4c49f4d059a4474cc77d27fd TraceSupport.lean
+Checking TraceBridge
+'TraceBridge.tail_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceBridge.tail_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceBridge.retained_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceBridge.mixed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+a2af830740f1b5cca9a773399d2fc27c53033245abb5730597ac2d419317ab4d TraceBridge.lean
+Checking TraceCover
+'TraceCover.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceCover.degree_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceCover.small_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+7822185d9568141096d5d81fff3a1d77c58441103d3ff03714e0ffedbb0f4fd7 TraceCover.lean
+Checking TraceBudget
+'LogBudget.cover_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogBudget.energy_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogBudget.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogBudget.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogBudget.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+1eda64c73244b0a9eb075c4e2d0ca48b882e6e866fc2146340e34ed9587054d1 TraceBudget.lean
+Checking TraceChain
+'TraceChain.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceChain.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceChain.scale_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceChain.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+61a69d65ebf32c1bbd47fddadef9b4fa154105147c137fb9b666333c4db930c3 TraceChain.lean
+Checking TracePlane
+'TracePlane.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePlane.basepoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+d05cc5ffda266afa25bf830104c9fc71c166b069f26c3bbb755ef173182b1bbc TracePlane.lean
+Checking TraceOsc
+'TraceOsc.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOsc.derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOsc.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOsc.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+520680978a47a713c789979ee70e7081c887b8859186c905f8c34abb6aa876d6 TraceOsc.lean
+Checking TraceGood
+'TraceGood.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceGood.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+82ac9d98dc66725f7e5c7eaf5ccb880780193af59f240088d1d9c247e1403b89 TraceGood.lean
+Checking LogKernel
+'LogKernel.energy_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogKernel.conditional_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogKernel.equality_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+c4c665eba5d8ff3d1bb3688297040e20e3d090cea923dc0e21a3505fc86c85d8 LogKernel.lean
+Checking TraceCircleMeasure
+'TraceCircleMeasure.mixed_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceCircleMeasure.mixed_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceCircleMeasure.circle_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceCircleMeasure.circle_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceCircleMeasure.no_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+172a913b3a5f377145ca8ca86fcb56c3c2aad88b81ac80ad99b3bbfa257b33b2 TraceCircleMeasure.lean
+Checking TraceEmbedding
+'TraceEmbedding.mixed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceEmbedding.emb_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceEmbedding.emb_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceEmbedding.tail_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+2201688f16ac8db65612b177dd9c64c5ff3642130b962b3ab60f17bcb99fd3eb TraceEmbedding.lean
+Checking LogMixture
+'LogMixture.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogMixture.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+ba3a17c06c2f2f4fc533805f0135751c9cbab9502bab9c0ebca9d95ec68ca4c6 LogMixture.lean
+Checking WeightedEnergy
+'LogMixture.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogMixture.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+bf21aaeee92eea432fd838d79a3114ac078fa6c2f43138c36ba9f018ed398b6d WeightedEnergy.lean
+Checking LogStrict
+'LogKernel.cube_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogKernel.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+b01f295ba5934c48f28ede26fdb04cac3dd4d5c11c52117020ba7f052aa1a811 LogStrict.lean
+Checking TraceClosure
+'TraceClosure.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceClosure.energy_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceClosure.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+475dd464d27c4687d3d7f3dbadca007ab24af4746922115e041692a2ee62d73a TraceClosure.lean
+Checking TraceRate
+'TraceRate.loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRate.finite_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRate.near_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRate.uniform_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+5881621ee90508ea14327dcaa002bec1c046b8349506cee396441a209ab1e4f7 TraceRate.lean
+Checking LogCross
+'LogKernel.cross_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+c2a436942362c3d54ef42c6d1a2fbb41645613a9fef8117f03b71293d2b5b354 LogCross.lean
+Checking TraceUniqueness
+'TraceUniqueness.midpoint_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceUniqueness.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+7204b0e0e772ce0ff26d65bc05cffcb512f652d44c0331bb6073a2790214c52a TraceUniqueness.lean
+Checking DualLimits
+'LogKernel.word_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogKernel.tests_of_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogKernel.same_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogKernel.diffuse_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+594017d7d18293419da592e7aaab8b169eac421347452f532cbfd07b76d6afd2 DualLimits.lean
+Checking TraceStability
+'TraceStability.gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceStability.statistic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceStability.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceStability.unique_of_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+e8521c34705f2d18ed5272bbe92a1fd11f019f09e2cc9d89ddec1fc81e8e6825 TraceStability.lean
+Checking TraceTail
+'TraceTail.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceTail.weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceTail.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+3044cdef4dc68e8dbdf7f42b3787d010a226ea9f9a84be702846dcf022bb4234 TraceTail.lean
+Checking TraceConsequences
+'TraceConsequences.root_convention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.unique_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.compact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+53d7410f441e0e524125617c6b93042db7fb79047dbc3aec9aa3c30118db777c TraceConsequences.lean
+Checking SmithEnergyDet
+'SmithEnergy.max_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.det_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+a5f3da6900fc688784efdb0aa1b4b6412d3d618b373a3d06128881dbfc72b853 SmithEnergyDet.lean
+Checking SmithEnergyGram
+'SmithEnergy.log_vdm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.gram_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ae95a860cc7cdb5316d5d960c978cf0b8557e8cc3ea7c52d0a1c51b5a8a933fd SmithEnergyGram.lean
+Checking SmithEnergyTrunc
+'SmithEnergy.feature_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.trunc_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+3853466626ac85d102f800eed6901fd7cc869310fb5b8c75adeb9750fd3fd68f SmithEnergyTrunc.lean
+Checking SmithEnergy
+'SmithEnergy.unique_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.compact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.G_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.infinite_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.diffuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.L_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.smithBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+998e9c9053939917a3916edc464fbe166d1f7d8c0572266f3ce69530b3af1f82 SmithEnergy.lean
+Checking SmithEnergyGlobal
+'SmithEnergy.Global.near_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.Global.det_lower_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.Global.gram_mass_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.Global.log_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.Global.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithEnergy.Global.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+13fbb792453cbe160545e58dee70f0f8eb478ea386f20adda9c5fd42a1ff58e7 SmithEnergyGlobal.lean
+Checking ChebEnergy
+'ChebEnergy.ipoly_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEnergy.det_lower_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEnergy.gram_mass_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEnergy.log_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ff3212ffcf48d552cc7ef311dd8291a6021ce5ba0e7642b9efc0e743de47187f ChebEnergy.lean
+Checking ChebAnchor
+'ChebAnchor.clear_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebAnchor.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebAnchor.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2caa2acf2137c76d44e558f1005537aa78588a7f5ef874850611f47d325d2dee ChebAnchor.lean
+Checking ChebProduct
+'ChebProduct.Lower.integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebProduct.Lower.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+6977c39d3bdde78894b3404546914a5d46075c591e6d9ef4b272ad5254a1565d ChebProduct.lean
+Checking TraceNormalize
+'TraceNormalize.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceNormalize.decompose_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceNormalize.Raw.to_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceNormalize.Raw.to_SmithDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceNormalize.SmithSup.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceNormalize.SmithSup.approximates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceNormalize.SmithSup.unique_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+b032d2cc6c85162a8273cb029d244367f1ef0cd6fa58bac4155e82173673e405 TraceNormalize.lean
+Checking TraceLocal
+'TraceNormalize.Raw.globalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceNormalize.smithDual_iff_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+2f5fc6c1c05f9a05ea0a90cddde1cf4639512981b0df695903805421d1913c80 TraceLocal.lean
+Checking TraceNormalizeValue
+'TraceNormalize.dual_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceNormalize.below_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceNormalize.weak_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceNormalize.unique_at_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+2b594638302734170c3173dceb86230610b32c1f7d22878dbd5fe163b92ce97c TraceNormalizeValue.lean
+Checking TraceArcsineFour
+'TraceArcsineFour.zero_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArcsineFour.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArcsineFour.dual_lt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+16168a27bb899be939f3eba9dd3caca016588652d73947f707d42eea68efccaf TraceArcsineFour.lean
+Checking ChebValue
+'ChebValue.unit_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebValue.affine_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebValue.interval_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+66830b8f72d88bd615816cd82e32e1853ab064f97adf6c8d566101bcaa66ed4b ChebValue.lean
+Checking ChebRadius
+'ChebRadius.exists_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebRadius.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebRadius.exists_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebRadius.exists_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+b2cb4e32a8b0de67592668bebe169c69593682958a408f2cafb450bbcd96e642 ChebRadius.lean
+Checking ChebResidue
+'ChebResidue.pole_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebResidue.mean_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebResidue.anchor_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebResidue.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2a648ad89d02d6d5bc70feb3797bb8091763e44483092c07a40a18ab1338f811 ChebResidue.lean
+Checking ChebSample
+'ChebSample.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebSample.local_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebSample.mass_of_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebSample.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebSample.of_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+03ed07ee538cef4869aff2dca79faaaf8db173361d6bb5f79e64a268a2609ddc ChebSample.lean
+Checking CompactDual
+'CompactDual.positive_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactDual.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactDual.all_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+cc88d66cdd7dc8b4f03d8bcf6deca7dbf02f43d0efcf1b38f131d581c8fb9507 CompactDual.lean
+Checking CompactLog
+'CompactLog.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+8fec314643c7323a506f788267132262c60d6da7007dfbedb40862da6f413f5b CompactLog.lean
+Checking CompactShift
+'CompactLog.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+98d3fbc5e58124c4d96749b37713ab62b52850136228a91290967a5947476032 CompactShift.lean
+Checking ChebDual
+'ChebDual.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebDual.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebDual.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+722b59f5cd1190306ca5ce0ff6df5619b29e2789d30ef376568b8460843a9205 ChebDual.lean
+Checking ChebCertificate
+'ChebCertificate.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebCertificate.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebCertificate.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+59b652c745463aabee009dc89bd97aff913201ba02b109ccbe00a5c1e601c838 ChebCertificate.lean
+Checking ChebStrict
+'ChebStrict.degree_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebStrict.degree_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebStrict.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebStrict.finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+dc9c576d51d3890678965b8ffc2747ce3f2a8a0a5030f8ead72c62d933acf15d ChebStrict.lean
+Checking ChebFactors
+'ChebFactors.finite_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebFactors.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebFactors.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebFactors.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebFactors.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+de633355991b0ea817c67431594c19444969367281ca18e5afd6d6f67eb60727 ChebFactors.lean
+Checking ChebDegree
+'ChebDegree.field_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebDegree.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+e7bbbd4d3e101dbaae5826d19d9953fc1a72547078eb959a083cadcfec444844 ChebDegree.lean
+Checking ChebHeight
+'ChebHeight.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebHeight.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+f7675332baa619e50eb8bd368d25acac377abf3ba860e93806a65d9bb1b7c2d3 ChebHeight.lean
+Checking ChebMass
+'ChebMass.single_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebMass.block_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebMass.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebMass.local_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebMass.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+11e8c7f59d8e18ae9512049fc976352f688978f45c3b0597632c9067eca19f54 ChebMass.lean
+Checking ChebSlope
+'ChebSlope.points_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebSlope.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebSlope.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+5017a6dc3564a01286d8f6b8b62f4193cd130dd49a5c060208649022ce4e5160 ChebSlope.lean
+Checking ChebEntire
+'ChebEntire.approx_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEntire.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+0177dd7ceab2989f6b1e977dc06576ce56919b1c36c1ba8c535e887b1d6c0eb8 ChebEntire.lean
+Checking ChebBarrier
+'ChebBarrier.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebBarrier.poly_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebBarrier.entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebBarrier.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2f6ab39ab5a043202d3cf8b790bfbd09449a0463853492b37df977abc867e951 ChebBarrier.lean
+Checking ChebNegative
+'ChebNegative.cut_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebNegative.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebNegative.circle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebNegative.circle_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+a2bcc58a246d89451e5eab477e39199e336aa8dd03e3cbaaa58fee82b2806013 ChebNegative.lean
+Checking ChebBudget
+'ChebBudget.weighted_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebBudget.tail_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebBudget.retained_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+7a9e980539ce8926398a0ea78b5c2cfd31f0131141eb50fe429e667e6d60b7ef ChebBudget.lean
+Checking ChebCut
+'ChebCut.mixed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebCut.tail_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+5daa2570675b9254e72870df89f7a9270a0ff284c20185984e13d7b6b7b6a7dc ChebCut.lean
+Checking ChebDyadic
+'ChebDyadic.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebDyadic.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+b9d2d841b80d3e4d6eab67fdef13c669cc6cae5e2477c457341350c53926a592 ChebDyadic.lean
+Checking ChebGood
+'ChebGood.bound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebGood.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebGood.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+3c09bb2d7111e38b880f83f26ef9b27290748f8e4f50c3f98baaac06c8ec6887 ChebGood.lean
+Checking ChebStability
+'ChebStability.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebStability.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebStability.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebStability.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+b365fe392a1c378e0e1e5d7ca08e01694d8d1b1d2b2f3a64770e6878274e8fb7 ChebStability.lean
+Checking ChebMidpoint
+'ChebMidpoint.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebMidpoint.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebMidpoint.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+fc5974d642726f15daf44aaff47b2711e2742a6548d9117f230f8974e6c2e44a ChebMidpoint.lean
+Checking ChebBlock
+'ChebBlock.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebBlock.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+e1083b81319986f796005456e6a9d4a3597ef9811b320eff5bd2afdbd1d83b63 ChebBlock.lean
+Checking ChebAverage
+'ChebAverage.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebAverage.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebAverage.bound_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebAverage.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2f6e180355efb6ab431841057486bbee942accc239ab27c7b03d91c7a72f3bc2 ChebAverage.lean
+Checking ChebWeighted
+'ChebWeighted.Lower.integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebWeighted.Lower.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+10707511379f5e41305b45d67c57ac6aeed008cb4fcff39f60ac826a82faff07 ChebWeighted.lean
+Checking ChebWeightedDual
+'ChebWeighted.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebWeighted.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+fd24716fe2bcb600b87259981b50b08628bd350bde3e633cb7c3e534adf712fb ChebWeightedDual.lean
+Checking ChebMain
+'ChebMain.weighted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebMain.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebMain.unit_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+3b26446ad1c0adce9e538d9a24eab799808099a1ace8f96a02a2a8681e0307fe ChebMain.lean
+Checking ChebUnit
+'ChebUnit.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebUnit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebUnit.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+546a92ee8ac67031e9927b61220463dcaa83de0ff944d00f95966bb5a2ca6c39 ChebUnit.lean
+Checking ChebBernstein
+'ChebBernstein.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebBernstein.bernstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+a41bc43c7f77802e71a3a760bfd2554ae5c5f3c872e3f339336a9b3b2d8d1bf0 ChebBernstein.lean
+Checking ChebTilt
+'ChebTilt.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebTilt.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+42ebab906b4cbdc3c026037d8226ceb21092d082c12b6defdb4eeb64a01aeac2 ChebTilt.lean
+Checking ChebQuadratic
+'ChebQuadratic.real_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebQuadratic.coord_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebQuadratic.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebQuadratic.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+23a8076498c6e8cc1c53bfabe58027112e9feb7e152913a222961431224ddd6d ChebQuadratic.lean
+Checking ChebTaylor
+'ChebTaylor.real_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebTaylor.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+5d6d4665e3dae11ba17346a938d0978a5584b7ead4e927fb98e0831ef0bbade6 ChebTaylor.lean
+Checking ChebRigidity
+'ChebUnit.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebUnit.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebUnit.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebUnit.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebUnit.unweighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ab4b83fd9ce5ae7dbac8396091591e5e28e9416808f1aab346ea37d3d5f33115 ChebRigidity.lean
+Checking ChebModulus
+'ChebModulus.threshold_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebModulus.bound_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebModulus.loglog_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebModulus.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebModulus.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+a945d04ce0c8f9998967e3481f9dbd79f7fd582f7658d6dbc8d5864b4a9f946f ChebModulus.lean
+Checking ChebRate
+'ChebUnit.allowances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebUnit.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebUnit.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+db77d74c73f26b5e3a7205d42908a9e4b81868aa93e1854e41d82c80250589d0 ChebRate.lean
+Checking CompactOpt
+'CompactDual.weighted_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactDual.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+7d4b5966ee6b4bfcf97589222375edb639f0ab033f0624e3dc82dc06ad90a8f5 CompactOpt.lean
+Checking TraceAttainDual
+'TraceAttainDual.noGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAttainDual.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+996c1b87a49ab2ebc63ed7447de632f054dd5050efc7a368dabab31b411a2382 TraceAttainDual.lean
+Checking TraceAttainment
+'TraceAttainment.unclip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAttainment.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAttainment.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAttainment.unique_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAttainment.existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+0dfa085c44d69ba383747d17fbe6b1e26e3237cea4b7c5d21dd5b66d6455cbf1 TraceAttainment.lean
+Checking TraceEventual
+'TraceEventual.Rows.finite_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceEventual.Rows.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+d9d77470d17f3cd75c3caa8af9e03673e9f615fb6760af7c57c07d37328d77e6 TraceEventual.lean
+Checking TraceAlgebraic
+'TraceAlgebraic.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgebraic.finite_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgebraic.dual_le_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgebraic.equality_iff_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+39bfcfbe7be27cae9682effac63eb031a7e86f9e911909fcd18c5f54b1545c30 TraceAlgebraic.lean
+Checking TraceEmpirical
+'TraceEmpirical.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceEmpirical.law_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceEmpirical.mean_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceEmpirical.ae_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceEmpirical.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceEmpirical.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceEmpirical.finite_target_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceEmpirical.eventually_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceEmpirical.eventual_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+437dc59b4c225d32e7a46042fdbe98cf73c7e1a0f08be655f70fb7ef457c3245 TraceEmpirical.lean
+Checking TraceLimitTests
+'TraceLimit.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+b1d5c12f53656462eda0cbd82d255d764ddc827d426dda485b686b776306878e TraceLimitTests.lean
+Checking TraceLinear
+'TraceLinear.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLinear.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLinear.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLinear.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+0a9d5e1afc60afa492b86bcd00e236b05583501f085d325828b5a18d860d61be TraceLinear.lean
+Checking TraceLimit
+'TraceLimit.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.pass_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.empirical' depends on axioms: [propext, Classical.choice, Quot.sound]
+eaf317597ceec54daa88ed68544b73ab6e4cdcd81009e54a771a1c60396c6d83 TraceLimit.lean
+Checking TraceMain
+'TraceMain.value_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceMain.variational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceMain.minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceMain.zero_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceMain.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceMain.conjecture_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceMain.conjecture_9_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+e74ba93aa61b2de2ae37b145c57f435ee92d6d06f3900ed5250f9f4c956e6557 TraceMain.lean
+Checking TraceRepulsionKernel
+'TraceRepulsion.weak_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRepulsion.cut_integral_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+81724f6527562b33d8ce363f97d363591fb35cb9770a3d36d4664e54908c6796 TraceRepulsionKernel.lean
+Checking TraceRepulsionFinite
+'TraceRepulsion.pair_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRepulsion.pair_resultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRepulsion.pair_discr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRepulsion.pair_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRepulsion.pair_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+0c375e0f806aee18e4ee32210df84ed39d71283a469b6094734bd276500f796a TraceRepulsionFinite.lean
+Checking TraceRepulsion
+'TraceRepulsion.pair_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRepulsion.pair_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRepulsion.discr_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRepulsion.resultant_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+0a0e97307ebd82d8e0413acfc7f4310e1e64ce7668529cda0cf87376de6284c9 TraceRepulsion.lean
+Checking TraceRepulsionMain
+'TraceRepulsion.extremal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRepulsion.extremal_discr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRepulsion.extremal_resultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+e958bb75b1c1472c18b4cf03eac6cd5a4da8a1fd3eb8257a160a17e0bff64af3 TraceRepulsionMain.lean
+Checking RootSplit
+'RootSplit.Budget.limits_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Budget.atomic_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Budget.peak_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+6041029fe14ccfa2618fd7f216157edace30badddbd804d40530e57b44bf6dd5 RootSplit.lean
+Checking RootSplitMeasure
+'RootSplit.Budget.atoms_setwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Budget.atoms_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Budget.limit_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Budget.remainder_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+ba0b76f86b89d773755eed1ef5f91fdac2b5b62e10e91b9aa006744ad07bdf5c RootSplitMeasure.lean
+Checking RootSplitLimit
+'RootSplit.Budget.massAt_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Budget.cutoff_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Budget.weighted_diagonal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Budget.identify_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Budget.root_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Budget.unique_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Budget.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+28748bf23b70907c4ad69be90e2efcec61e4777ffc31eac4096376b7c897fa9c RootSplitLimit.lean
+Checking RootSplitCircle
+'RootSplit.Circle.mon_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.block_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.blur_real_circles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.smoothed_atomless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.decomposition_circles' depends on axioms: [propext, Classical.choice, Quot.sound]
+a94a8746c1bcff7f55e928ed24ba44ac2861f29509144f07938838e9fe29ca8b RootSplitCircle.lean
+Checking RootSplitEnergy
+'RootSplit.Circle.finite_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.finite_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.avg_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.residual_finite_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.selected_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.regularized_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+d55fa860167deafe2086541c0bf18c28ece5dd59c27312ad1fca8e863745fc00 RootSplitEnergy.lean
+Checking RootSplitCompact
+'RootSplit.Circle.weak_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.extract_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.center_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.roots_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.roots_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+ffe8af3cb54454ad68c7f227ea8efcf1ff0f0267bdd1d82ce1b92325dcc74035 RootSplitCompact.lean
+Checking RootSplitFinite
+'RootSplit.Circle.Config.distance_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.Config.distance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.Config.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.Config.countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+d41555ce1077a2806c7379ec34d52a10f9ae12b66e9fa11a9a9535f7f5c37fc1 RootSplitFinite.lean
+Checking RootSplitGeneral
+'RootSplit.Circle.Config.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.Config.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootSplit.Circle.Target.of_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+3bcc7ccfa38c4ba8fe6fecb8681d3198e128ddf1c7c25dad675dda9ecc4a0a61 RootSplitGeneral.lean
+Checking ChebSharp
+'ChebEnergy.mob_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEnergy.mob_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEnergy.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEnergy.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEnergy.optimal_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+9dc553cb7e0233365257cd623b2f1886a27bde1e6b5a764aad555393a01ea5d8 ChebSharp.lean
+Checking ChebEveryHeight
+'ChebEnergy.Interval.translate_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEnergy.Interval.translate_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEnergy.Interval.translate_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEnergy.every_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEnergy.witness_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+0f0ca943e5035d1a300bcc2be96fae2865db17d7785435bc2ec05da57e003478 ChebEveryHeight.lean
+Checking NeonIntervalCore
+'NeonInterval.arcsine_mem_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonInterval.complexity_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+6dbe0c4304ac180989b0c6a30f025fa82fa5d30dfd81854ad21ab653667e4e91 NeonIntervalCore.lean
+Checking NeonMixture
+'NeonInterval.mix_feasibleP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonInterval.convex_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonInterval.mix_feasibleK' depends on axioms: [propext, Classical.choice, Quot.sound]
+9821e51a552ccda791d27b8b4b9a8e29328d745d84b5a46f77fc129f007af815 NeonMixture.lean
+Checking NeonDual
+'NeonInterval.dual_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonInterval.strong_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonInterval.attains_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonInterval.weak_limit_mem_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonInterval.attains_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+44681d5e1d4a0caa45284860bb5808fca5d6e4c8ff08f5156f64d98780c4d7a9 NeonDual.lean
+Checking SweepBase
+'SweepBase.max_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepBase.defect_le_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+a9e0430e42d32f6a3449edc10ed1c99db29270f967e825abbfd328bcf753e654 SweepBase.lean
+Checking SweepMobius
+'SweepMobius.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepMobius.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+8ea51b807509a80c3e22ac5ecab8642579f3c1af0133fbb81aef068a72ee944a SweepMobius.lean
+Checking SweepInterval
+'SweepInterval.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepInterval.boundary_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepInterval.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepInterval.truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+efe83809c913ccbfbdabe8b4c2f4e28e5d9c0b97e55f971615bfe339e2762d9a SweepInterval.lean
+Checking SweepKernel
+'SweepKernel.mobius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepKernel.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepKernel.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+5884b638b84c3beff057456b0d904c2695697304a1da8a45ca128c89c7258340 SweepKernel.lean
+Checking SweepDisk
+'SweepDisk.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepDisk.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepDisk.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepDisk.strengthened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepDisk.unclipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepDisk.truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+891483d0c80470c5d403fb7f9b7188c5088c1b48c1ede97fe01bff486110d1d8 SweepDisk.lean
+Checking SweepMix
+'SweepMix.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepMix.ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepMix.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepMix.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepMix.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepMix.prod_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+c9dcf00b59f0981f1bfeec434a2cd0e52e5a01daeffec6303ef40ceb76808835 SweepMix.lean
+Checking ChebEmpirical
+'ChebEmpirical.law_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEmpirical.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEmpirical.finite_factor_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEmpirical.eventual_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebEmpirical.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+176e26a5387a83440c98b6731c70b85a7d9e9c8250eb33f6ce2d34130ff2c41a ChebEmpirical.lean
+Checking ChebOrbit
+'ChebOrbit.discr_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebOrbit.energy_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebOrbit.log_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebOrbit.poly_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebOrbit.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebOrbit.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebOrbit.diffuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebOrbit.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebOrbit.log_discr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebOrbit.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+210ed1d3ab460f3966d7baa3465a9047fe12d7304370b5ecab9ec33a57dec9b1 ChebOrbit.lean
+Checking ChebPair
+'ChebPair.discr_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebPair.discr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebPair.resultant_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebPair.resultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebPair.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+7cfb7eb81d3e84187e0109301caae39962b8ba8bcbdd2b7e240174be17781ec9 ChebPair.lean
+Checking SweepHeight
+'SweepHeight.eval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepHeight.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+63076e74d9c019c381be10e652fa22c6f733f0005c4f7c98c61826329079f332 SweepHeight.lean
+Checking ChebPass
+'ChebPass.Rows.subrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebPass.Rows.subseq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebPass.Rows.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebPass.Rows.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+498b0ef9e3acc706b70813f664ad8e06cfb36625360555a495ae95b0c16095fd ChebPass.lean
+Checking ChebLimit
+'ChebUnit.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebUnit.conjugates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebUnit.unit_conjugates' depends on axioms: [propext, Classical.choice, Quot.sound]
+818dccff38c3d433d32826bb50c2611fd7a883befb88d4799e1482c420c1085a ChebLimit.lean
+Checking SweepTests
+'SweepTests.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepTests.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepTests.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+6c83dbb207af530d138fbb33edb39732af0cec033aa6d8a0aa881117f0043315 SweepTests.lean
+Checking SweepDouble
+'SweepDouble.continuous_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepDouble.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepDouble.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepDouble.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+e7afdaa40c2faff6aa806311efc632fddb059bf8739f978a3d67b0292fff5cba SweepDouble.lean
+Checking ChebDiscriminant
+'ChebUnit.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebUnit.discriminants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebUnit.resultants' depends on axioms: [propext, Classical.choice, Quot.sound]
+2580ce0f092eb8c7c628efb1a9c1956b73425c293acc269fbdcc4d624040f298 ChebDiscriminant.lean
+Checking SweepPair
+'SweepPair.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPair.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPair.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+feede0802cb41ecc579423664c196e19acbd870bfb2419e2964f75423c0ed903 SweepPair.lean
+Checking SweepWeak
+'SweepWeak.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepWeak.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepWeak.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+d7d065d8611cb859d5ecebb5f1cd74e133ff16963b3badcfd46eba17e15ce209 SweepWeak.lean
+Checking SweepMetric
+'SweepMetric.norm_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepMetric.beta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepMetric.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepMetric.weil_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepMetric.proportion' depends on axioms: [propext, Classical.choice, Quot.sound]
+049e3a1183c161130be315d69f11f07b7a7485b128b78533b2676729235a57ea SweepMetric.lean
+Checking SweepMoment
+'SweepMoment.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepMoment.variance_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepMoment.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+1a1b0cd5bc6a2cd83241413154fbf2d8a71e85c28c8f87e11405e1504600fe56 SweepMoment.lean
+Checking SweepTransport
+'SweepTransport.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepTransport.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepTransport.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepTransport.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+6f7333c720419453e9589680b9b3280e37216b497552833bd79df2bb311429ae SweepTransport.lean
+Checking SweepConjugates
+'SweepConjugates.orbit_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepConjugates.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepConjugates.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepConjugates.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+25c08bc65782f17e8c1adfcecb195f597ed624b62c72941808e88202d60e3a79 SweepConjugates.lean
+Checking SweepLimit
+'SweepLimit.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepLimit.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepLimit.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepLimit.defects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepLimit.discriminants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepLimit.resultants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepLimit.global_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+74bb1f4e2e3dfe7ed2f2b8567ab4fac419006596eeb3e66a35037130a2cba6a9 SweepLimit.lean
+Checking RadialBase
+'RadialBase.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialBase.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+9a7de518b16394e0494259d3b20aec9a345d3a42b888002fcc560028f3aaf189 RadialBase.lean
+Checking RadialField
+'RadialField.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialField.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialField.lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialField.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+61cdb2f6e73d6531d576375f39a230766ff869c9086955e87075471f6e4fda4f RadialField.lean
+Checking RadialExact
+'RadialBase.disk_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialBase.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+739316264390f76046a03d33ee91be3ea214952ac444a574d6193ec7f8a45d9c RadialExact.lean
+Checking RadialKernel
+'RadialKernel.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+7e5669543feb9842c54c4c20ded739455ff93326b0658b1eabfb09c292eca65a RadialKernel.lean
+Checking RadialRepair
+'RadialRepair.all_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialRepair.factor_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialRepair.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialRepair.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+1979aacade0fa3c52461e31dd2aa70221cb5726a9ea435647ad8c80e64e08edb RadialRepair.lean
+Checking RadialPair
+'RadialBase.pair_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialBase.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+9457682429db7306882a27dad0421bbd49bb46a81282902e8204495c490b8d79 RadialPair.lean
+Checking RadialEnergy
+'RadialEnergy.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialEnergy.gain_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialEnergy.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+c24d6f82ed8a05be42cb688d3c4a7b929d18e6cbff16bb0b9bc2a9e64c1c443b RadialEnergy.lean
+Checking ChebObstruction
+'ChebObstruction.forced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebObstruction.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+8073191ae331d8d4c4b3c9c43fe210d2e75fd53663d20e01a6bcbef96c127d3e ChebObstruction.lean
+Checking ChebWitness
+'ChebWitness.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+43cf1a096898e78e62357959370d3be3460ea5bf18eb9342e685c083789ad393 ChebWitness.lean
+Checking ChebContact
+'ChebContact.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebContact.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+94ceb66a49f6eac656384ecab3c40d78aa9dcd21a464bb1d52fe1dd9049bad35 ChebContact.lean
+Checking ChebExceptional
+'ChebExceptional.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebExceptional.finite_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebExceptional.slack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebExceptional.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+f4e14b1bc80f47ef89fb4349303ea2bf5dfcfa5f3e8aabd2ac3accc61a523204 ChebExceptional.lean
+Checking SweepDiagonal
+'SweepDiagonal.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepDiagonal.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepDiagonal.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ca4c5dbc8f3b6d075c0efa75934809f1e101bcd495c2820cf5edb95ee5a151d2 SweepDiagonal.lean
+Checking SweepForced
+'SweepForced.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepForced.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+6b1f5974cc6294d94c11471af6205fdb1e2d7b68bd464d28c370ddc51df5dc46 SweepForced.lean
+Checking SweepExceptional
+'SweepExceptional.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExceptional.finite_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExceptional.slack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExceptional.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExceptional.total_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExceptional.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+7bd693a371ba23601e8f565e7c1ecec0508adca5c9cc71dd19dccf829fbad696 SweepExceptional.lean
+Checking ChebActiveLimit
+'ChebActiveLimit.zero_of_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebActiveLimit.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+255531dbe3505a89381da3beecb77d7999cb866f2af948a54e2fbf44b177b3b1 ChebActiveLimit.lean
+Checking SweepFixed
+'SweepFixed.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepFixed.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepFixed.repaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepFixed.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepFixed.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+15f928d95e7045c9552e691d54caeffaa7460d31f7e4971f07fa76bce7587e14 SweepFixed.lean
+Checking RadialObjective
+'RadialObjective.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialObjective.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialObjective.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+466c4283c950ec56c35f6be061eb8aba71aac4a05e35c6619598340e867ca979 RadialObjective.lean
+Checking RadialRefund
+'RadialRefund.self_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialRefund.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialRefund.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialRefund.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialRefund.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialRefund.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+f7cd2b2e06eec7799454a9b40e8cab3d071aec5d4910f8b38bf224c52418bf17 RadialRefund.lean
+Checking RadialDepth
+'RadialDepth.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialDepth.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialDepth.sqrt_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialDepth.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialDepth.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+c7fc68ae7624c4ba5b6ee715bd6575119aa4f2eef31a0e21a0ddef3afc65e09e RadialDepth.lean
+Checking RadialWindow
+'RadialWindow.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialWindow.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+855dbc2bc837b0bc3fac06509d6839d235bad445e664edb39b1448f282191cfc RadialWindow.lean
+Checking RadialMean
+'RadialMean.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialMean.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialMean.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialMean.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialMean.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+e9ce0639929c22205a773aed74fd1010e3374002cafffd9f264c9fef3612fb51 RadialMean.lean
+Checking RadialSmooth
+'RadialSmooth.linearize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialSmooth.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+7e75e0b8d00a0afb767130bc3e15cb88c370df75a31ea8d8b1bf8f267c841b4f RadialSmooth.lean
+Checking RadialLinear
+'RadialLinear.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialLinear.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+b9a4e4775d431ed4e1f929091195b063f97b570d6ca0ad4b1d1e8fbdfd9f3b6c RadialLinear.lean
+Checking RadialExponential
+'RadialExponential.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialExponential.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialExponential.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+5fc67af090f7904feb9fdfa6464428bac9cadd9ee42218b7f11ed0c9109aee1e RadialExponential.lean
+Checking RadialWeighted
+'RadialWeighted.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialWeighted.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialWeighted.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialWeighted.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+77ac5ed7c265cb25030133708d71ea77f1e33d55e3ed615a37357e98b1081757 RadialWeighted.lean
+Checking RadialControl
+'RadialControl.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialControl.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialControl.Strong.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialControl.Strong.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialControl.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+8aa684b2c6843d026353d4085af02be4edce4bcbaba0204b749c109d3ed073d9 RadialControl.lean
+Checking RadialSingleLog
+'RadialSingleLog.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialSingleLog.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialSingleLog.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+682ddb7f3fab86fb13be5230a8705bac494b6ecc1b805c1820965b3084787468 RadialSingleLog.lean
+Checking RadialUnit
+'RadialUnit.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialUnit.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialUnit.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+0dc1bfe791f7793409ab13852e339a9bce0a7bdb13580b115a125a16bab365cd RadialUnit.lean
+Checking SweepClassical
+'SweepClassical.exp_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepClassical.continuous_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepClassical.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepClassical.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepClassical.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepClassical.global_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepClassical.resultants' depends on axioms: [propext, Classical.choice, Quot.sound]
+90da44d5f4eaf61230c2b71d021abba3f796264b14c69cc994bdbfaa38ff5859 SweepClassical.lean
+Checking ChebLow
+'ChebLow.of_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebLow.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebLow.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChebLow.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+2c316184f15df508ee0024b945fdb5c3769ad1058f10d5c504acca78577a6bd6 ChebLow.lean
+Checking RadialAnchors
+'RadialAnchors.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialAnchors.anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+7a9a7933b5661f9c561f3f058ff3053444881237c3c26c4fd52a829a2ca516d9 RadialAnchors.lean
+Checking RadialMain
+'RadialMain.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+355e3a56f325d5d277e8897d486c8a42fcfa32f58e5a9c2664bb5cda21b615df RadialMain.lean
+Checking LocalChord
+'LocalChord.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalChord.kernel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalChord.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+28183c39cb7edf828e6b82f7f5d7d083c3dd5e42a8629fbfbb0b6ede4355113a LocalChord.lean
+Checking LocalRoots
+'LocalDiscr.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalDiscr.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2e65682599536d9ae6cf0970c9d239ef1d8d647de50a254fba41fc6973dec6f9 LocalRoots.lean
+Checking LocalGauss
+'LocalGauss.primitive_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalGauss.gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+068fa12dd4e878e79c5023e08e00f1857d86b07e8fe82eb128010fa635431fdf LocalGauss.lean
+Checking LocalDiscr
+'LocalDiscr.log_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalDiscr.discr_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalDiscr.log_discr' depends on axioms: [propext, Classical.choice, Quot.sound]
+7a409e27a96a052dae7b028308613d79fa7d9e64698cc28ca3fad64e882b75a1 LocalDiscr.lean
+Checking LocalEnergy
+'LocalEnergy.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalEnergy.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalEnergy.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalEnergy.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+920ee4d2952af0d1097ddb28f14dec95827506a1e573cc1e0954bc84dad6ad94 LocalEnergy.lean
+Checking LocalPadic
+'PadicComplex.normedField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PadicComplex.charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PadicComplex.isAlgClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PadicComplex.isUltrametricDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPadic.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPadic.product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPadic.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPadic.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+6eff97926a96c5fc4fd67a7e16fb3bceaf646af306fe5fa7d4671d61c799bee3 LocalPadic.lean
+Checking LocalPlaces
+'LocalPlaces.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPlaces.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPlaces.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPlaces.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPlaces.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+69e0d27e7ba897808a22a678f36be7e309401db06e41bc7db4c432d48e28f4e6 LocalPlaces.lean
+Checking LocalFiniteness
+'LocalFiniteness.finite_fixed_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFiniteness.finite_bounded_complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFiniteness.index_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+88424e233b89368a033bfbbd19dcb8673d56ee9bb146e25f575983d0314f3bc1 LocalFiniteness.lean
+Checking FourierWasserstein
+'FourierWasserstein.cutoff_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierWasserstein.cutoff_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierWasserstein.cutoff_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierWasserstein.log_regularization_dom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierWasserstein.one_sub_cos_le_half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+0e5793b80200c4116c244b3ebcb4aa2d9ab384e674cd0d35a37c1cdd6bdc34fa FourierWasserstein.lean
+Checking MasterCircle
+'MasterCircle.two_M_B_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterCircle.circle_self_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterCircle.master_circle_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterCircle.master_single_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+18bfc77ad4dc733d455f3e4e50ae01f632e4cadfda02171321d50dcd5a8e09df MasterCircle.lean
+Checking LinearRate
+'LinearRate.chart_smoothing_denom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRate.convex_mix_energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRate.linear_energy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRate.linear_rate_midpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+cd42b64cab77a75848282dcc432035c2ea5437d4be38f3ed2fd82bcd78f65c5b LinearRate.lean
+Checking GoodSubmeasure
+'GoodSubmeasure.nearest_point_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodSubmeasure.nearest_point_logNegE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodSubmeasure.markov_submeasure_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodSubmeasure.extracted_potential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+41da9dc4097c3c7a11afb12a708930108b77ee04cf4fc1cd7f83342401266bd7 GoodSubmeasure.lean
+Checking UnifiedEngine
+'UnifiedEngine.midpoint_energy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedEngine.midpoint_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedEngine.midpoint_uniqueness_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedEngine.dyadic_engine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedEngine.exposed_face_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+33f348eabce695d1d2aaec2872b2c503d9c7eda6558cf68779d98638b4af72c8 UnifiedEngine.lean
+Checking Theorem42
+'Theorem42.coeff_reciprocal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.step1_deleted_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.step2_retained_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.step3a_mvt_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.step3a_tau_ball_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.step3a_level_set_degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.step3b_dyadic_geometric_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.theorem_4_2_engine' depends on axioms: [propext, Classical.choice, Quot.sound]
+d39a21ad46f7e5fc1ad67ba588e01f3014e592a241748a22ac165f9c31dec44d Theorem42.lean
+Checking Theorem42IntervalSplit
+'Theorem42IntervalSplit.tau_singleton_zero_of_potential_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Theorem42IntervalSplit.ivt_abs_ge_on_open_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42IntervalSplit.interval_partition_measure_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42IntervalSplit.step3a_caseA_from_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42IntervalSplit.step3a_caseB_from_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42IntervalSplit.step3a_derive_from_raw_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+b47e54dd9434ae8b40bb5d5080a604eb9d87859090dd8281a7b73fcee5e5974e Theorem42IntervalSplit.lean
+Checking AwayFiniteness
+'AwayFiniteness.awayConst_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AwayFiniteness.dist_log_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AwayFiniteness.away_height_linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AwayFiniteness.away_bounded_degree_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AwayFiniteness.away_single_circle_energy_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+b5e5525d72533a7eb4f44221cabcfafe9dcff8ebdfc2c79361753249b4441151 AwayFiniteness.lean
+Checking BlaschkeZeroCount
+'BlaschkeZeroCount.pole_clearing_factor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlaschkeZeroCount.blaschke_norm_sq_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlaschkeZeroCount.blaschke_factor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlaschkeZeroCount.blaschke_zero_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlaschkeZeroCount.blaschke_factor_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+1742eb41bb873747c0a5e4f784729979c5696de81db13a0069cbeae9a4e63251 BlaschkeZeroCount.lean
+Checking HolomorphicObstruction
+'HolomorphicObstruction.chi_eq_conj_div_max_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.chi_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.chi_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.chi_sub_inv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.hasDerivAt_log_norm_sub_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.hasDerivAt_constraint_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.rho_vanishing_excludes_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.interval_antiderivative_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.identify_exposed_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.exposed_face_from_cauchy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+4fcd4ac3214bc9a2c44022dced11bc60294f4161bc227951745cf8dd65ffd3b5 HolomorphicObstruction.lean
+Checking AbelianEnergy
+'AbelianEnergy.involution_kernel_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.involution_log_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.first_energy_inequality_via_pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.first_energy_inequality_via_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.second_energy_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.strict_positivity_q_gt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.q_two_sharp_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.empirical_boundary_term_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.cyclotomic_lift_in_J2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.cyclotomic_u_in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+c09fda49f12c479a8f99e4bc17bc4f7a686008a8af1fcbe7aef52da4b4ae33f6 AbelianEnergy.lean
+Checking SharpnessExamples
+'SharpnessExamples.continuum_face_roots_in_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpnessExamples.continuum_face_energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpnessExamples.continuum_face_energy_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpnessExamples.continuum_face_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpnessExamples.cheb_local_capacity_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpnessExamples.cheb_local_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpnessExamples.cheb_local_minimizer_and_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2241eb6941f8384e58aa09b348518f5baff35c734b135aba77e7ba3d602134d6 SharpnessExamples.lean
+Checking FiniteTransfer
+'FiniteTransfer.mean_sqrt_le_sqrt_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTransfer.mixing_weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTransfer.mixed_admissible_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTransfer.mixed_admissible_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTransfer.energy_transfer_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTransfer.discriminant_transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+face9869e3bc3a46cd4867be372353d88cf51275a45dee2b5b2dfb8208ed367e FiniteTransfer.lean
+Checking AnnulusResidue
+'AnnulusResidue.markov_outer_mass_lt_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnnulusResidue.inner_mass_gt_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnnulusResidue.annulus_good_set_integral_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnnulusResidue.annulus_area_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+179e063d17578cadcd5a3469accd06a29b2deeb3d147319949b51d353da0f273 AnnulusResidue.lean
+Checking GlobalEquidistribution
+'GlobalEquidistribution.balayage_energy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEquidistribution.balayage_energy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEquidistribution.chordal_ball_root_proportion' depends on axioms: [propext, Classical.choice, Quot.sound]
+c332fee514b91663324df5dc009a2fb367f0068de0d7fa33fec0a0880125371d GlobalEquidistribution.lean
+Checking Paper5Chain
+'Paper5Chain.chain_theorem_4_2_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Chain.chain_theorem_4_2_raw_R1_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Chain.chain_exposed_face_from_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Chain.chain_linear_rate_to_wasserstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Chain.chain_annulus_markov_to_area_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+340f916dec9be04f4b1ab30fdbacbf5f801697d7b8709fdc41b09f0c2e32eca0 Paper5Chain.lean
+Checking ConcreteMasterCircle
+'ConcreteMasterCircle.concrete_master_circle_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteMasterCircle.concrete_theorem_4_2_raw_R1_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+5f0d59aeac3cb1722292cffc5abd205dd21ea1e339a8f40db569a78ddb40196f ConcreteMasterCircle.lean
+Checking Paper5Complete
+'Paper5Complete.bridge_smith_energy_to_abelian_q_gt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Complete.bridge_smith_energy_to_abelian_q_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Complete.bridge_trace_optimal_midpoint_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Complete.bridge_cheb_rigidity_and_energy_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Complete.bridge_concrete_master_to_theorem_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+a0c51dfbac9f6dd872854b27a9e5673eeed3a0f30fff21c74f06c6957eb78bc8 Paper5Complete.lean
+Verified 182 modules and 697 explicit axiom checks.
