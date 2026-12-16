@@ -2,6 +2,8 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.MeasureTheory.Measure.Restrict
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.Tactic
 
 /-!
@@ -261,5 +263,103 @@ theorem exposed_face_from_cauchy_identity {ι : Type*} (B : Finset ι)
 #print axioms interval_antiderivative_const
 #print axioms identify_exposed_constant
 #print axioms exposed_face_from_cauchy_identity
+
+/-- Exact smoothed-kernel evaluation on a discrete finite-support root measure
+`ρ = ∑_{i ∈ B} β_i ∑_{z ∈ Z_i} δ_z`: whenever `0 < h` is at most the distance from `x`
+to every `z ∈ Z_i`, the smoothed Cauchy transform `∑ β_i ∑ χ_h(x - z)` equals the
+exact Cauchy transform `∑ β_i ∑ (x - z)⁻¹`. -/
+theorem cauchy_chi_eq_sum_inv {ι : Type*} (B : Finset ι)
+    (β : ι → ℝ) (Z : ι → Finset ℂ) {h : ℝ} (hh : 0 < h) (x : ℝ)
+    (hdist : ∀ i ∈ B, ∀ z ∈ Z i, h ≤ ‖(x : ℂ) - z‖) :
+    (∑ i ∈ B, β i * ∑ z ∈ Z i, (chi h ((x : ℂ) - z)).re) =
+      ∑ i ∈ B, β i * ∑ z ∈ Z i, (((x : ℂ) - z)⁻¹).re := by
+  refine Finset.sum_congr rfl fun i hi => ?_
+  congr 1
+  refine Finset.sum_congr rfl fun z hz => ?_
+  have hle : h ≤ ‖(x : ℂ) - z‖ := hdist i hi z hz
+  have hne : (x : ℂ) - z ≠ 0 := norm_pos_iff.mp (lt_of_lt_of_le hh hle)
+  have hchi : chi h ((x : ℂ) - z) = ((x : ℂ) - z)⁻¹ := by
+    rw [chi_eq_conj_div_max_sq hh, max_eq_right hle]
+    have hmul : ((x : ℂ) - z) * (starRingEnd ℂ ((x : ℂ) - z) / ((‖(x : ℂ) - z‖ ^ 2 : ℝ) : ℂ)) = 1 := by
+      have hsq : ((x : ℂ) - z) * starRingEnd ℂ ((x : ℂ) - z) = ((‖(x : ℂ) - z‖ ^ 2 : ℝ) : ℂ) := by
+        rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+      rw [mul_div_assoc', hsq, div_self]
+      exact_mod_cast pow_ne_zero 2 (norm_ne_zero_iff.mpr hne)
+    push_cast at hmul; exact eq_inv_of_mul_eq_one_right hmul
+  rw [hchi]
+
+/-- Continuity upgrade from a.e. equality on `(a, b)` to everywhere equality on `(a, b)`
+for any measure `ν` assigning positive mass to every nonempty open subinterval `(u, v)`
+(in particular, Lebesgue `volume`). -/
+theorem continuousOn_eq_of_ae_eq_Ioo (ν : MeasureTheory.Measure ℝ)
+    (hopen : ∀ u v : ℝ, u < v → ν (Set.Ioo u v) ≠ 0)
+    {a b : ℝ} {f g : ℝ → ℝ}
+    (hf : ContinuousOn f (Set.Ioo a b)) (hg : ContinuousOn g (Set.Ioo a b))
+    (hae : f =ᵐ[ν.restrict (Set.Ioo a b)] g) :
+    ∀ x ∈ Set.Ioo a b, f x = g x := by
+  intro x hx
+  by_contra hne
+  have hcont : ContinuousAt (fun t => f t - g t) x :=
+    (hf.sub hg).continuousAt (isOpen_Ioo.mem_nhds hx)
+  have hne0 : f x - g x ≠ 0 := sub_ne_zero.mpr hne
+  have hnhds : {t : ℝ | f t - g t ≠ 0} ∈ nhds x :=
+    hcont.eventually (isOpen_ne.mem_nhds hne0)
+  have hnhds2 : {t : ℝ | f t - g t ≠ 0} ∩ Set.Ioo a b ∈ nhds x :=
+    Filter.inter_mem hnhds (isOpen_Ioo.mem_nhds hx)
+  obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hnhds2
+  have hsub : Set.Ioo (x - δ) (x + δ) ⊆ {t : ℝ | f t ≠ g t} ∩ Set.Ioo a b := by
+    intro t ht
+    have ht_ball : t ∈ Metric.ball x δ := by
+      rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+      exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    have hmem := hball ht_ball
+    exact ⟨sub_ne_zero.mp hmem.1, hmem.2⟩
+  have hzero : ν.restrict (Set.Ioo a b) {t : ℝ | f t ≠ g t} = 0 := by
+    simpa [Filter.EventuallyEq] using MeasureTheory.ae_iff.mp hae
+  rw [MeasureTheory.Measure.restrict_apply' measurableSet_Ioo] at hzero
+  have hle : ν (Set.Ioo (x - δ) (x + δ)) ≤ 0 := by
+    calc ν (Set.Ioo (x - δ) (x + δ))
+        ≤ ν ({t : ℝ | f t ≠ g t} ∩ Set.Ioo a b) := MeasureTheory.measure_mono hsub
+      _ = 0 := hzero
+  exact hopen (x - δ) (x + δ) (by linarith) (le_antisymm hle zero_le)
+
+/-- Lemma 6.1 derivation of the exposed-face identity from **a.e.** Cauchy identity
+`F' =ᵐ Re(C ρ)` on `(a, b)` (eliminating the pointwise `hcauchy` premise!). -/
+theorem exposed_face_from_ae_cauchy {ι : Type*} (B : Finset ι)
+    (ν : MeasureTheory.Measure ℝ)
+    (hopen : ∀ u v : ℝ, u < v → ν (Set.Ioo u v) ≠ 0)
+    {a b lam : ℝ} (hab : a ≤ b)
+    (F F' : ℝ → ℝ) (β ℓ intH : ι → ℝ) (Z : ι → Finset ℂ)
+    (hF_cont : ContinuousOn F (Set.Icc a b))
+    (hF'_cont : ContinuousOn F' (Set.Ioo a b))
+    (hF_deriv : ∀ x ∈ Set.Ioo a b, HasDerivAt F (F' x) x)
+    (hdisj : ∀ i ∈ B, ∀ z ∈ Z i, ∀ x ∈ Set.Icc a b, (x : ℂ) ≠ z)
+    (hae_cauchy : F' =ᵐ[ν.restrict (Set.Ioo a b)]
+      (fun x : ℝ => ∑ i ∈ B, β i * ∑ z ∈ Z i, (((x : ℂ) - z)⁻¹).re))
+    (hInt : ∀ c : ℝ,
+      (∀ x ∈ Set.Icc a b,
+        F x = c + ∑ i ∈ B, β i * (ℓ i + ∑ z ∈ Z i, Real.log ‖(x : ℂ) - z‖)) →
+      lam = c + ∑ i ∈ B, β i * intH i)
+    (hZero : ∀ i ∈ B, intH i = 0) :
+    ∀ x ∈ Set.Icc a b,
+      F x = lam + ∑ i ∈ B, β i * (ℓ i + ∑ z ∈ Z i, Real.log ‖(x : ℂ) - z‖) := by
+  have hC_cont : ContinuousOn (fun x : ℝ => ∑ i ∈ B, β i * ∑ z ∈ Z i, (((x : ℂ) - z)⁻¹).re)
+      (Set.Ioo a b) := by
+    refine continuousOn_finsetSum B fun i hi => ?_
+    refine continuousOn_const.mul ?_
+    refine continuousOn_finsetSum (Z i) fun z hz => ?_
+    refine Complex.continuous_re.comp_continuousOn ?_
+    refine ContinuousOn.inv₀ (Complex.continuous_ofReal.sub continuous_const).continuousOn ?_
+    intro x hx
+    exact sub_ne_zero.mpr (hdisj i hi z hz x ⟨le_of_lt hx.1, le_of_lt hx.2⟩)
+  have hcauchy : ∀ x ∈ Set.Ioo a b,
+      F' x = ∑ i ∈ B, β i * ∑ z ∈ Z i, (((x : ℂ) - z)⁻¹).re :=
+    continuousOn_eq_of_ae_eq_Ioo ν hopen hF'_cont hC_cont hae_cauchy
+  exact exposed_face_from_cauchy_identity B hab F F' β ℓ intH Z hF_cont hF_deriv hdisj
+    hcauchy hInt hZero
+
+#print axioms cauchy_chi_eq_sum_inv
+#print axioms continuousOn_eq_of_ae_eq_Ioo
+#print axioms exposed_face_from_ae_cauchy
 
 end HolomorphicObstruction

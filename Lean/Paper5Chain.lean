@@ -9,6 +9,7 @@ import Theorem42IntervalSplit
 import AwayFiniteness
 import BlaschkeZeroCount
 import HolomorphicObstruction
+import Lemma61CauchyPompeiu
 import AbelianEnergy
 import SharpnessExamples
 import FiniteTransfer
@@ -247,7 +248,126 @@ theorem chain_theorem_4_2_raw_R1_R2 {ι : Type*} [DecidableEq ι] (A : Finset ι
 #print axioms chain_theorem_4_2_full
 #print axioms chain_theorem_4_2_raw_R1_R2
 #print axioms chain_exposed_face_from_cauchy
+
+/-- Upgraded Lemma 6.1 + Theorem C(1) chain eliminating pointwise `hcauchy`:
+takes only **a.e.** equality `F' =ᵐ Re(C ρ)` on `(a, b)` (for any open-positive
+measure `ν`, e.g., Lebesgue `volume`), upgrades to everywhere equality via
+`HolomorphicObstruction.continuousOn_eq_of_ae_eq_Ioo`, derives `HasDerivAt (F - G) 0`,
+identifies `c = λ`, and applies `UnifiedEngine.exposed_face_dichotomy`. -/
+theorem chain_exposed_face_from_ae_cauchy {ι : Type*} (B : Finset ι)
+    (ν : MeasureTheory.Measure ℝ)
+    (hopen : ∀ u v : ℝ, u < v → ν (Set.Ioo u v) ≠ 0)
+    {a b lam intF_ν : ℝ} (hab : a ≤ b)
+    (F F' : ℝ → ℝ) (β ℓ intH_μ intH_ν : ι → ℝ) (Z : ι → Finset ℂ)
+    (hβ_pos : ∀ i ∈ B, 0 < β i)
+    (hF_cont : ContinuousOn F (Set.Icc a b))
+    (hF'_cont : ContinuousOn F' (Set.Ioo a b))
+    (hF_deriv : ∀ x ∈ Set.Ioo a b, HasDerivAt F (F' x) x)
+    (hdisj : ∀ i ∈ B, ∀ z ∈ Z i, ∀ x ∈ Set.Icc a b, (x : ℂ) ≠ z)
+    (hae_cauchy : F' =ᵐ[ν.restrict (Set.Ioo a b)]
+      (fun x : ℝ => ∑ i ∈ B, β i * ∑ z ∈ Z i, (((x : ℂ) - z)⁻¹).re))
+    (hInt_μ : ∀ c : ℝ,
+      (∀ x ∈ Set.Icc a b,
+        F x = c + ∑ i ∈ B, β i * (ℓ i + ∑ z ∈ Z i, Real.log ‖(x : ℂ) - z‖)) →
+      lam = c + ∑ i ∈ B, β i * intH_μ i)
+    (hZero_μ : ∀ i ∈ B, intH_μ i = 0)
+    (hInt_ν :
+      (∀ x ∈ Set.Icc a b,
+        F x = lam + ∑ i ∈ B, β i * (ℓ i + ∑ z ∈ Z i, Real.log ‖(x : ℂ) - z‖)) →
+      intF_ν = lam + ∑ i ∈ B, β i * intH_ν i)
+    (hAdmiss_ν : ∀ i ∈ B, 0 ≤ intH_ν i) :
+    (∀ x ∈ Set.Icc a b,
+      F x = lam + ∑ i ∈ B, β i * (ℓ i + ∑ z ∈ Z i, Real.log ‖(x : ℂ) - z‖)) ∧
+    (lam ≤ intF_ν ∧ (intF_ν = lam ↔ ∀ i ∈ B, intH_ν i = 0)) := by
+  have hface := HolomorphicObstruction.exposed_face_from_ae_cauchy
+    B ν hopen hab F F' β ℓ intH_μ Z hF_cont hF'_cont hF_deriv hdisj hae_cauchy hInt_μ hZero_μ
+  have hsub : intF_ν - lam = ∑ i ∈ B, β i * intH_ν i := by linarith [hInt_ν hface]
+  have hdich := UnifiedEngine.exposed_face_dichotomy B β intH_ν hβ_pos hAdmiss_ν hsub
+  exact ⟨hface, hdich⟩
+
+#print axioms chain_exposed_face_from_ae_cauchy
 #print axioms chain_linear_rate_to_wasserstein
 #print axioms chain_annulus_markov_to_area_lower_bound
+
+
+/-- Full Lemma 6.1 + Theorem C(1) chain eliminating `hcauchy`, `hae_cauchy` on `(a, b)`,
+`hdisj`, `m = 0`, `ρ(R°) = 0`, and `ρ(∂R) = 0`:
+chains `Lemma61CauchyPompeiu.lemma_6_1_from_L1_convergence` (planar `χ_h` `L¹` convergence →
+rectangular Cauchy–Pompeiu → `ρ(R°) = 0` → `m = 0` & `Z_i ∩ R° = ∅` → `hcauchy` →
+`F = λ + ∑ β_i H_i`) directly into `UnifiedEngine.exposed_face_dichotomy`. -/
+theorem chain_lemma_6_1_full_exposed_face {ι : Type*}
+    {x₁ x₂ y₁ y₂ a b lam intF_ν : ℝ} (hxa : x₁ < a) (hab : a < b) (hbx : b < x₂)
+    (hy1 : y₁ < 0) (hy2 : 0 < y₂)
+    (B : Finset ι) (β ℓ intH_μ intH_ν : ι → ℝ) (Z : ι → Finset ℂ)
+    (hβ_pos : ∀ i ∈ B, 0 < β i)
+    (m : ℝ) (hm_nonneg : 0 ≤ m)
+    (μ_lim : MeasureTheory.Measure ℂ) [MeasureTheory.IsFiniteMeasure μ_lim]
+    (hμ_pos : 0 < μ_lim (Lemma61CauchyPompeiu.openRectSet x₁ x₂ y₁ y₂))
+    (ρ_seq : ℕ → MeasureTheory.Measure ℂ) [∀ k, MeasureTheory.SFinite (ρ_seq k)]
+    {M : ℝ} (hM : 0 ≤ M)
+    (hρ_seq_mass : ∀ k, ρ_seq k Set.univ ≤ ENNReal.ofReal M)
+    (F : ℝ → ℝ) (F' : ℂ → ℂ)
+    (C_ρ_seq : ℕ → ℂ → ℂ) (C_h_ρ : ℝ → ℂ → ℂ) (C_h_ρ_seq : ℝ → ℕ → ℂ → ℂ)
+    (hF_cont_Icc : ContinuousOn F (Set.Icc a b))
+    (hF_deriv_Ioo : ∀ x ∈ Set.Ioo a b, HasDerivAt F (F' (x : ℂ)).re x)
+    (hF'_diff : ∀ x ∈ Set.Icc x₁ x₂, ∀ y ∈ Set.Icc y₁ y₂,
+      DifferentiableAt ℂ F' ((x : ℂ) + (y : ℂ) * Complex.I))
+    (hF'_cont : ContinuousOn (fun p : ℝ × ℝ => F' ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I))
+      (Set.Icc x₁ x₂ ×ˢ Set.Icc y₁ y₂))
+    (hF''_cont : ContinuousOn (fun p : ℝ × ℝ => deriv F' ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I))
+      (Set.Icc x₁ x₂ ×ˢ Set.Icc y₁ y₂))
+    (hmeas_F : Measurable F')
+    (hmeas_C : Measurable (fun z : ℂ => ∫ w : ℂ, (z - w)⁻¹ ∂(ENNReal.ofReal m • μ_lim +
+      ∑ i ∈ B, ENNReal.ofReal (β i) • ∑ ζ ∈ Z i, MeasureTheory.Measure.dirac ζ)))
+    (hmeas_seq : ∀ k, Measurable (C_ρ_seq k))
+    (hmeas_chi : ∀ h, Measurable (C_h_ρ h))
+    (hmeas_chi_seq : ∀ h k, Measurable (C_h_ρ_seq h k))
+    (hpt_ρ : ∀ h > 0, ∀ᵐ z ∂((MeasureTheory.volume : MeasureTheory.Measure ℂ).restrict
+        (Lemma61CauchyPompeiu.rectSet x₁ x₂ y₁ y₂)),
+      ENNReal.ofReal ‖(∫ w : ℂ, (z - w)⁻¹ ∂(ENNReal.ofReal m • μ_lim +
+        ∑ i ∈ B, ENNReal.ofReal (β i) • ∑ ζ ∈ Z i, MeasureTheory.Measure.dirac ζ)) - C_h_ρ h z‖ ≤
+      ∫⁻ w : ℂ, ENNReal.ofReal ‖HolomorphicObstruction.chi h (z - w) - (z - w)⁻¹‖
+        ∂(ENNReal.ofReal m • μ_lim + ∑ i ∈ B, ENNReal.ofReal (β i) • ∑ ζ ∈ Z i, MeasureTheory.Measure.dirac ζ))
+    (hpt_seq : ∀ h > 0, ∀ k, ∀ᵐ z ∂((MeasureTheory.volume : MeasureTheory.Measure ℂ).restrict
+        (Lemma61CauchyPompeiu.rectSet x₁ x₂ y₁ y₂)),
+      ENNReal.ofReal ‖C_ρ_seq k z - C_h_ρ_seq h k z‖ ≤
+      ∫⁻ w : ℂ, ENNReal.ofReal ‖HolomorphicObstruction.chi h (z - w) - (z - w)⁻¹‖ ∂(ρ_seq k))
+    (hchi_conv : ∀ h > 0, ∀ ε > 0, ∃ N : ℕ, ∀ k ≥ N,
+      ∫⁻ z in Lemma61CauchyPompeiu.rectSet x₁ x₂ y₁ y₂,
+        ENNReal.ofReal ‖C_h_ρ_seq h k z - C_h_ρ h z‖ ∂(MeasureTheory.volume : MeasureTheory.Measure ℂ) ≤
+        ENNReal.ofReal ε)
+    (hF_conv : ∀ ε > 0, ∃ N : ℕ, ∀ k ≥ N,
+      ∫⁻ z in Lemma61CauchyPompeiu.rectSet x₁ x₂ y₁ y₂,
+        ENNReal.ofReal ‖F' z - C_ρ_seq k z‖ ∂(MeasureTheory.volume : MeasureTheory.Measure ℂ) ≤
+        ENNReal.ofReal ε)
+    (hInt_μ : ∀ c : ℝ,
+      (∀ x ∈ Set.Icc a b,
+        F x = c + ∑ i ∈ B, β i * (ℓ i + ∑ ζ ∈ Z i, Real.log ‖(x : ℂ) - ζ‖)) →
+      lam = c + ∑ i ∈ B, β i * intH_μ i)
+    (hZero_μ : ∀ i ∈ B, intH_μ i = 0)
+    (hInt_ν :
+      (∀ x ∈ Set.Icc a b,
+        F x = lam + ∑ i ∈ B, β i * (ℓ i + ∑ ζ ∈ Z i, Real.log ‖(x : ℂ) - ζ‖)) →
+      intF_ν = lam + ∑ i ∈ B, β i * intH_ν i)
+    (hAdmiss_ν : ∀ i ∈ B, 0 ≤ intH_ν i) :
+    let ρ : MeasureTheory.Measure ℂ :=
+      ENNReal.ofReal m • μ_lim + ∑ i ∈ B, ENNReal.ofReal (β i) • ∑ ζ ∈ Z i, MeasureTheory.Measure.dirac ζ
+    ρ (Lemma61CauchyPompeiu.openRectSet x₁ x₂ y₁ y₂) = 0 ∧
+    m = 0 ∧
+    (∀ i ∈ B, ∀ ζ ∈ Z i, ζ ∉ Lemma61CauchyPompeiu.openRectSet x₁ x₂ y₁ y₂) ∧
+    (∀ x ∈ Set.Ioo a b, (F' (x : ℂ)).re = ∑ i ∈ B, β i * ∑ ζ ∈ Z i, (((x : ℂ) - ζ)⁻¹).re) ∧
+    (∀ x ∈ Set.Icc a b,
+      F x = lam + ∑ i ∈ B, β i * (ℓ i + ∑ ζ ∈ Z i, Real.log ‖(x : ℂ) - ζ‖)) ∧
+    (lam ≤ intF_ν ∧ (intF_ν = lam ↔ ∀ i ∈ B, intH_ν i = 0)) := by
+  obtain ⟨hρ0, hm0, hZout, hcauchy, hface⟩ :=
+    Lemma61CauchyPompeiu.lemma_6_1_from_L1_convergence hxa hab hbx hy1 hy2 B β ℓ intH_μ Z lam
+      hβ_pos m hm_nonneg μ_lim hμ_pos ρ_seq hM hρ_seq_mass F F' C_ρ_seq C_h_ρ C_h_ρ_seq
+      hF_cont_Icc hF_deriv_Ioo hF'_diff hF'_cont hF''_cont hmeas_F hmeas_C hmeas_seq hmeas_chi
+      hmeas_chi_seq hpt_ρ hpt_seq hchi_conv hF_conv hInt_μ hZero_μ
+  have hsub : intF_ν - lam = ∑ i ∈ B, β i * intH_ν i := by linarith [hInt_ν hface]
+  have hdich := UnifiedEngine.exposed_face_dichotomy B β intH_ν hβ_pos hAdmiss_ν hsub
+  exact ⟨hρ0, hm0, hZout, hcauchy, hface, hdich⟩
+
+#print axioms chain_lemma_6_1_full_exposed_face
 
 end Paper5Chain

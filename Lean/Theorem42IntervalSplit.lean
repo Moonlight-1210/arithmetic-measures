@@ -1,6 +1,6 @@
 import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Data.Finset.Sort
 import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic
 import GoodSubmeasure
 import Theorem42
@@ -18,14 +18,14 @@ exposed faces and the trace problem*:
 2. `ivt_abs_ge_on_open_interval`: by the Intermediate Value Theorem, if `g` is
    continuous on `(u, v)`, `c > 0`, `∀ t ∈ (u, v), g t ≠ c ∧ g t ≠ -c`, and
    `∃ x₀ ∈ (u, v), c ≤ |g x₀|`, then `∀ t ∈ (u, v), c ≤ |g t|`.
-3. `sorted_interval_partition_measure`: partitions `[a, b] \ (P ∪ {a, b})` into
-   at most `P.card + 1` consecutive open subintervals via `Finset.sort` and
-   bounds `τ G ≤ (P.card + 1) * M` by countable/finite subadditivity.
+3. `interval_partition_measure_aux`: partitions `[a, b] \ (Q ∪ {a, b})` into
+   at most `Q.card + 1` consecutive open subintervals by induction on `Q.card` and
+   bounds `τ G ≤ (Q.card + 1) * M` by finite subadditivity.
 4. `step3a_caseA_from_markov`: derives `(s / 4) / 4 ≤ C₂ * (D_s + 1)` from
    `τ {x ∈ [a, b] | |g x| < e^{-s/4}} ≥ 1 / 4` and the first bound of (R2).
 5. `step3a_caseB_from_intervals`: derives `1 / 2 ≤ (2 C₂ + 2) * (D_s + 1) * (8 L / s)`
    from `τ G_s ≥ 1 / 2`, IVT, `Theorem42.step3a_mvt_diameter`,
-   `Theorem42.step3a_tau_ball_mass`, and `sorted_interval_partition_measure`.
+   `Theorem42.step3a_tau_ball_mass`, and `interval_partition_measure_aux`.
 6. `step3a_derive_from_raw_R2`: combines Case A and Case B directly from the
    raw `Measure ℝ` hypotheses of (R2), completely eliminating `hstep3a`.
 -/
@@ -423,5 +423,171 @@ theorem step3a_derive_from_raw_R2 (τ : Measure ℝ) {a b s C₂ L D_s : ℝ}
 #print axioms step3a_caseA_from_markov
 #print axioms step3a_caseB_from_intervals
 #print axioms step3a_derive_from_raw_R2
+
+/-- Step 1 `L¹(τ)` truncation-error bound (eq. (4.6) of Paper 5):
+from `f_s = Δ + S_s` with `Δ ≥ 0`, `S_s + D_s^{reg} ≥ -M_s log(1/r)`, `D_s^{reg} ≥ 0`,
+`τ ≤ 2 μ` (from `GoodSubmeasure`), signed Bochner integral `∫ (Δ + S_s) dμ ≤ ε`, and
+`∫ D_s^{reg} dμ ≤ intDreg`, proves
+`∫⁻ x in [a, b], ofReal |f_s x| ∂τ ≤ ofReal (2 * ε + 4 * M_s * log(1/r) + 4 * intDreg)`. -/
+theorem step1_fs_L1_bound (μ τ : Measure ℝ) {a b M_s logInvR ε intDreg : ℝ}
+    (hMs : 0 ≤ M_s) (hlog : 0 ≤ logInvR) (hε : 0 ≤ ε) (hDreg : 0 ≤ intDreg)
+    (hτ_le : τ ≤ (2 : ℝ≥0∞) • μ)
+    (hμ_prob : μ Set.univ = 1)
+    {f_s Δ S_s D_reg : ℝ → ℝ}
+    (hf_eq : ∀ x, f_s x = Δ x + S_s x)
+    (hΔ_nn : ∀ x, 0 ≤ Δ x)
+    (hD_nn : ∀ x, 0 ≤ D_reg x)
+    (hS_lower : ∀ x, -(M_s * logInvR) ≤ S_s x + D_reg x)
+    (hf_int_able : Integrable (fun x => Δ x + S_s x) μ)
+    (hD_int_able : Integrable D_reg μ)
+    (hf_int : ∫ x, (Δ x + S_s x) ∂μ ≤ ε)
+    (hD_int : ∫ x, D_reg x ∂μ ≤ intDreg) :
+    ∫⁻ x in Set.Icc a b, ENNReal.ofReal |f_s x| ∂τ ≤
+      ENNReal.ofReal (2 * ε + 4 * M_s * logInvR + 4 * intDreg) := by
+  have : IsProbabilityMeasure μ := ⟨hμ_prob⟩
+  have habs : ∀ x, |f_s x| ≤ (Δ x + S_s x) + 2 * M_s * logInvR + 2 * D_reg x := by
+    intro x
+    rw [hf_eq x]
+    have h1 := hΔ_nn x
+    have h2 := hD_nn x
+    have h3 := hS_lower x
+    rcases le_or_gt 0 (Δ x + S_s x) with hpos | hneg
+    · rw [abs_of_nonneg hpos]; nlinarith
+    · rw [abs_of_neg hneg]; nlinarith
+  have hf_abs_int : Integrable (fun x => |f_s x|) μ :=
+    (hf_int_able.congr (Filter.Eventually.of_forall fun x => (hf_eq x).symm)).abs
+  have hg_int : Integrable (fun x => (Δ x + S_s x) + 2 * M_s * logInvR + 2 * D_reg x) μ :=
+    (hf_int_able.add (integrable_const (2 * M_s * logInvR))).add (hD_int_able.const_mul 2)
+  have hadd1 : (∫ x, (Δ x + S_s x + 2 * M_s * logInvR + 2 * D_reg x) ∂μ) =
+      (∫ x, (Δ x + S_s x + 2 * M_s * logInvR) ∂μ) + ∫ x, (2 * D_reg x) ∂μ :=
+    integral_add (hf_int_able.add (integrable_const _)) (hD_int_able.const_mul 2)
+  have hadd2 : (∫ x, (Δ x + S_s x + 2 * M_s * logInvR) ∂μ) =
+      (∫ x, (Δ x + S_s x) ∂μ) + ∫ _x, (2 * M_s * logInvR) ∂μ :=
+    integral_add hf_int_able (integrable_const _)
+  have hbochner : ∫ x, |f_s x| ∂μ ≤ ε + 2 * M_s * logInvR + 2 * intDreg := by
+    calc ∫ x, |f_s x| ∂μ
+        ≤ ∫ x, ((Δ x + S_s x) + 2 * M_s * logInvR + 2 * D_reg x) ∂μ :=
+          integral_mono hf_abs_int hg_int habs
+      _ = (∫ x, (Δ x + S_s x) ∂μ + ∫ _x, (2 * M_s * logInvR) ∂μ) + ∫ x, (2 * D_reg x) ∂μ := by
+          rw [hadd1, hadd2]
+      _ = (∫ x, (Δ x + S_s x) ∂μ + 2 * M_s * logInvR) + 2 * ∫ x, D_reg x ∂μ := by
+          rw [integral_const, probReal_univ, one_smul, integral_const_mul]
+      _ ≤ ε + 2 * M_s * logInvR + 2 * intDreg := by
+          have _ := hMs; have _ := hlog; have _ := hε; have _ := hDreg
+          linarith
+  have hμ_bound : ∫⁻ x, ENNReal.ofReal |f_s x| ∂μ ≤
+      ENNReal.ofReal (ε + 2 * M_s * logInvR + 2 * intDreg) := by
+    rw [← MeasureTheory.ofReal_integral_eq_lintegral_ofReal hf_abs_int
+        (Filter.Eventually.of_forall fun x => abs_nonneg (f_s x))]
+    exact ENNReal.ofReal_le_ofReal hbochner
+  calc ∫⁻ x in Set.Icc a b, ENNReal.ofReal |f_s x| ∂τ
+      ≤ ∫⁻ x, ENNReal.ofReal |f_s x| ∂τ := setLIntegral_le_lintegral _ _
+    _ ≤ ∫⁻ x, ENNReal.ofReal |f_s x| ∂((2 : ℝ≥0∞) • μ) := lintegral_mono' hτ_le le_rfl
+    _ = (2 : ℝ≥0∞) * ∫⁻ x, ENNReal.ofReal |f_s x| ∂μ := lintegral_smul_measure _ _
+    _ ≤ (2 : ℝ≥0∞) * ENNReal.ofReal (ε + 2 * M_s * logInvR + 2 * intDreg) :=
+          mul_le_mul_of_nonneg_left hμ_bound zero_le
+    _ = ENNReal.ofReal (2 * ε + 4 * M_s * logInvR + 4 * intDreg) := by
+          have h2eq : (2 : ℝ≥0∞) = ENNReal.ofReal 2 := by norm_num
+          rw [h2eq, ← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2)]
+          congr 1; ring
+
+/-- Step 1 Markov derivation of `hfs_tail`:
+from `∫⁻ x in [a, b], ofReal |f_s x| ∂τ ≤ ofReal B_L1` and `B_L1 ≤ (1/4) e^{-s/2}`,
+directly proves `τ {x ∈ [a, b] | e^{-s/2} < |f_s x|} ≤ ofReal (1 / 4)`,
+completely eliminating `hfs_tail` as an external assumption. -/
+theorem step1_hfs_tail_from_markov (τ : Measure ℝ) {a b s B_L1 : ℝ}
+    {f_s : ℝ → ℝ} (hf_meas : Measurable f_s)
+    (hL1 : ∫⁻ x in Set.Icc a b, ENNReal.ofReal |f_s x| ∂τ ≤ ENNReal.ofReal B_L1)
+    (hsmall : B_L1 ≤ (1 / 4) * Real.exp (-s / 2)) :
+    τ {x ∈ Set.Icc a b | Real.exp (-s / 2) < |f_s x|} ≤ ENNReal.ofReal (1 / 4) := by
+  have hmeas_abs : Measurable (fun x : ℝ => ENNReal.ofReal |f_s x|) :=
+    ENNReal.measurable_ofReal.comp (continuous_abs.measurable.comp hf_meas)
+  have hsub : {x ∈ Set.Icc a b | Real.exp (-s / 2) < |f_s x|} ⊆
+      {x ∈ Set.Icc a b | ENNReal.ofReal (Real.exp (-s / 2)) ≤ ENNReal.ofReal |f_s x|} :=
+    fun x hx => ⟨hx.1, ENNReal.ofReal_le_ofReal (le_of_lt hx.2)⟩
+  have hmarkov : ENNReal.ofReal (Real.exp (-s / 2)) *
+      τ {x ∈ Set.Icc a b | Real.exp (-s / 2) < |f_s x|} ≤
+      ENNReal.ofReal (Real.exp (-s / 2)) * ENNReal.ofReal (1 / 4) := by
+    calc ENNReal.ofReal (Real.exp (-s / 2)) * τ {x ∈ Set.Icc a b | Real.exp (-s / 2) < |f_s x|}
+        ≤ ENNReal.ofReal (Real.exp (-s / 2)) *
+            (τ.restrict (Set.Icc a b)) {x | ENNReal.ofReal (Real.exp (-s / 2)) ≤ ENNReal.ofReal |f_s x|} := by
+          refine mul_le_mul_of_nonneg_left ?_ zero_le
+          rw [Measure.restrict_apply' measurableSet_Icc]
+          have heq : {x | ENNReal.ofReal (Real.exp (-s / 2)) ≤ ENNReal.ofReal |f_s x|} ∩ Set.Icc a b =
+              {x ∈ Set.Icc a b | ENNReal.ofReal (Real.exp (-s / 2)) ≤ ENNReal.ofReal |f_s x|} := by
+            ext x; simp [and_comm]
+          rw [heq]
+          exact measure_mono hsub
+      _ ≤ ∫⁻ x in Set.Icc a b, ENNReal.ofReal |f_s x| ∂τ :=
+          mul_meas_ge_le_lintegral₀ hmeas_abs.aemeasurable _
+      _ ≤ ENNReal.ofReal B_L1 := hL1
+      _ ≤ ENNReal.ofReal ((1 / 4) * Real.exp (-s / 2)) := ENNReal.ofReal_le_ofReal hsmall
+      _ = ENNReal.ofReal (Real.exp (-s / 2)) * ENNReal.ofReal (1 / 4) := by
+          rw [mul_comm, ENNReal.ofReal_mul (le_of_lt (Real.exp_pos _))]
+  have hne0 : ENNReal.ofReal (Real.exp (-s / 2)) ≠ 0 :=
+    (ENNReal.ofReal_pos.mpr (Real.exp_pos _)).ne'
+  exact (ENNReal.mul_le_mul_iff_right hne0 ENNReal.ofReal_ne_top).mp hmarkov
+
+/-- Step 3a explicit construction of the removed finite set `P = P_poles ∪ P_pos ∪ P_neg`
+and derivation of `hP_card` directly from raw (R2) level-set multiplicity bounds
+`#P_pos ≤ C₂ (D_s + 1)`, `#P_neg ≤ C₂ (D_s + 1)`, and `#P_poles ≤ D_s`. -/
+theorem step3a_P_card_from_raw_R2 {C₂ D_s : ℝ} (_hC₂ : 0 ≤ C₂) (hDs : 0 ≤ D_s)
+    (P_poles P_pos P_neg : Finset ℝ)
+    (hpoles : (P_poles.card : ℝ) ≤ D_s)
+    (hpos : (P_pos.card : ℝ) ≤ C₂ * (D_s + 1))
+    (hneg : (P_neg.card : ℝ) ≤ C₂ * (D_s + 1)) :
+    (((P_poles ∪ P_pos ∪ P_neg).card : ℝ) + 1) ≤ (2 * C₂ + 2) * (D_s + 1) := by
+  have hcard1 : ((P_poles ∪ P_pos ∪ P_neg).card : ℝ) ≤
+      (P_poles.card : ℝ) + (P_pos.card : ℝ) + (P_neg.card : ℝ) := by
+    have h1 : (P_poles ∪ P_pos ∪ P_neg).card ≤ (P_poles ∪ P_pos).card + P_neg.card :=
+      Finset.card_union_le _ _
+    have h2 : (P_poles ∪ P_pos).card ≤ P_poles.card + P_pos.card :=
+      Finset.card_union_le _ _
+    have h3 : (P_poles ∪ P_pos ∪ P_neg).card ≤ P_poles.card + P_pos.card + P_neg.card := by omega
+    exact_mod_cast h3
+  linarith
+
+/-- Complete elimination of `hfs_tail`, `hP_card`, and `hstep3a` simultaneously:
+derives the Step 3a disjunction directly from raw `L¹(τ)` truncation error (`step1_fs_L1_bound`),
+Markov (`step1_hfs_tail_from_markov`), raw (R2) level-set counts (`step3a_P_card_from_raw_R2`),
+IVT, MVT, and `GoodSubmeasure`. -/
+theorem step3a_derive_fully_from_raw_R1_R2 (μ τ : Measure ℝ) {a b s C₂ L D_s M_s logInvR ε intDreg : ℝ}
+    (hs : 0 < s) (hs8 : s / 8 ≤ s / 4 - Real.log 2)
+    (hL : 0 ≤ L) (hC₂ : 0 ≤ C₂) (hDs : 0 ≤ D_s)
+    (hMs : 0 ≤ M_s) (hlog : 0 ≤ logInvR) (hε : 0 ≤ ε) (hDreg : 0 ≤ intDreg)
+    (hτ_le : τ ≤ (2 : ℝ≥0∞) • μ) (hμ_prob : μ Set.univ = 1) (hτ_Icc : τ (Set.Icc a b) = 1)
+    {f g Δ S_s D_reg : ℝ → ℝ} (hf_meas : Measurable f) (hg_meas : Measurable g)
+    (hf_eq : ∀ x, f x = Δ x + S_s x)
+    (hΔ_nn : ∀ x, 0 ≤ Δ x) (hD_nn : ∀ x, 0 ≤ D_reg x)
+    (hS_lower : ∀ x, -(M_s * logInvR) ≤ S_s x + D_reg x)
+    (hf_int_able : Integrable (fun x => Δ x + S_s x) μ)
+    (hD_int_able : Integrable D_reg μ)
+    (hf_int : ∫ x, (Δ x + S_s x) ∂μ ≤ ε)
+    (hD_int : ∫ x, D_reg x ∂μ ≤ intDreg)
+    (hsmall : 2 * ε + 4 * M_s * logInvR + 4 * intDreg ≤ (1 / 4) * Real.exp (-s / 2))
+    (hR2_int : ∫⁻ x in Set.Icc a b, GoodSubmeasure.logNegE |g x| ∂τ ≤
+      ENNReal.ofReal (C₂ * (D_s + 1)))
+    (P_poles P_pos P_neg : Finset ℝ)
+    (hpoles : (P_poles.card : ℝ) ≤ D_s)
+    (hpos : (P_pos.card : ℝ) ≤ C₂ * (D_s + 1))
+    (hneg : (P_neg.card : ℝ) ≤ C₂ * (D_s + 1))
+    (hpot : ∀ z : ℝ, ∫⁻ w : ℝ, GoodSubmeasure.logNegE ‖(z : ℂ) - (w : ℂ)‖ ∂τ ≤ ENNReal.ofReal L)
+    (hf_reg : ∀ u v : ℝ, a ≤ u → v ≤ b → (∀ q ∈ P_poles ∪ P_pos ∪ P_neg, q ∉ Set.Ioo u v) →
+      ContinuousOn f (Set.Ioo u v) ∧ ContinuousOn g (Set.Ioo u v) ∧
+      (∀ t ∈ Set.Ioo u v, HasDerivAt f (g t) t) ∧
+      (∀ t ∈ Set.Ioo u v, g t ≠ Real.exp (-s / 4) ∧ g t ≠ -Real.exp (-s / 4))) :
+    ((s / 4) / 4 ≤ C₂ * (D_s + 1)) ∨
+    ((1 : ℝ) / 2 ≤ (2 * C₂ + 2) * (D_s + 1) * (8 * L / s)) := by
+  have hL1 := step1_fs_L1_bound μ τ (a := a) (b := b) hMs hlog hε hDreg hτ_le hμ_prob
+    hf_eq hΔ_nn hD_nn hS_lower hf_int_able hD_int_able hf_int hD_int
+  have hfs_tail := step1_hfs_tail_from_markov τ hf_meas hL1 hsmall
+  have hP_card := step3a_P_card_from_raw_R2 hC₂ hDs P_poles P_pos P_neg hpoles hpos hneg
+  exact step3a_derive_from_raw_R2 τ hs hs8 hL hC₂ hDs hg_meas (P_poles ∪ P_pos ∪ P_neg)
+    hτ_Icc hfs_tail hR2_int hP_card hpot hf_reg
+
+#print axioms step1_fs_L1_bound
+#print axioms step1_hfs_tail_from_markov
+#print axioms step3a_P_card_from_raw_R2
+#print axioms step3a_derive_fully_from_raw_R1_R2
 
 end Theorem42IntervalSplit

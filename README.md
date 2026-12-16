@@ -4,11 +4,11 @@ Research drafts and Lean 4 proofs about extremal distributions of conjugates. Th
 
 ## Arithmetic measures under logarithmic constraints
 
-[Combined manuscript](ArithmeticMeasures.pdf) · [Lean supplement v3 and proof scope](Checks/Paper5-v3/README.md) · [Build log](Checks/Paper5-v3/verify.log)
+[Combined manuscript](ArithmeticMeasures.pdf) · [LaTeX source](Manuscripts/ArithmeticMeasures.tex) · [Lean supplement v6 and proof scope](Checks/Paper5-v6/README.md) · [Clean v6 build log](Checks/Paper5-v6/verify.log)
 
-[Paper5Complete](Lean/Paper5Complete.lean) connects selected earlier results to 19 additional modules. Theorem 4.2 now has a conditional derivation of both dyadic estimates using a retained degree bound and an interval partition. The exposed-face argument starts from a finite Cauchy identity. The [scope notes](Checks/Paper5-v3/README.md) list the remaining hypotheses and clarify the kernel formula on page 24.
+[Paper5Complete](Lean/Paper5Complete.lean) connects selected earlier results to 20 additional modules (7,837 lines, 177 `theorem`/`lemma` declarations, 139 explicit axiom checks). Theorem 4.2 derives circle-block pair energies directly from discrete separation axioms (1.3)–(1.4), closes the deleted-mass and signed Bochner `L¹` bounds (`step1_fs_L1_bound`) with explicit large-`T` non-vacuity (`exists_T0_thresholds`), and derives both dyadic bounds. The exposed-face chain (`Lemma61CauchyPompeiu` + `HolomorphicObstruction`) formalizes the 2D Cauchy–Pompeiu identity on rectangles and derives the finite logarithmic representation from `L¹` convergence with a.e. smoothing error bounds. The [v6 scope notes](Checks/Paper5-v6/README.md) list the remaining hypotheses and per-module SHA-256 hashes.
 
-With the dependencies built, run `python3 verify.py Paper5Complete` to check this target and its imports. The supplied log covers 182 modules and 697 explicit axiom reports, including the 19 new modules and their 101 reports.
+With the dependencies built, run `python3 verify.py Paper5Complete` to check this target and its 163 previously verified imports (183 transitive modules and 735 explicit axiom reports in total, including the 20 Paper 5 modules and their 139 reports).
 
 ## Exceptional polynomials on unimodular orbits
 
@@ -84,7 +84,7 @@ with positive weights and nonzero integer polynomials. At zeros the inequality i
 
 | Draft | Focus |
 |---|---|
-| [Arithmetic measures under logarithmic constraints: rigidity, exposed faces and the trace problem](ArithmeticMeasures.pdf) | Combined manuscript on the trace minimum, analytic exposed faces and weighted integer Chebyshev rigidity (41 pages) |
+| [Arithmetic measures under logarithmic constraints: rigidity, exposed faces and the trace problem](ArithmeticMeasures.pdf) · [TeX](Manuscripts/ArithmeticMeasures.tex) | Combined manuscript on the trace minimum, analytic exposed faces and weighted integer Chebyshev rigidity (41 pages) |
 | [Exceptional polynomials on unimodular orbits and continued fractions](Orbit.pdf) · [TeX](Manuscripts/Orbit.tex) | Main draft on the sign criterion, joint deficits, real roots and continued fractions |
 | [Quantitative rigidity at the Schur–Siegel–Smyth trace minimum](TraceRigidity.pdf) · [TeX](Manuscripts/TraceRigidity.tex) | Trace, stability, exceptional polynomials and conjugate statistics |
 | [Exposed faces of measures under logarithmic constraints](AnalyticFaces.pdf) · [TeX](Manuscripts/AnalyticFaces.tex) | Analytic fields, finite active constraints and limiting dual configurations |

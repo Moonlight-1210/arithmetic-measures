@@ -43,7 +43,7 @@ theorem involution_log_identity {c x y : ℝ} (hx : 0 < x) (hy : 0 < y)
   rw [involution_kernel_identity hx0 hy0, abs_div, abs_mul, abs_of_pos hx,
     log_div (mul_ne_zero h1 h2) hx0, log_mul h1 h2]
 
-/-- First inequality of (7.3) via the pushforward `ν` and negative definiteness
+/-- First inequality of (7.1) via the pushforward `ν` and negative definiteness
 `2 I(μ, μ') ≥ I(μ) + I(μ')`. -/
 theorem first_energy_inequality_via_pushforward
     {c Iμ Iμ' Iμ_μ' Iν Lμ : ℝ}
@@ -54,7 +54,7 @@ theorem first_energy_inequality_via_pushforward
     Iμ + (1 / 2) * log c ≤ Lμ := by
   linarith
 
-/-- First inequality of (7.3) via the quadratic form `-I(μ - ω_c) ≥ 0`. -/
+/-- First inequality of (7.1) via the quadratic form `-I(μ - ω_c) ≥ 0`. -/
 theorem first_energy_inequality_via_omega
     {c Iμ Iω Iμ_ω Lμ : ℝ}
     (hIω : Iω = (1 / 2) * log c)
@@ -90,7 +90,7 @@ lemma bilinear_cauchy_schwarz {a b d : ℝ} (ha : 0 ≤ a)
       rwa [div_mul_cancel₀ _ ha0] at this
     linarith
 
-/-- Second inequality of (7.3) for `q > 1`:
+/-- Second inequality of (7.1) for `q > 1`:
 `(L(μ) - log q)^2 ≤ log(q / (q - 1)) * (log q - 2 I(μ))`. -/
 theorem second_energy_inequality
     {q Iμ Lμ : ℝ} (hq : 1 < q)

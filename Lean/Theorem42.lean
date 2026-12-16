@@ -19,11 +19,11 @@ eliminating the intermediate `hLower` / `hUpper` interface assumptions:
 
 - `coeff_reciprocal_bounds`: elementary bounds `exp(-2 t_i) ≤ a_i²` and
   `1 / a_i ≤ exp(2 T²) a_i` for `t_i = max 0 (log(1 / a_i)) ≤ T²`.
-- `step1_deleted_mass`: derives eq. (4.3) `M_s E ≤ (2 + 2 C₁ + log(1/r₀) + s/β) e^{-s}`
+- `step1_deleted_mass`: derives eq. (4.5) `M_s E ≤ (2 + 2 C₁ + log(1/r₀) + s/β) e^{-s}`
   from `MasterCircle.master_circle_inequality` and (R1).
-- `step1_fs_L1_bound`: derives eq. (4.4) `∫ |f_s| dτ ≤ 2 ε + 4 M_s log(1/r) + 4 ∫ D_s^reg dμ`.
-- `step2_retained_degree_sum`: derives eq. (4.6)
+- `step2_retained_degree_sum`: derives eq. (4.7)
   `∑_{i ∈ A_{T²}} d_i / (1 + t_i) ≤ K₃ / E` from `MasterCircle` and (R1) on singletons.
+  (See `Theorem42IntervalSplit.step1_fs_L1_bound` for eq. (4.6).)
 - `step3a_mvt_diameter`: Mean Value Theorem diameter bound `|x - y| ≤ 2 e^{-s/4}`
   on any interval where `|f_s| ≤ e^{-s/2}` and `|f_s'| ≥ e^{-s/4}`.
 - `step3a_tau_ball_mass`: `GoodSubmeasure` potential bound implies

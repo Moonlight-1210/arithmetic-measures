@@ -1,0 +1,217 @@
+=== Paper 5 Lean 4 v6 Clean From-Scratch Verification Log ===
+Lean toolchain: leanprover/lean4:v4.33.1
+Source dir: E:\chatgpt\2026-12-15\ni\work\neon-lean\Temp\v6-verify\src
+Output dir: E:\chatgpt\2026-12-15\ni\work\neon-lean\Temp\v6-verify\out
+
+========================================================================
+[01/20] LocalFiniteness.lean  exit=0  time=11.60s
+========================================================================
+'LocalFiniteness.finite_fixed_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFiniteness.finite_bounded_complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFiniteness.index_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[02/20] FourierWasserstein.lean  exit=0  time=8.99s
+========================================================================
+'FourierWasserstein.cutoff_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierWasserstein.cutoff_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierWasserstein.cutoff_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierWasserstein.log_regularization_dom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierWasserstein.one_sub_cos_le_half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[03/20] MasterCircle.lean  exit=0  time=8.09s
+========================================================================
+'MasterCircle.two_M_B_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterCircle.circle_self_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterCircle.master_circle_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterCircle.master_single_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[04/20] LinearRate.lean  exit=0  time=9.93s
+========================================================================
+'LinearRate.chart_smoothing_denom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRate.convex_mix_energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRate.linear_energy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRate.linear_rate_midpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[05/20] GoodSubmeasure.lean  exit=0  time=10.03s
+========================================================================
+'GoodSubmeasure.nearest_point_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodSubmeasure.nearest_point_logNegE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodSubmeasure.markov_submeasure_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodSubmeasure.extracted_potential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[06/20] UnifiedEngine.lean  exit=0  time=8.99s
+========================================================================
+'UnifiedEngine.midpoint_energy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedEngine.midpoint_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedEngine.midpoint_uniqueness_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedEngine.dyadic_engine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedEngine.exposed_face_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[07/20] Theorem42.lean  exit=0  time=16.73s
+========================================================================
+'Theorem42.coeff_reciprocal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.step1_deleted_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.step2_retained_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.step3a_mvt_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.step3a_tau_ball_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.step3a_level_set_degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.step3b_dyadic_geometric_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42.theorem_4_2_engine' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[08/20] Theorem42IntervalSplit.lean  exit=0  time=10.48s
+========================================================================
+'Theorem42IntervalSplit.tau_singleton_zero_of_potential_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Theorem42IntervalSplit.ivt_abs_ge_on_open_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42IntervalSplit.interval_partition_measure_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42IntervalSplit.step3a_caseA_from_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42IntervalSplit.step3a_caseB_from_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42IntervalSplit.step3a_derive_from_raw_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42IntervalSplit.step1_fs_L1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42IntervalSplit.step1_hfs_tail_from_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42IntervalSplit.step3a_P_card_from_raw_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorem42IntervalSplit.step3a_derive_fully_from_raw_R1_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[09/20] AwayFiniteness.lean  exit=0  time=8.42s
+========================================================================
+'AwayFiniteness.awayConst_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AwayFiniteness.dist_log_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AwayFiniteness.away_height_linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AwayFiniteness.away_bounded_degree_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AwayFiniteness.away_single_circle_energy_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[10/20] BlaschkeZeroCount.lean  exit=0  time=14.23s
+========================================================================
+'BlaschkeZeroCount.pole_clearing_factor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlaschkeZeroCount.blaschke_norm_sq_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlaschkeZeroCount.blaschke_factor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlaschkeZeroCount.blaschke_zero_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlaschkeZeroCount.blaschke_factor_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[11/20] HolomorphicObstruction.lean  exit=0  time=10.36s
+========================================================================
+'HolomorphicObstruction.chi_eq_conj_div_max_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.chi_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.chi_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.chi_sub_inv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.hasDerivAt_log_norm_sub_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.hasDerivAt_constraint_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.rho_vanishing_excludes_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.interval_antiderivative_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.identify_exposed_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.exposed_face_from_cauchy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.cauchy_chi_eq_sum_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.continuousOn_eq_of_ae_eq_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HolomorphicObstruction.exposed_face_from_ae_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[12/20] Lemma61CauchyPompeiu.lean  exit=0  time=46.11s
+========================================================================
+'Lemma61CauchyPompeiu.amgm_inv_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.lintegral_inv_sqrt_abs_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.ball_inv_norm_lintegral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.cauchy_chi_L1_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.cauchy_L1_limit_ae_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.rect_dbar_subrect_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.rect_dbar_holomorphic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.integral_square_side_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.integral_rect_eq_iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.rect_pompeiu_outside_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.integrableOn_inv_sub_mul_dbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'Lemma61CauchyPompeiu.rect_pompeiu_inside_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.rho_vanishing_on_rect_of_ae_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.rho_vanishing_on_openRect_of_ae_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.cauchyTransform_continuousOn_of_measure_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lemma61CauchyPompeiu.continuousOn_eq_of_ae_eq_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.lemma_6_1_from_ae_cauchy_on_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma61CauchyPompeiu.lemma_6_1_from_L1_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[13/20] AbelianEnergy.lean  exit=0  time=11.61s
+========================================================================
+'AbelianEnergy.involution_kernel_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.involution_log_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.first_energy_inequality_via_pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.first_energy_inequality_via_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.second_energy_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.strict_positivity_q_gt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.q_two_sharp_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.empirical_boundary_term_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.cyclotomic_lift_in_J2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianEnergy.cyclotomic_u_in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[14/20] SharpnessExamples.lean  exit=0  time=10.05s
+========================================================================
+'SharpnessExamples.continuum_face_roots_in_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpnessExamples.continuum_face_energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpnessExamples.continuum_face_energy_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpnessExamples.continuum_face_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpnessExamples.cheb_local_capacity_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpnessExamples.cheb_local_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpnessExamples.cheb_local_minimizer_and_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[15/20] FiniteTransfer.lean  exit=0  time=8.48s
+========================================================================
+'FiniteTransfer.mean_sqrt_le_sqrt_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTransfer.mixing_weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTransfer.mixed_admissible_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTransfer.mixed_admissible_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTransfer.energy_transfer_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTransfer.discriminant_transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[16/20] AnnulusResidue.lean  exit=0  time=8.63s
+========================================================================
+'AnnulusResidue.markov_outer_mass_lt_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnnulusResidue.inner_mass_gt_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnnulusResidue.annulus_good_set_integral_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnnulusResidue.annulus_area_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[17/20] GlobalEquidistribution.lean  exit=0  time=9.20s
+========================================================================
+'GlobalEquidistribution.balayage_energy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEquidistribution.balayage_energy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEquidistribution.chordal_ball_root_proportion' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[18/20] Paper5Chain.lean  exit=0  time=8.58s
+========================================================================
+'Paper5Chain.chain_theorem_4_2_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Chain.chain_theorem_4_2_raw_R1_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Chain.chain_exposed_face_from_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Chain.chain_exposed_face_from_ae_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Chain.chain_linear_rate_to_wasserstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Chain.chain_annulus_markov_to_area_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Chain.chain_lemma_6_1_full_exposed_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[19/20] ConcreteMasterCircle.lean  exit=0  time=16.64s
+========================================================================
+'ConcreteMasterCircle.concrete_master_circle_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteMasterCircle.concrete_theorem_4_2_raw_R1_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteMasterCircle.blockCircleMeasure_pair_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteMasterCircle.blockCircleMeasure_hoff_of_sep1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteMasterCircle.blockCircleMeasure_hdiag_of_sep2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteMasterCircle.regularizedConstraint_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteMasterCircle.blockCircleMeasure_fubini_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteMasterCircle.blockCircleMeasure_fubini_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteMasterCircle.concrete_circle_master_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteMasterCircle.exists_T0_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteMasterCircle.concrete_circle_theorem_4_2_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+========================================================================
+[20/20] Paper5Complete.lean  exit=0  time=8.99s
+========================================================================
+'Paper5Complete.bridge_smith_energy_to_abelian_q_gt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Complete.bridge_smith_energy_to_abelian_q_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Complete.bridge_trace_optimal_midpoint_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Complete.bridge_cheb_rigidity_and_energy_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Complete.bridge_concrete_master_to_theorem_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Complete.bridge_concrete_circle_theorem_4_2_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper5Complete.bridge_lemma_6_1_full_exposed_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+========================================================================
+TOTAL TIME: 246.14s
