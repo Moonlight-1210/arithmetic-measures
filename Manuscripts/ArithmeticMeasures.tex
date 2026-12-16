@@ -1,0 +1,2871 @@
+% Self-contained source. Compile twice with pdfLaTeX or once with Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[width=148mm,height=225mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\newcommand*{\AuthorName}{Zichen Huang}
+\newcommand*{\AuthorAffiliation}{Beijing Jiaotong University, No.~3 Shangyuancun, Haidian District, Beijing 100044, China}
+\newcommand*{\AuthorEmail}{26531481@bjtu.edu.cn}
+\newcommand*{\leanrepo}{https://github.com/Moonlight-1210/arithmetic-measures/tree/189685d0c9f0a9f8b7e6e939cf57f909980a414e} % Update to Zenodo DOI URL after archiving on Zenodo
+\newcommand*{\leancommit}{https://github.com/Moonlight-1210/arithmetic-measures/commit/189685d0c9f0a9f8b7e6e939cf57f909980a414e}
+\newcommand{\paperdoi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\hypersetup{pdftitle={Arithmetic measures under logarithmic constraints: rigidity, exposed faces and the trace problem},
+pdfauthor={\AuthorName},
+pdfsubject={Arithmetic probability measures, logarithmic potential theory, and the Schur-Siegel-Smyth trace problem},
+pdfkeywords={Arithmetic probability measures, logarithmic energy, Schur-Siegel-Smyth trace problem, exposed faces, real analytic fields, weighted integer Chebyshev problem, abelian varieties over finite fields}}
+
+\newtheorem{mthm}{Theorem}
+\renewcommand{\themthm}{\Alph{mthm}}
+\newtheorem{mcor}[mthm]{Corollary}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{ex}[thm]{Example}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Sp}{\mathbb S}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\AAm}{\mathcal A}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\hull}{\operatorname{hull}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\dd}{\mathrm{d}}
+
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=8000 \widowpenalty=8000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@arith{\def\@oddhead{\small\itshape Arithmetic measures under logarithmic constraints\hfil\normalfont\small\thepage}%
+\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{arith}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-14pt plus -3pt minus -2pt}{6pt}{\normalfont\bfseries\fontsize{13}{16}\selectfont}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-11pt plus -2pt minus -2pt}{4pt}{\normalfont\bfseries}}
+\makeatother
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\bfseries\fontsize{16}{20}\selectfont Arithmetic measures under logarithmic constraints:\\[4pt]
+rigidity, exposed faces and the trace problem\par}
+\vspace{0.75em}
+{\large\AuthorName\par}
+\smallskip
+{\small\AuthorAffiliation\par}
+{\small\href{mailto:\AuthorEmail}{\texttt{\AuthorEmail}}\par}
+\end{center}
+
+\begin{abstract}
+We resolve Conjectures~9.1 and~9.2 of Orloski and Talebizadeh Sardari on
+uniqueness and zero logarithmic energy of the minimizing arithmetic
+probability measure at the Schur--Siegel--Smyth trace minimum $\lambda$,
+establishing an unconditional $O(1/\log\log(1/\delta))$ energy bound and
+$O((\log\log(1/\delta))^{-1/2})$ Wasserstein stability on $[0,\infty)$
+without any support-diameter assumption, together with effective finite
+conjugate transfers, simultaneous summability and quantitative support
+gaps around exceptional polynomials below $\lambda$, and vanishing of
+normalized logarithmic discriminants and resultants.
+
+These results arise from a unified variational and potential-theoretic
+framework for probability measures constrained by countably many
+logarithmic inequalities with an allowance parameter $H\ge0$ and shifted
+logarithmic energy $I(\mu)+2H\ge0$. Under two separation conditions on
+finite point configurations, a single circle-regularization inequality
+and dyadic multiscale rigidity principle also govern real-analytic
+optimization on intervals of capacity exceeding one and weighted integer
+Chebyshev problems on regular compact sets of capacity strictly below
+one. In the analytic regime, every non-singleton minimizing face exposed
+by a real-analytic external field is cut out by finitely many of the
+original constraints; outside this countable exceptional family the
+minimizer is unique, has zero logarithmic energy, and satisfies
+$W_1(\mu,\mu_F)\ll(\log\log(1/\delta))^{-1/2}$, with applications to
+joint real-analytic moment bodies and extremal Frobenius distributions
+of simple abelian varieties over finite fields. On regular compact sets of capacity strictly below one
+satisfying a H\"older Green condition with entire external fields, the
+same engine yields uniqueness, the energy identity
+$I(\mu_F)=-2h(\mu_F)$, quantitative stability, Fr\'echet
+differentiability, and weak equidistribution of small algebraic points
+across archimedean and finite places.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 11R06, 31A15; Secondary 11C08, 11G50, 11K36, 46A55.\\
+\textit{Keywords.} Arithmetic probability measures, logarithmic energy, Schur--Siegel--Smyth trace problem, exposed faces, real analytic fields, weighted integer Chebyshev problem, abelian varieties over finite fields.
+
+\section{Introduction}
+
+\subsection{The Schur--Siegel--Smyth trace minimum and Conjectures~9.1--9.2}\label{subsec:intro-trace}
+A classical problem going back to Siegel~\cite{Siegel} and Smyth~\cite{Smyth}
+asks for the smallest limiting value $\lambda$ of the normalized trace
+$\operatorname{Tr}(\alpha)/\deg(\alpha)$ over totally positive algebraic
+integers $\alpha$. Passing to weak limits of empirical conjugate
+measures leads to minimizing the first moment $\int_{[0,\infty)}x\,\dd\mu(x)$
+over \emph{arithmetic} probability measures $\mu$ on $[0,\infty)$: Borel
+probability measures of finite first moment satisfying
+$\int\log|P(x)|\,\dd\mu(x)\ge0$ for every nonzero $P\in\Z[X]$ (under the
+extended convention where $\mu$ has no atoms at roots of $P$ and
+$\log|P|\in L^1(\mu)$, which forces $\mu$ to be atomless). Let
+\[
+ U_\eta(z)=\int\log|z-w|\,\dd\eta(w),\qquad
+ I(\eta,\sigma)=\int U_\eta\,\dd\sigma,\qquad I(\eta)=I(\eta,\eta),
+\]
+using the positive logarithm convention, so that equilibrium measures of
+compact sets of logarithmic capacity exceeding one have positive energy,
+while those of capacity below one have negative energy. Smith~\cite{Smith}
+proved that the minimum of $\int_{[0,\infty)}x\,\dd\mu(x)$ over
+arithmetic probability measures equals $\lambda$ and is attained by at
+least one compactly supported measure. Orloski and Talebizadeh
+Sardari~\cite{OS} proved the finite-constraint analogue of energy zero
+and posed Conjectures~9.1 and~9.2 \cite[pp.~281--282]{OS}: that the
+arithmetic trace minimizer $\mu_*$ is unique and has logarithmic energy
+zero.
+
+Our first main result resolves both conjectures in a stronger,
+unconditional quantitative form on the unbounded half-line $[0,\infty)$.
+
+\begin{mthm}[Quantitative trace rigidity]\label{thm:trace}
+There exist absolute constants $C,\delta_0>0$ such that for every
+$0<\delta\le\delta_0$ and every arithmetic probability measure $\mu$ on
+$[0,\infty)$ with $\int x\,\dd\mu\le\lambda+\delta$,
+\begin{equation}\label{eq:trace-energy}
+ I(\mu)\le\frac{C}{\log\log(1/\delta)}.
+\end{equation}
+No bound on the diameter of the support is assumed. Writing $\mu_*$ for
+the unique minimizing probability below, one also has
+\begin{equation}\label{eq:trace-w1}
+ W_1(\mu,\mu_*)\ll\frac{1}{\sqrt{\log\log(1/\delta)}}
+ \qquad(0<\delta\le\delta_0).
+\end{equation}
+\end{mthm}
+
+\begin{mcor}[Conjectures~9.1 and~9.2 of Orloski--Talebizadeh Sardari]\label{cor:os}
+There is a unique arithmetic probability measure $\mu_*$ of finite first
+moment on $[0,\infty)$ satisfying $\int x\,\dd\mu_*=\lambda$. It is
+compactly supported and satisfies $I(\mu_*)=0$.
+\end{mcor}
+
+Restricted to compactly supported measures, the uniqueness and
+zero-energy assertions of Corollary~\ref{cor:os} are precisely
+Conjectures~9.1 and~9.2 of Orloski and Talebizadeh Sardari
+\cite[pp.~281--282]{OS}. Here compactness of the support is obtained
+automatically from the first-moment condition and the dual complexity
+bound (Section~\ref{sec:trace}), while the near-extremal $W_1$ estimate
+\eqref{eq:trace-w1} controls unbounded tails via the slack bound
+$\int_{x>R_0}x\,\dd\mu(x)\le 2\delta$. Once compactness of $\supp(\mu_*)$
+is established, Corollary~\ref{cor:os} also sits directly inside
+Theorem~\ref{thm:faces} below on a sufficiently large interval $J=[0,R]$.
+Furthermore, Theorem~\ref{thm:trace} transfers effectively to finite
+conjugate sets of totally positive algebraic integers
+(Proposition~\ref{prop:trace-finite}), refines the qualitative exclusion
+of individual exceptional polynomials below $\lambda$ by Qu and
+Yang~\cite{QY} into a simultaneous summability law and explicit support
+gaps (Proposition~\ref{prop:trace-exceptional}), and forces normalized
+logarithmic discriminants and resultants of distinct sequences tending
+to $\lambda$ to vanish (Proposition~\ref{prop:trace-disc-res}).
+
+\subsection{The unified variational setting}\label{subsec:unified}
+The mechanism behind Theorem~\ref{thm:trace} is not special to the
+linear objective $F(x)=x$ on $[0,\infty)$. Many extremal problems
+concerning algebraic integers and integer polynomials reduce to
+minimizing a linear functional $\int F\,\dd\mu$ over probability
+measures $\mu$ on $\R$ satisfying countably many logarithmic moment
+inequalities. To place separated point systems, the
+Schur--Siegel--Smyth trace problem on $[0,\infty)$, and weighted integer
+Chebyshev problems on sets of capacity below one under a single roof,
+consider a countable system $\mathcal S=(Z_i,\ell_i)_{i\in\mathcal I}$
+of constraints, each consisting of a nonempty finite
+conjugation-invariant set $Z_i\subset\C$ of cardinality $d_i=|Z_i|\ge1$
+and a constant $\ell_i\ge0$. Write
+\[
+ H_i(x)=\ell_i+\sum_{z\in Z_i}\log|x-z|,\qquad
+ H_i(x;H)=H_i(x)+H d_i\qquad(H\ge0),
+\]
+and set $h_i=\ell_i+\sum_{z\in Z_i}\log^+|z|$, where $\log^+ u=\max(0,\log u)$.
+Throughout the paper, logarithmic integrals are taken in the extended
+convention where $\mu(Z_i)=0$ whenever $\int H_i\,\dd\mu$ is finite and
+tested against polynomial-like inequalities. We impose the two separation
+conditions
+\begin{align}
+ \sum_{z\in Z_i,\,w\in Z_j}\log|z-w|+d_j\ell_i+d_i\ell_j&\ge0
+ \qquad(i\ne j),\label{eq:sep1}\\
+ \sum_{z,w\in Z_i,\,z\ne w}\log|z-w|+2d_i\ell_i&\ge0,\label{eq:sep2}
+\end{align}
+where the second sum runs over ordered pairs of distinct elements of
+$Z_i$. The empty system is permitted. The primary arithmetic example is
+the collection of all primitive irreducible polynomials $P\in\Z[X]$ of
+positive degree and positive leading coefficient $A_P$, with $Z_i$ the
+roots of $P$ and $\ell_i=\log A_P$: here \eqref{eq:sep1} and
+\eqref{eq:sep2} hold automatically because nonzero integer resultants
+and discriminants have absolute value at least one. More generally, the
+axioms \eqref{eq:sep1}--\eqref{eq:sep2} require no ring structure or
+multiplicative completeness.
+
+For an allowance parameter $H\ge0$ and a Borel set $X\subset\R$, a
+probability measure $\mu$ on $X$ is \emph{$H$-admissible} if
+$\mu(Z_i)=0$, $\log|x-z|\in L^1(\mu)$ for each $z\in Z_i$, and
+$\int H_i(x;H)\,\dd\mu(x)\ge0$ for all $i$. When all arithmetic tests
+(every nonzero $P\in\Z[X]$) are included, a weighted determinant
+argument (Proposition~\ref{prop:det-energy}) implies that any
+$H$-admissible probability measure on $\R$ is atomless, satisfies
+$\log|x-y|\in L^1(\mu\otimes\mu)$, and obeys the shifted energy bound
+\[
+ E(\mu,H):=I(\mu)+2H\ge0,
+\]
+with equality attained for every $H\ge0$. Thus the nonnegative quantity
+$E(\mu,H)$ provides a universal measure of proximity to extremality
+across all three regimes of interest:
+\begin{enumerate}
+\item compact intervals $J=[a,b]$ of capacity greater than one ($b-a>4$)
+with $H=0$ and arbitrary separated systems satisfying $I(\mu)\ge0$;
+\item the unbounded half-line $[0,\infty)$ with $H=0$, all polynomial
+constraints, and linear objective $F(x)=x$;
+\item regular compact sets $K\subset\R$ of capacity $0<c<1$ with free
+allowance $H=h(\mu)\ge-\tfrac12\log c>0$ and entire objective $F$.
+\end{enumerate}
+In every regime, near-extremal certificates satisfy a master
+circle-regularization inequality (Proposition~\ref{prop:master}), in
+which the $2H M^2$ energy shift cancels the degree-scaled shift in the
+dual tests. Coupled with an analytic zero count or a random disk
+estimate for rational derivatives, this drives a common dyadic
+multiscale bound (Theorem~\ref{thm:engine}) producing the quantitative
+stability scale $(\log\log(1/\delta))^{-1}$ for $E(\mu,H)$ and
+$(\log\log(1/\delta))^{-1/2}$ for the $1$-Wasserstein metric $W_1$.
+
+\subsection{Exposed faces for real analytic fields}\label{subsec:intro-faces}
+Fix a closed interval $J=[a,b]$ with $b-a>4$ and a separated system
+$\mathcal S=(Z_i,\ell_i)_{i\in\mathcal I}$ satisfying
+\eqref{eq:sep1}--\eqref{eq:sep2}. Define the weakly compact convex sets
+\[
+ \PP(J)=\left\{\mu\in\PP_{\mathrm{prob}}(J):\int H_i\,\dd\mu\ge0\ \text{for all }i\right\},\qquad
+ \KK(J)=\{\mu\in\PP(J):I(\mu)\ge0\}.
+\]
+The arcsine equilibrium law $\omega_J$ on $J$ has potential everywhere
+at least $c_J:=\log((b-a)/4)>0$, so $\omega_J\in\KK(J)$ is strictly
+feasible. Let $F$ be real analytic on an open neighborhood of $J$ and
+set $\lambda=\min_{\KK(J)}\int F\,\dd\mu$.
+
+\begin{mthm}[Exposed-face dichotomy]\label{thm:faces}
+At least one of the following alternatives holds:
+\begin{enumerate}
+\item There is an exact finite identity on $J$,
+\begin{equation}\label{eq:exact-face}
+ F(x)=\lambda+\sum_{i\in B}\beta_i H_i(x),\qquad
+ |B|<\infty,\quad \beta_i>0,\quad Z_i\cap J=\varnothing.
+\end{equation}
+In this case the minimizing face of $F$ in $\KK(J)$ is precisely
+$\{\mu\in\KK(J):\int H_i\,\dd\mu=0\ \text{for all }i\in B\}$ (with
+the empty sum permitted).
+\item The minimizer $\mu_F\in\KK(J)$ is unique and satisfies
+$I(\mu_F)=0$. Moreover, there exists $\delta_0=\delta_0(J,F,\mathcal S)>0$
+such that uniformly over all $0<\delta\le\delta_0$ and all $\mu\in\KK(J)$
+with $\int F\,\dd\mu\le\lambda+\delta$,
+\begin{equation}\label{eq:faces-rate}
+ I(\mu)\ll_{J,F,\mathcal S}\frac{1}{\log\log(1/\delta)},\qquad
+ W_1(\mu,\mu_F)\ll_{J,F,\mathcal S}\frac{1}{\sqrt{\log\log(1/\delta)}}.
+\end{equation}
+\end{enumerate}
+\end{mthm}
+
+The two alternatives may overlap (see Section~\ref{subsec:sharpness}),
+but every non-singleton face exposed by a real-analytic field is cut
+out by finitely many constraints $H_i$ with $Z_i\cap J=\varnothing$.
+Since the separated system is countable (Section~\ref{sec:framework}),
+there are at most countably many distinct non-singleton exposed faces
+across the uncountable family of real-analytic external fields, and
+\eqref{eq:faces-rate} holds whenever \eqref{eq:exact-face} fails.
+
+Write $\lambda_0=\min_{\PP(J)}\int F\,\dd\mu$. When $\lambda_0=\lambda$,
+finite duality produces sequences of nonnegative coefficients $a_{n,i}$
+with finite support and $b_n\uparrow\lambda$ such that
+$b_n+\sum_i a_{n,i} H_i\le F$ on $J$. A key ingredient in
+Theorem~\ref{thm:faces} is a structural limit theorem for
+\emph{arbitrary} sublists of these dual systems.
+
+\begin{mthm}[Limits of dual root measures]\label{thm:dual-limit}
+Assume $\lambda_0=\lambda$, fix any minimizer $\mu\in\KK(J)$, and
+for each $n$ choose an arbitrary sublist $S_n$ of active dual indices.
+Form the weighted root measure
+\[
+ \rho_n=\sum_{i\in S_n}a_{n,i}\sum_{z\in Z_i}\delta_z.
+\]
+Pass to a subsequence along which $\rho_n$ and every retained
+coefficient $\mathbb I_{i\in S_n}a_{n,i}\to\beta_i$ converge. Then along
+this same subsequence,
+\begin{equation}\label{eq:rho-decomp}
+ \rho_n\rightharpoonup\sum_i\beta_i\sum_{z\in Z_i}\delta_z + m\mu,
+ \qquad m\ge0,\qquad m I(\mu)=0.
+\end{equation}
+Every $\beta_i>0$ forces $\int H_i\,\dd\mu=0$ for every minimizer, and
+$m>0$ forces uniqueness of the minimizer.
+\end{mthm}
+
+Notice that Theorem~\ref{thm:dual-limit} uses only the regularized
+dual bounds and applies to fields of $C^2$ regularity independently of
+analyticity. If a limiting Cauchy transform $\CC\rho$ agreed almost
+everywhere with $F'$ on a neighborhood of $J$,
+Theorem~\ref{thm:dual-limit} and Lemma~\ref{lem:away-finite} would force
+$m=0$ and finite support away from $J$, giving \eqref{eq:exact-face}.
+When \eqref{eq:exact-face} fails, this rules out such agreement and
+yields the obstruction in Lemma~\ref{lem:holomorphic-obs}, enabling
+uniform pole-cleared zero counting.
+
+\subsection{Weighted integer Chebyshev problems below capacity one}\label{subsec:intro-cheb}
+Finally, let $K\subset\R$ be compact of logarithmic capacity $0<c<1$,
+such that the Green function $g_K$ with pole at infinity extends
+continuously by zero on $K$ and satisfies $g_K(z)\le C\dist(z,K)^\alpha$
+near $K$ for some $\alpha>0$ (including every nondegenerate interval of
+length less than four). Let $F$ be the restriction of an entire function
+real on $\R$. For a probability measure $\mu$ on $K$, define its
+arithmetic allowance requirement and weighted integer Chebyshev constant
+\[
+ h(\mu)=\sup_{\substack{P\in\Z[X]\\ d_P=\deg P\ge1}}
+ \frac{-\int\log|P|\,\dd\mu}{d_P},\qquad
+ D(F)=\sup_{\substack{P\in\Z[X]\\ d_P=\deg P\ge1}}
+ \frac{-\log\norm{e^{-d_P F}P}_K}{d_P},
+\]
+so that $h(\mu)\ge-\tfrac12\log c>0$ whenever $h(\mu)<\infty$.
+
+\begin{mthm}[Weighted integer Chebyshev rigidity]\label{thm:cheb}
+The minimum
+\[
+ D(F)=\min_{\mu\in\PP_{\mathrm{prob}}(K)}\left(h(\mu)+\int F\,\dd\mu\right)
+\]
+is attained by a unique probability measure $\mu_F$ on $K$, which
+satisfies $I(\mu_F)=-2h(\mu_F)$. Moreover, uniformly for every $\mu$ on
+$K$ with $h(\mu)+\int F\,\dd\mu\le D(F)+\delta$ as $\delta\downarrow0$,
+\begin{equation}\label{eq:cheb-rate}
+ 0\le I(\mu)+2h(\mu)\ll_{K,F}\frac{1}{\log\log(1/\delta)},\qquad
+ W_1(\mu,\mu_F)\ll_{K,F}\frac{1}{\sqrt{\log\log(1/\delta)}}.
+\end{equation}
+Consequently, $D$ is Fr\'echet differentiable at $F$ in the Lipschitz
+norm $\norm{G}_\infty+\Lip(G)$, with derivative $G\mapsto\int G\,\dd\mu_F$.
+\end{mthm}
+
+In Section~\ref{sec:cheb} we show how Theorem~\ref{thm:cheb} drops out
+from Proposition~\ref{prop:master} and the unified multiscale engine
+Theorem~\ref{thm:engine} by pairing the shifted energy $E(\mu,h(\mu))$
+with a contour residue bound on an annulus around $K$. The same framework
+produces quantitative activation inequalities for low orbits on
+intervals (Proposition~\ref{prop:low-orbits}) and a global
+equidistribution theorem with logarithmic-discriminant decay for
+arbitrary sequences of irreducible integer polynomials whose Green
+heights approach $D(F)$, with no restriction on the locations of their
+complex roots (Proposition~\ref{prop:global-equi}).
+
+\subsection{Context, proof strategy and organization}\label{subsec:strategy}
+For general background on weighted logarithmic potential theory and
+external fields, we refer to Saff and Totik~\cite{ST}. The study of
+the limiting trace-to-degree ratio of totally positive algebraic
+integers goes back to Siegel \cite{Siegel} and Smyth \cite{Smyth}. Smith \cite{Smith} characterized the limiting empirical
+distributions of algebraic integers inside prescribed real intervals
+and proved existence of an arithmetic trace minimizer together with dual
+approximations \cite[Theorems~1.5, 5.7, 5.11]{Smith}. Orloski and
+Talebizadeh Sardari \cite{OS} proved a quantitative converse of Fekete's
+theorem giving the finite-constraint analogue of energy zero and raised
+Conjectures~9.1 and~9.2; Orloski, Talebizadeh Sardari and Smith
+\cite{OSS} established improved linear-programming lower bounds for
+$\lambda$. On the integer Chebyshev side, Pritsker \cite{Pritsker}
+developed weighted potential theory for factor multiplicities and zero
+distributions, and Niedbala Giraudin \cite{NG} obtained the sharpest
+explicit numerical bounds for $t_\Z([0,1])$. Recently, Burgos Gil,
+Menares, Qu and Sombra \cite{BMQS} analyzed essential minima via
+linear-programming duality (including nonuniqueness phenomena in the
+complex plane), Qu and Yang \cite{QY} proved an integral analogue of
+Szachniewicz's theorem connecting integer Chebyshev constants and
+essential minima (together with qualitative exclusion of exceptional
+polynomials \cite[Propositions~10.2--10.3]{QY}), and Londhe
+\cite{Londhe} established arithmeticity criteria for mixtures of
+equilibrium and harmonic measures.
+
+The central mechanism unifying all three parts of this paper is the
+interplay between two identities for $I(\mu)+2H$:
+\begin{itemize}
+\item On the analytic side, a $6$-dimensional spherical embedding turns
+$-I(\alpha-\beta)$ into a Hilbert-space norm squared of tensor moments
+(Lemma~\ref{lem:spherical}), while on the arithmetic side a weighted
+determinant and Gram-kernel argument proves $I(\mu)+2H\ge0$ without
+support bounds (Proposition~\ref{prop:det-energy}).
+\item Replacing each root in a dual certificate by a circle of radius
+$r_i$ converts nonnegativity of $-I(M\mu-\sigma)$ into the master
+circle inequality (Proposition~\ref{prop:master}), where the energy
+shift $2H M^2$ cancels completely. Choosing $r_i=r_0 e^{-s/\beta}$
+bounds the deleted dual mass; choosing $r_i=r_0 e^{-2t_i/\beta}$ with
+weights $w_i=\log(1/r_i)^{-1}$ pays exactly $M$ in diagonal cost and
+bounds the weighted sum of retained degrees by $O(1/E)$.
+\item To match this upper bound with a linear lower bound $D_s\gg s$ at
+dyadic scales $s=2^k T$, one needs only a pole-cleared lower bound on
+the meromorphic derivative $g_s$ of the retained dual discrepancy. This is
+supplied in three complementary ways: by holomorphic obstruction and
+Blaschke zero counting in Theorem~\ref{thm:faces}, by random disk
+sampling for rational derivatives in Theorem~\ref{thm:trace}, and by an
+annulus residue area bound combined with Blaschke zero counting in
+Theorem~\ref{thm:cheb}.
+\end{itemize}
+
+The paper is organized as follows. Section~\ref{sec:framework} sets out
+the separated axioms, the spherical energy inner product, the weighted
+determinant bound $I(\mu)+2H\ge0$, and the Fourier $W_1$ estimate
+covering both compact intervals and controlled half-line tails.
+Section~\ref{sec:master} proves the master circle inequality and
+derives the dual certificates and regularized bounds in all three
+settings. Section~\ref{sec:engine} establishes the unified multiscale
+rigidity theorem (Theorem~\ref{thm:engine}). Section~\ref{sec:dual-limits}
+proves Theorem~\ref{thm:dual-limit} and the universal Blaschke zero
+count. Section~\ref{sec:analytic-faces} proves the holomorphic
+obstruction and completes Theorem~\ref{thm:faces}. Section~\ref{sec:apps-faces}
+develops applications to analytic moment bodies, extremal simple abelian
+varieties over $\F_q$ (including explicit cyclotomic lifts for $q=2$),
+and sharpness counterexamples. Section~\ref{sec:trace} completes
+Theorem~\ref{thm:trace} and Corollary~\ref{cor:os} on $[0,\infty)$, and
+Section~\ref{sec:trace-stats} derives the finite conjugate transfer,
+exceptional polynomial summability, and discriminant/resultant limits.
+Finally, Section~\ref{sec:cheb} proves Theorem~\ref{thm:cheb} together
+with low-orbit activation, unconstrained complex equidistribution across
+all places, and a local-analyticity counterexample below capacity one.
+
+\section*{Methodology}
+The author formulated the unified research direction on logarithmic
+energy rigidity, exposed faces of real-analytic fields, the
+Schur--Siegel--Smyth trace minimum, and weighted integer Chebyshev
+measures, guided the mathematical development of the arguments, and
+required independent formal verification of selected core results.
+OpenAI Codex (model: GPT-6.2 Astra) was used to assist with exploring
+and developing the arguments in Sections~\ref{sec:framework}--\ref{sec:cheb}
+(including the circle-regularization bounds, the multiscale rigidity
+mechanism, the holomorphic zero count, the abelian-variety stability
+bounds, and the complex-place equidistribution arguments), conducting the
+literature search and reference checks, formalizing selected components
+in Lean~4, and drafting and polishing the English exposition. All
+mathematical statements, human-readable proofs and references have been
+reviewed and verified by the author, who takes full responsibility for
+the content of this paper.
+
+\paragraph{Data access.}
+\begingroup\sloppy\emergencystretch=4em
+The proofs use no numerical enumeration. The
+\href{\leanrepo}{public source repository} (Lean~4.33.1, GitHub
+commit~\href{\leancommit}{\texttt{189685d}}) specifies the pinned Mathlib revision and
+includes build instructions and a verification record. In Lean~4,
+\texttt{TraceMain}, \texttt{TraceAttainment}, \texttt{TraceLimit},
+\texttt{TraceRepulsionMain}, \texttt{TraceSparse}, \texttt{TraceAlgebraic},
+and \texttt{SmithEnergyGlobal} verify the trace optimization,
+uniqueness, zero energy, quantitative energy bound, support gaps, and
+discriminant and resultant limits of Theorem~\ref{thm:trace},
+Corollary~\ref{cor:os}, and Propositions~\ref{prop:trace-exceptional}
+and~\ref{prop:trace-disc-res}
+(with Smith's algebraic approximation input isolated as an explicit
+hypothesis in \texttt{TraceAlgebraic}); \texttt{ChebRigidity},
+\texttt{ChebRate}, \texttt{ChebEnergy}, \texttt{ChebEveryHeight},
+\texttt{ChebWeightedDual}, \texttt{ChebMain}, \texttt{ChebAggregate},
+\texttt{ChebExceptional}, \texttt{ChebLimit}, \texttt{ChebDiscriminant},
+\texttt{ChebFixedLimit}, and \texttt{ChebUniform} verify the unit-interval
+case of Theorem~\ref{thm:cheb}, Proposition~\ref{prop:low-orbits},
+Corollary~\ref{cor:interval-limits}, and Fr\'echet differentiability;
+and \texttt{LogStrict}, \texttt{RootSplitGeneral}, and
+\texttt{NeonIntervalCore} verify the kernel expansion, abstract sublist
+decomposition (Theorem~\ref{thm:dual-limit}), and interval feasibility
+estimates. In addition, the 20 unified-framework modules
+(\texttt{LocalFiniteness}, \texttt{FourierWasserstein},
+\texttt{MasterCircle}, \texttt{LinearRate}, \texttt{GoodSubmeasure},
+\texttt{UnifiedEngine}, \texttt{Theorem42},
+\texttt{Theorem42IntervalSplit}, \texttt{ConcreteMasterCircle},
+\texttt{AwayFiniteness}, \texttt{BlaschkeZeroCount},
+\texttt{HolomorphicObstruction}, \texttt{Lemma61CauchyPompeiu},
+\texttt{AbelianEnergy}, \texttt{SharpnessExamples},
+\texttt{FiniteTransfer}, \texttt{AnnulusResidue},
+\texttt{GlobalEquidistribution}, \texttt{Paper5Chain}, and
+\texttt{Paper5Complete}; 139 explicit axiom checks, with 183 transitive
+modules and 735 axiom checks under \texttt{Paper5Complete}) verify
+automatic local finiteness (Lemma~\ref{lem:local-finite}), the Fourier
+$W_1$ estimates (Lemma~\ref{lem:wasserstein}), the concrete master circle
+and multiscale rigidity engine (Proposition~\ref{prop:master},
+Proposition~\ref{prop:linear-rate}, Lemma~\ref{lem:good-tau},
+Theorem~\ref{thm:engine}, and Corollary~\ref{cor:midpoint}, deriving
+circle-block pair energies from \eqref{eq:sep1}--\eqref{eq:sep2}, the
+signed Bochner $L^1$ bound, and large-$T$ threshold non-vacuity under
+explicit analytic inputs $(R1)$--$(R2)$ and first-moment bounds), the
+away-finiteness, Blaschke zero count, and 2D Cauchy--Pompeiu holomorphic
+obstruction chain for Theorem~\ref{thm:faces}(1)
+(Lemma~\ref{lem:away-finite}, Proposition~\ref{prop:blaschke-zero}, and
+Lemma~\ref{lem:holomorphic-obs}, from a.e.\ smoothing convergence), and
+the core algebraic and quantitative steps of Corollary~\ref{cor:abelian},
+Examples~\ref{ex:nonarith}--\ref{ex:smooth-counter},
+Proposition~\ref{prop:trace-finite}, Lemma~\ref{lem:cheb-annulus}, and
+Proposition~\ref{prop:global-equi}. The construction of dual certificates
+on general capacity-$<1$ compact sets, the random-disk derivative lower
+bounds (Lemma~\ref{lem:trace-disk-sample}), and the weak-$*$ compactness
+subsequence extractions remain proved in the text.\par
+\endgroup
+
+\paragraph{Conflicts of interest.}
+The author declares no conflicts of interest.
+
+
+\section{Separated systems, logarithmic energy and the unified framework}\label{sec:framework}
+
+\subsection{Local finiteness of separated point configurations}\label{subsec:sep}
+Let $(Z_i,\ell_i)_{i\in\mathcal I}$ be a collection of pairs where each
+$Z_i\subset\C$ is nonempty, finite, and invariant under complex
+conjugation, $d_i=|Z_i|\ge1$, and $\ell_i\ge0$, satisfying
+\eqref{eq:sep1} and \eqref{eq:sep2}. In particular, distinct sets $Z_i$
+and $Z_j$ are disjoint by \eqref{eq:sep1}. We first verify that
+countability and local finiteness at bounded complexity $d_i+h_i$
+follow automatically from \eqref{eq:sep1}.
+
+\begin{lem}[Automatic local finiteness]\label{lem:local-finite}
+Under \eqref{eq:sep1}, for every $B>0$ only finitely many indices $i$
+satisfy $d_i+h_i\le B$. Consequently, the index set $\mathcal I$ is at
+most countable.
+\end{lem}
+\begin{proof}
+Suppose for contradiction that infinitely many indices satisfy
+$d_i+h_i\le B$. Passing to a subsequence we may assume $d_i=d$ is
+constant, $0\le\ell_i\le B$, and every $z\in Z_i$ satisfies
+$|z|\le e^B$. Order the elements of each $Z_i$ arbitrarily as
+$(z_{i,1},\ldots,z_{i,d})\in\C^d$ and extract a convergent subsequence in
+$\C^d$. For two sufficiently late distinct indices $i\ne j$ in this
+subsequence, $|z_{i,1}-z_{j,1}|$ is arbitrarily small while every other
+term $|z_{i,a}-z_{j,b}|$ is at most $2e^B$ and $\ell_i,\ell_j\le B$.
+Thus the left-hand side of \eqref{eq:sep1} tends to $-\infty$,
+contradicting \eqref{eq:sep1}. Taking the union over positive integers
+$B$ shows that $\mathcal I$ is finite or countable.
+\end{proof}
+
+\subsection{Spherical embedding and negative definiteness}\label{subsec:spherical}
+For positive finite measures $\alpha,\beta$ on $\C$ of equal total mass,
+finite logarithmic energy, and finite logarithmic moment
+$\int\log(1+|z|^2)\,\dd(\alpha+\beta)<\infty$, the difference $\alpha-\beta$
+carries a nonnegative Hilbert norm $-I(\alpha-\beta)$. We also require
+a limiting criterion along weakly convergent sequences without assuming
+finiteness of the limiting energies.
+
+\begin{lem}[Spherical energy criterion]\label{lem:spherical}
+Define $v:\C\to\Sp^5\subset\R^6$ by
+\[
+ v(z)=\frac{(1,\,|z|^2,\,\re z,\,\re z,\,\im z,\,\im z)}{1+|z|^2}.
+\]
+\begin{enumerate}
+\item For all $z,w\in\C$, $v$ is a continuous injection into the unit
+sphere $\Sp^5$ satisfying
+\begin{equation}\label{eq:spherical-id}
+ 1-v(z)\cdot v(w)=\frac{|z-w|^2}{(1+|z|^2)(1+|w|^2)}\in[0,1].
+\end{equation}
+\item If $\alpha,\beta$ are positive finite Borel measures on $\C$ of
+equal mass satisfying $\int\log(1+|z|^2)\,\dd(\alpha+\beta)<\infty$ and
+finite energies $I(\alpha),I(\beta)\in(-\infty,\infty)$, then
+$I(\alpha,\beta)$ is finite and
+\begin{equation}\label{eq:tensor-energy}
+ -2I(\alpha-\beta)=\sum_{k=1}^\infty\frac1k
+ \norm{\int_{\C}v(z)^{\otimes k}\,\dd(\alpha-\beta)(z)}^2\ge0.
+\end{equation}
+In particular, $I(\alpha-\beta)=0$ if and only if $\alpha=\beta$.
+\item Let $\alpha_n,\beta_n$ be tight sequences of equal-mass positive
+Borel measures of bounded total mass on $\C$ with $\alpha_n\rightharpoonup\alpha$,
+$\beta_n\rightharpoonup\beta$, finite energies at each $n$, and
+$\sup_n\int\log(1+|z|^2)\,\dd(\alpha_n+\beta_n)<\infty$. If
+$-I(\alpha_n-\beta_n)\to0$, then $\alpha=\beta$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Expanding the inner product gives
+\[
+ (1+|z|^2)(1+|w|^2)v(z)\cdot v(w)
+ =1+|z|^2|w|^2+2(\re z\re w+\im z\im w)
+ =|1+z\overline w|^2\ge0,
+\]
+and $|1+z\overline w|^2=(1+|z|^2)(1+|w|^2)-|z-w|^2$, proving
+\eqref{eq:spherical-id} and $\|v(z)\|_2=1$. Ratios of the coordinates
+of $v(z)$ recover $z$, so $v$ is injective.
+
+For (2), let $K(z,w)=v(z)\cdot v(w)\in[0,1]$ and set
+$a(z)=\log(1+|z|^2)$. By \eqref{eq:spherical-id}, for $z\ne w$,
+\[
+ \sum_{k=1}^\infty\frac{K(z,w)^k}{k}=-\log(1-K(z,w))=a(z)+a(w)-2\log|z-w|.
+\]
+For each self-integral ($\eta=\alpha$ or $\beta$), the partial sums
+$T_N(z,w)=\sum_{k=1}^N K(z,w)^k/k$ increase monotonically to
+$a(z)+a(w)-2\log|z-w|$ off the diagonal (and to $+\infty$ on the
+diagonal). Since $I(\eta)$ is finite, $\eta$ has no atoms, so the
+diagonal has zero $\eta\otimes\eta$-measure and monotone convergence
+gives
+\[
+ 0\le\sum_{k=1}^\infty\frac1k\norm{\int v(z)^{\otimes k}\,\dd\eta(z)}^2
+ =2\|\eta\|\int a\,\dd\eta-2I(\eta)<\infty.
+\]
+Expanding the tensor inner product for $\alpha-\beta$ and applying
+Cauchy--Schwarz to the $\ell^2$-summable tensor moments shows that the
+cross series converges absolutely to $\|\alpha\|\int a\,\dd(\alpha+\beta)-2I(\alpha,\beta)$
+(note that $\int a\,\dd\alpha$ and $\int a\,\dd\beta$ cancel in
+$\|\alpha\|=\|\beta\|$ when subtracting the mutual and self terms),
+yielding \eqref{eq:tensor-energy}. If $I(\alpha-\beta)=0$, every tensor
+moment of $v_*(\alpha-\beta)$ vanishes, and equality of masses gives the
+degree-$0$ moment as well. By Weierstrass polynomial approximation on
+the compact sphere $\Sp^5$, $v_*\alpha=v_*\beta$, whence $\alpha=\beta$
+by injectivity of $v$.
+
+For (3), the hypothesis implies $\int a\,\dd(\alpha+\beta)<\infty$ and
+hence $v_*\alpha_n\rightharpoonup v_*\alpha$, $v_*\beta_n\rightharpoonup v_*\beta$.
+By \eqref{eq:tensor-energy}, every monomial moment of $v_*(\alpha_n-\beta_n)$
+of degree $k\ge1$ has square at most $-2k I(\alpha_n-\beta_n)\to0$.
+Since each coordinate monomial on $\Sp^5$ is bounded and continuous,
+$v_*\alpha$ and $v_*\beta$ have identical moments of all orders and
+therefore coincide, giving $\alpha=\beta$.
+\end{proof}
+
+\begin{rem}\label{rem:spherical-compact}
+The uniform log-moment hypothesis in Lemma~\ref{lem:spherical}(3) is
+automatically satisfied if $\alpha_n,\beta_n$ are supported in a common
+compact set, or if they have uniformly bounded first moments on $\R$.
+\end{rem}
+
+\subsection{The determinant energy bound under height allowance}\label{subsec:det-energy}
+We next establish the fundamental lower bound $I(\mu)+2H\ge0$ for all
+$H$-admissible probability measures on $\R$ under the complete polynomial
+constraints, without compact support or first-moment assumptions.
+
+\begin{prop}[Sharp energy inequality]\label{prop:det-energy}
+Let $H\ge0$ and let $\mu$ be a Borel probability measure on $\R$ such
+that for every nonzero polynomial $P\in\Z[X]$, $\mu(\{x\in\R:P(x)=0\})=0$,
+$\log|P|\in L^1(\mu)$, and
+\begin{equation}\label{eq:H-tests}
+ \int_{\R}\log|P(x)|\,\dd\mu(x)\ge -H\deg P.
+\end{equation}
+Then $\mu$ is atomless, $\log|x-y|\in L^1(\mu\otimes\mu)$, and
+\begin{equation}\label{eq:energy-bound}
+ I(\mu)+2H\ge0.
+\end{equation}
+Moreover, for every $H\ge0$ equality holds in \eqref{eq:energy-bound}
+for a compactly supported probability measure satisfying \eqref{eq:H-tests}.
+\end{prop}
+\begin{proof}
+Taking $P(X)=X^2+1$ in \eqref{eq:H-tests} and using
+$\log(1+x^2)\ge0$ gives $\int_\R \log(1+x^2)\,\dd\mu(x)<\infty$.
+First consider any measurable $a:\R\to\R$ and $f:\R\to\R^r$ integrable
+with respect to $\mu$ satisfying, for some constant $B\ge0$,
+\[
+ 2\log|x-y|\le a(x)+a(y)-f(x)\cdot f(y)\quad(x\ne y),\qquad
+ |f(x)|^2\le 2a(x)+B.
+\]
+Put $m=\int_\R f\,\dd\mu$ and $\bar a=\int_\R a\,\dd\mu$. We claim that
+\begin{equation}\label{eq:det-claim}
+ |m|^2\le 2\bar a+4H.
+\end{equation}
+Set $q(x)=(a(x)-f(x)\cdot m-\bar a+|m|^2)/2$, so that $\int q\,\dd\mu=0$.
+For $n\ge1$ define $w(x)=e^{-nq(x)}(1,x,\ldots,x^{n-1})\in\R^n$, and
+for $x=(x_1,\ldots,x_n)\in\R^n$ put $D(x)=\det(w(x_1),\ldots,w(x_n))$.
+Expanding by Vandermonde gives for distinct $x_1,\ldots,x_n$
+\[
+ 4\log|D(x)|=-4n\sum_{i=1}^n q(x_i)+2\sum_{i\ne j}\log|x_i-x_j|
+ \le n^2(2\bar a-|m|^2)+nB-\left|\sum_{i=1}^n f(x_i)-nm\right|^2.
+\]
+Thus $S:=\sup_{x\in\R^n}|D(x)|\in(0,\infty)$, since $q$ is finite everywhere
+on $\R$ and $D(x)\ne0$ whenever $x_1,\ldots,x_n\in\R$ are distinct.
+Choose $x^{(0)}=(x_1,\ldots,x_n)\in\R^n$ with $|D(x^{(0)})|>\tfrac23 S$,
+and let $A$ be the matrix with rows $w(x_1),\ldots,w(x_n)$. Put
+$s=e^{-nH}/(2n)$. If $|\det A|<s^n$, the centrally symmetric convex
+body $A^{-1}[-s,s]^n\subset\R^n$ has Lebesgue volume $(2s)^n/|\det A|>2^n$.
+By Minkowski's convex body theorem there exists a nonzero vector
+$z=(z_0,\ldots,z_{n-1})\in\Z^n$ with $\norm{Az}_\infty\le s$. For any
+$x\in\R$, expanding $w(x)$ as a linear combination of the rows of $A$
+via Cramer's rule gives coefficients of modulus at most
+$|D(x_1,\ldots,x_{i-1},x,x_{i+1},\ldots,x_n)|/|\det A|<3/2$. Hence
+the nonzero integer polynomial $P(X)=\sum_{j=0}^{n-1}z_j X^j$ of degree
+at most $n-1$ satisfies
+\[
+ e^{-nq(x)}|P(x)|=|w(x)\cdot z|<\frac32\sum_{i=1}^n s=\frac{3}{4}e^{-nH}
+ \qquad(x\in\R).
+\]
+Taking logarithms and integrating against $\mu$ (using $\int q\,\dd\mu=0$
+and $\deg P\le n-1<n$) yields
+\[
+ \int_\R\log|P|\,\dd\mu\le -nH+\log(3/4)<-H\deg P,
+\]
+contradicting \eqref{eq:H-tests}. Therefore $|\det A|\ge s^n=(2n)^{-n}e^{-n^2 H}$,
+whence
+\[
+ -4n\log(2n)-4n^2 H\le n^2(2\bar a-|m|^2)+nB.
+\]
+Dividing by $n^2$ and letting $n\to\infty$ gives
+\begin{equation}\label{eq:det-claim-H}
+ |m|^2\le 2\bar a+4H.
+\end{equation}
+
+Now apply \eqref{eq:det-claim-H} with $a(x)=\log(1+x^2)$ and the kernel
+$K(x,y)=v(x)\cdot v(y)$ from Lemma~\ref{lem:spherical} restricted to $\R$
+(where $\im x=0$). For each $N\ge1$, $T_N(x,y)=\sum_{k=1}^N K(x,y)^k/k$
+is the Gram kernel $f_N(x)\cdot f_N(y)$ of the finite-dimensional vector
+$f_N(x)=(k^{-1/2}v(x)^{\otimes k})_{k=1}^N$, satisfying
+$|f_N(x)|^2=T_N(x,x)\le N$ and
+$2\log|x-y|\le a(x)+a(y)-T_N(x,y)$ for $x\ne y$ by \eqref{eq:spherical-id}.
+Applying \eqref{eq:det-claim-H} with $B=N$ yields
+\[
+ \iint T_N(x,y)\,\dd\mu(x)\,\dd\mu(y)=\left|\int f_N\,\dd\mu\right|^2
+ \le 2\int a\,\dd\mu+4H.
+\]
+By monotone convergence, $\lim_{N\to\infty}T_N(x,y)$ is $\mu\otimes\mu$-integrable.
+Since $T_N(x,x)=H_N:=\sum_{k=1}^N 1/k\to\infty$ on the diagonal, the
+diagonal has $\mu\otimes\mu$-measure zero, so $\mu$ is atomless. Off the
+diagonal, $T_N(x,y)\uparrow a(x)+a(y)-2\log|x-y|\ge0$. Because $a\in L^1(\mu)$,
+it follows that $\log|x-y|\in L^1(\mu\otimes\mu)$ and
+\[
+ 2\int a\,\dd\mu-2I(\mu)\le 2\int a\,\dd\mu+4H,
+\]
+proving $I(\mu)+2H\ge0$.
+
+To see sharpness for $H=0$, take the arcsine equilibrium law
+$\omega_{[0,4]}$ on $[0,4]$, which is compactly supported with
+$U_{\omega_{[0,4]}}\ge 0$ everywhere on $\C$ and $I(\omega_{[0,4]})=0$.
+For any $H>0$, let $a_H=e^H+e^{-H}-2>0$ and let $X$ have the arcsine
+equilibrium law $\omega_H$ on $[a_H,a_H+4]$. Since this interval has
+length $4$, $U_{\omega_H}(x)=0$ on $[a_H,a_H+4]$ and $I(\omega_H)=0$.
+Using $X=a_H+2(1+\cos\theta)=|e^{i\theta}+e^H|\,|e^{i\theta}+e^{-H}|$
+for $\theta\in[0,2\pi)$ and Jensen's formula on the unit circle gives
+$\mathbb E\log X=H+0=H$. Let $\mu_H$ be the compactly supported law of
+$1/X$ on $[(a_H+4)^{-1},a_H^{-1}]$. For any
+nonzero $P\in\Z[X]$ of degree $d$, its reciprocal polynomial
+$P^*(X)=X^d P(1/X)\in\Z[X]$ is nonzero, so by $U_{\omega_H}\ge0$ everywhere
+on $\C$,
+\[
+ \int\log|P(y)|\,\dd\mu_H(y)
+ =\mathbb E\log|P^*(X)|-d\,\mathbb E\log X
+ \ge -Hd.
+\]
+Moreover, $\log|x^{-1}-y^{-1}|=\log|x-y|-\log x-\log y$, so
+$I(\mu_H)=I(\omega_H)-2\,\mathbb E\log X=-2H$.
+\end{proof}
+
+\subsection{Fourier energy identity and Wasserstein control}\label{subsec:fourier}
+We record the $W_1$ control by $-I(\alpha-\beta)$, adapted uniformly to
+both compact intervals and half-line probability measures with small
+first-moment tails.
+
+\begin{lem}[Wasserstein stability]\label{lem:wasserstein}
+Let $\alpha,\beta$ be Borel probability measures on $\R$ of finite
+logarithmic energies and compactly supported on $[-R_0,R_0]$, and put
+$\xi=\alpha-\beta$. Then $\widehat\xi(t)=\int_\R e^{-itx}\,\dd\xi(x)$
+satisfies
+\begin{equation}\label{eq:fourier-energy}
+ -I(\xi)=\int_0^\infty |\widehat\xi(t)|^2\,\frac{\dd t}{t}.
+\end{equation}
+More generally, suppose $\alpha,\beta$ are probability measures of
+finite logarithmic energies on $[0,\infty)$ such that $\beta$ is
+supported on $[0,R_0]$ and $\int_{x>R_0} x\,\dd\alpha(x)\le\eta_0$ for
+some $R_0\ge1$ and $\eta_0\ge0$, with $\int\log^+|x-y|\,\dd\alpha\,\dd\alpha<\infty$.
+Then
+\begin{equation}\label{eq:w1-halfline}
+ W_1(\alpha,\beta)\ll_{R_0}\sqrt{-I(\alpha-\beta)}+\eta_0.
+\end{equation}
+In particular, if $\alpha,\beta$ are both supported on a fixed compact
+interval $J\subset\R$, then $W_1(\alpha,\beta)\ll_J\sqrt{-I(\alpha-\beta)}$.
+\end{lem}
+\begin{proof}
+When $\alpha,\beta$ are supported on $[-R_0,R_0]$, insert $e^{-bt}$ ($b>0$)
+into the right-hand side of \eqref{eq:fourier-energy} and expand the
+square. Using $\xi(\R)=0$ we replace $\cos(t(x-y))$ by $\cos(t(x-y))-1$,
+which is $O_{R_0}(t^2)$ near $t=0$. Fubini's theorem applies, and
+differentiating in $u$ gives $\int_0^\infty e^{-bt}(1-\cos(tu))\,\dd t/t
+=\tfrac12\log(1+u^2/b^2)$. Discarding the constant $-\tfrac12\log(b^2)$
+using zero mass yields
+\[
+ \int_0^\infty e^{-bt}|\widehat\xi(t)|^2\,\frac{\dd t}{t}
+ =\iint\tfrac12\log\big(b^2+|x-y|^2\big)\,\dd(-\xi)(x)\,\dd\xi(y).
+\]
+Since the self and mutual logarithmic integrals are finite on
+$[-R_0,R_0]^2$, the nonnegative quantity
+$\tfrac12\log(1+|x-y|^2)-\tfrac12\log(b^2+|x-y|^2)$ increases
+monotonically to $\tfrac12\log(1+|x-y|^2)-\log|x-y|$ as $b\downarrow0$
+(for $0<b\le 1$). Subtracting from the integrable upper bound
+$\tfrac12\log(1+|x-y|^2)$ and applying monotone convergence separately to
+the $\alpha\otimes\alpha$, $\beta\otimes\beta$, and $\alpha\otimes\beta$
+pieces gives \eqref{eq:fourier-energy}.
+
+For the half-line bound \eqref{eq:w1-halfline}, notice that \eqref{eq:fourier-energy}
+continues to hold when $\alpha$ is unbounded with
+$\int\log^+|x-y|\,\dd\alpha\,\dd\alpha<\infty$ and $I(\alpha)\in\R$:
+for $u\ne0$ and $0<b\le1$, splitting at $t=\min(1,1/|u|)$ gives
+\begin{align*}
+ \int_0^\infty e^{-bt}\frac{1-\cos(tu)}{t}\,\dd t
+ &\le\int_0^{\min(1,1/|u|)}\frac{tu^2}{2}\,\dd t
+ +\int_{\min(1,1/|u|)}^\infty \frac{2e^{-bt}}{t}\,\dd t\\
+ &\ll 1+\log^+|u|+\log(1/b).
+\end{align*}
+Since $\log^+|x-y|\in L^1(\alpha\otimes\alpha)$ and $\beta$ is compactly
+supported, $\log^+|x-y|\in L^1((\alpha+\beta)\otimes(\alpha+\beta))$,
+justifying Fubini's theorem. Writing $\tfrac12\log(b^2+u^2)$ on each of
+the four pieces $\alpha\otimes\alpha$, $\beta\otimes\beta$,
+$\alpha\otimes\beta$, and $\beta\otimes\alpha$ allows monotone
+convergence on $\{|x-y|\le 1\}$ and dominated convergence on
+$\{|x-y|>1\}$ (using $0\le\log(b^2+u^2)-\log u^2\le\log 2$ for
+$|u|\ge1$), establishing \eqref{eq:fourier-energy} in full generality.
+
+Now let $\phi:[0,\infty)\to\R$ be any $1$-Lipschitz function with
+$\phi(0)=0$. Define $\psi:\R\to\R$ by $\psi(x)=\phi(x)$ on $[0,R_0]$,
+interpolating linearly from $\phi(R_0)$ to $0$ on $[R_0,2R_0]$, and
+setting $\psi(x)=0$ outside $[0,2R_0]$. Since $|\phi(R_0)|\le R_0$,
+$\psi$ is supported in $[0,2R_0]$, bounded by $R_0$, and Lipschitz with
+constant $\le2$, so its Sobolev norm satisfies
+$\int_\R(1+|t|^2)|\widehat\psi(t)|^2\,\dd t\ll_{R_0}1$. Moreover,
+$|\phi(x)-\psi(x)|\le 2x$ on $(R_0,\infty)$, so
+$\big|\int(\phi-\psi)\,\dd\xi\big|\le 2\eta_0$. By Fourier inversion on
+the compactly supported Lipschitz function $\psi$, Plancherel's theorem,
+and Cauchy--Schwarz (note that $\int\psi\,\dd\xi=\pi^{-1}\re\int_0^\infty
+\widehat\psi(t)\overline{\widehat\xi(t)}\,\dd t$ since $\psi,\xi$ are
+real and $\widehat\xi(0)=\xi(\R)=0$),
+\[
+ \left|\int_\R\psi\,\dd\xi\right|
+ \le\frac1\pi\left(\int_0^\infty t|\widehat\psi(t)|^2\,\dd t\right)^{1/2}
+ \left(\int_0^\infty |\widehat\xi(t)|^2\,\frac{\dd t}{t}\right)^{1/2}
+ \ll_{R_0}\sqrt{-I(\xi)}.
+\]
+Taking the supremum over $\phi$ and applying Kantorovich--Rubinstein
+duality proves \eqref{eq:w1-halfline} (for a general compact interval $J\subset\R$, translate $J$ into $[0,R_0]$ before applying \eqref{eq:w1-halfline} with $\eta_0=0$).
+\end{proof}
+
+
+\section{Master circle inequality, duality and regularization}\label{sec:master}
+
+We now establish the universal circle-averaging inequality that converts
+regularized dual tests into energy-mass-degree budgets across all three
+settings. For any finite index set $S$ in our separated system
+$(Z_i,\ell_i)$ and radii $r_i\in(0,1)$, write
+\[
+ H_i^{r_i}(x;H)=\ell_i+\sum_{z\in Z_i}\log\max(r_i,|x-z|)+H d_i,
+\]
+and set $H_i^{r_i}(x)=H_i^{r_i}(x;0)$. Notice that $H_i^{r_i}(x;H)\ge H_i(x;H)$
+pointwise, so $\int H_i^{r_i}(\cdot;H)\,\dd\mu\ge0$ for every
+$H$-admissible measure $\mu$.
+
+\begin{prop}[Master circle-regularization inequality]\label{prop:master}
+Let $(Z_i,\ell_i)$ satisfy \eqref{eq:sep1}--\eqref{eq:sep2}, let $H\ge0$,
+and let $\mu$ be an $H$-admissible probability measure on $\R$ with finite
+logarithmic energy and $\int\log(1+x^2)\,\dd\mu<\infty$. Set
+$E(\mu,H)=I(\mu)+2H$. For any finite collection of indices $i\in S$,
+weights $w_i>0$, and radii $r_i\in(0,1)$, let $\omega_{z,r}$ denote
+normalized arclength on $\{|w-z|=r\}\subset\C$ and set
+\[
+ \sigma=\sum_{i\in S}w_i\sum_{z\in Z_i}\omega_{z,r_i},\qquad
+ M=\sum_{i\in S}w_i d_i,\qquad B=\sum_{i\in S}w_i\ell_i.
+\]
+Then $\sigma$ is a compactly supported finite measure of total mass $M$
+and finite logarithmic energy satisfying
+\begin{equation}\label{eq:circle-self}
+ I(\sigma)+2MB\ge-\sum_{i\in S}w_i^2 d_i\log(1/r_i),
+\end{equation}
+and consequently
+\begin{equation}\label{eq:master}
+ 0\le -I(M\mu-\sigma)\le
+ 2M\sum_{i\in S}w_i\int_\R H_i^{r_i}(x;H)\,\dd\mu(x)
+ +\sum_{i\in S}w_i^2 d_i\log(1/r_i)-M^2 E(\mu,H).
+\end{equation}
+\end{prop}
+\begin{proof}
+Since $U_{\omega_{z,r}}(\zeta)=\log\max(r,|\zeta-z|)$ for every $\zeta\in\C$,
+a single circle has self energy $I(\omega_{z,r})=\log r$, while two
+circles satisfy $I(\omega_{z,r},\omega_{w,r'})=\int\log\max(r,|\zeta-z|)\,\dd\omega_{w,r'}(\zeta)\ge\log|z-w|$
+for $z\ne w$ by applying the circle mean property twice, without requiring
+disjointness of the circles. Expanding $I(\sigma)$ over pairs $(i,j)\in S\times S$:
+for $i\ne j$, the ordered block contributes at least
+$w_i w_j\sum_{z\in Z_i,w\in Z_j}\log|z-w|\ge -w_i w_j(d_j\ell_i+d_i\ell_j)$
+by \eqref{eq:sep1}; for $i=j$, the off-diagonal terms contribute at least
+$-2w_i^2 d_i\ell_i$ by \eqref{eq:sep2}, while the $d_i$ equal-center terms
+contribute $w_i^2 d_i\log r_i$. Summing over $i,j\in S$ and noting that
+$2MB=\sum_{i,j\in S}w_i w_j(d_j\ell_i+d_i\ell_j)$ proves \eqref{eq:circle-self}.
+
+Since $M\mu$ and $\sigma$ have equal mass $M$, finite energies, and finite
+logarithmic moments, Lemma~\ref{lem:spherical}(2) gives $0\le -I(M\mu-\sigma)$.
+Expanding $-I(M\mu-\sigma)=2M I(\mu,\sigma)-M^2 I(\mu)-I(\sigma)$ and
+substituting \eqref{eq:circle-self} gives
+\[
+ 0\le -I(M\mu-\sigma)\le 2M\big(I(\mu,\sigma)+B\big)
+ +\sum_{i\in S}w_i^2 d_i\log(1/r_i)-M^2 I(\mu).
+\]
+By Fubini's theorem (valid since $\sigma$ is compactly supported and
+$U_\sigma$ is continuous of logarithmic growth, while $\log(1+x^2)\in L^1(\mu)$),
+\begin{align*}
+ I(\mu,\sigma)+B
+ &=\sum_{i\in S}w_i\int_\R\left(\ell_i+\sum_{z\in Z_i}\log\max(r_i,|x-z|)\right)\,\dd\mu(x)\\
+ &=\sum_{i\in S}w_i\int_\R H_i^{r_i}(x;H)\,\dd\mu(x)-HM.
+\end{align*}
+Multiplying by $2M$ cancels $-2H M^2$ against $-M^2 I(\mu)$ to leave
+$-M^2(I(\mu)+2H)=-M^2 E(\mu,H)$, yielding \eqref{eq:master}.
+\end{proof}
+
+We now instantiate Proposition~\ref{prop:master} in each of our three
+settings by supplying the dual inequalities and regularized upper bounds
+for $\int H_i^{r_i}(\cdot;H)\,\dd\mu$.
+
+\subsection{Interval Cauchy smoothing and finite duality ($H=0$, $|J|>4$)}\label{subsec:interval-duality}
+Let $J=[a,b]$ have length $b-a>4$, let $(Z_i,\ell_i)$ satisfy
+\eqref{eq:sep1}--\eqref{eq:sep2}, and let $F$ be continuous (later real
+analytic) on a neighborhood of $J$. Put $\lambda_0=\min_{\PP(J)}\int F\,\dd\mu$
+and $\lambda=\min_{\KK(J)}\int F\,\dd\mu$. Since $U_{\omega_J}(z)=c_J+g_J(z)$
+is everywhere positive on $J$ (equal to $c_J=\log((b-a)/4)>0$) and
+satisfies $U_{\omega_J}(z)=\log|z|+o(1)$ as $|z|\to\infty$, there is a
+constant $c_*=c_*(J)>0$ such that
+\begin{equation}\label{eq:omegaJ-lower}
+ U_{\omega_J}(z)\ge c_*(1+\log^+|z|)\qquad(z\in\C).
+\end{equation}
+In particular, $\int H_i\,\dd\omega_J\ge c_*(d_i+h_i)$ for every $i$.
+
+\begin{lem}[Local rational-chart smoothing]\label{lem:chart-smooth}
+Assume $F\in C^2$ on a neighborhood of $J=[a,b]$, where $b-a>4$. For
+each $x\in J$, choose an ordering $(A,B)\in\{(a,b),(b,a)\}$ so that $A$
+is a closer endpoint to $x$, write $x=\phi(s)$ with $0\le s\le 1$ and
+$\phi(u)=(A+B u^2)/(1+u^2)$, and for $0<y\le 1$ let $\nu_{x,y}$ be the
+law of $\phi(s+t)$ where $t$ has Cauchy density $p_y(t)=\frac{y}{\pi(t^2+y^2)}$.
+Then uniformly for all $x\in J$, $z\in\C$, and $0<r\le 1/2$, taking
+$y=\sqrt{2r}\le 1$,
+\begin{equation}\label{eq:chart-smooth}
+ U_{\nu_{x,y}}(z)\ge\log\max(r,|x-z|)-2\sqrt{2r},\qquad
+ \int_J F\,\dd\nu_{x,y}=F(x)+O_{J,F}(\sqrt{r}).
+\end{equation}
+\end{lem}
+\begin{proof}
+For any $\zeta=u+iv\in\C$, substituting $t=y\tan(\theta/2)$ transforms
+$s+t-\zeta$ into $((s-\zeta-iy)e^{i\theta}+(s-\zeta+iy))/(1+e^{i\theta})$,
+so Jensen's circle mean formula gives
+\begin{equation}\label{eq:cauchy-linear}
+ \int_\R \log|s+t-\zeta|\,p_y(t)\,\dd t
+ =\tfrac12\log\big((s-u)^2+(|v|+y)^2\big)\ge\log\max(y,|s-\zeta|).
+\end{equation}
+For $z\ne B$, factor $\phi(u)-z=(B-z)(u-r_+)(u+r_+)/(1+u^2)$ where
+$r_+^2=(z-A)/(B-z)$. Since $|s^2-r_+^2|=(1+s^2)|x-z|/|B-z|$, applying
+\eqref{eq:cauchy-linear} to both linear factors in the numerator yields
+an average of at least $\log\max(y^2|B-z|,(1+s^2)|x-z|)$. This bound
+remains true for $z=B$ since $\phi(u)-B=(A-B)/(1+u^2)$ has constant
+numerator and $(1+s^2)|x-B|=|A-B|$. For the denominator $1+(s+t)^2=|s+t-i|\,|s+t+i|$,
+applying \eqref{eq:cauchy-linear} with $\zeta=\pm i$ gives
+$\log(s^2+(1+y)^2)\le\log(1+s^2)+2y$, because $(s^2+(1+y)^2)/(1+s^2)\le(1+y)^2\le e^{2y}$.
+If $|x-z|<y^2/2=r\le 1/2$, then $|B-x|\ge(b-a)/2>2$, so $|B-z|>3/2>1$.
+Using $1\le 1+s^2\le 2$ and $y=\sqrt{2r}$ proves the first bound in
+\eqref{eq:chart-smooth}.
+
+For the field integral, on $|t|\le 1$ Taylor's formula for $F\circ\phi$
+around $s$ cancels the odd linear term by symmetry of $p_y$ and yields
+a quadratic remainder bounded by $O_{J,F}(y)$ since
+$\int_{|t|\le1}t^2 p_y(t)\,\dd t\le 2y/\pi$. On $|t|>1$, boundedness of
+$F\circ\phi$ and $\int_{|t|>1}p_y(t)\,\dd t\le 2y/\pi$ again contribute
+$O_{J,F}(y)$, giving the second estimate in \eqref{eq:chart-smooth}.
+\end{proof}
+
+\begin{prop}[Linear rate when $\lambda_0<\lambda$]\label{prop:linear-rate}
+Suppose $F\in C^2$ near $J$ and $\lambda_0<\lambda$. There exists a
+constant $C_{J,F,\mathcal S}<\infty$ (depending on $J$, $F$, and the
+separated system $\mathcal S$) such that every $\mu\in\KK(J)$ with
+$\int F\,\dd\mu\le\lambda+\delta$ ($\delta\ge0$) satisfies
+$I(\mu)\le C_{J,F,\mathcal S}\,\delta$. Consequently, if uniqueness and
+zero energy hold for the minimizer $\mu_F\in\KK(J)$, then
+$I(\mu)\ll_{J,F,\mathcal S}\delta$ and
+$W_1(\mu,\mu_F)\ll_{J,F,\mathcal S}\sqrt{\delta}$.
+\end{prop}
+\begin{proof}
+Choose $\mu_0\in\PP(J)$ with $\int F\,\dd\mu_0=\lambda_0$. For small
+$r\in(0,1/2)$, set $\widetilde\nu=\int_J \nu_{x,\sqrt{2r}}\,\dd\mu_0(x)\in\PP_{\mathrm{prob}}(J)$.
+By Lemma~\ref{lem:chart-smooth}, $\widetilde\nu$ has finite energy,
+$\int F\,\dd\widetilde\nu=\lambda_0+O(r^{1/2})$, and for each $i$,
+$\int H_i\,\dd\widetilde\nu\ge -2\sqrt{2r}\,d_i$ by Fubini (integrating
+against $d_i$ roots). Setting
+\[
+ \theta=\frac{2\sqrt{2r}}{c_*+2\sqrt{2r}},\qquad
+ \nu=(1-\theta)\widetilde\nu+\theta\,\omega_J
+\]
+(where $c_*$ is from \eqref{eq:omegaJ-lower} so $\int H_i\,\dd\omega_J\ge c_* d_i$)
+gives $\nu\in\PP(J)$ with finite energy and $\int F\,\dd\nu<\lambda-\gamma$
+for some $\gamma>0$ once $r>0$ is sufficiently small. For any
+$\mu\in\KK(J)$ with $E=I(\mu)>0$ and $\int F\,\dd\mu\le\lambda+\delta$,
+setting $t=E/(E+1+|I(\nu)|)\in(0,1)$ and using $-I(\mu-\nu)\ge0$ from
+Lemma~\ref{lem:spherical}(2) gives
+\begin{align*}
+ I((1-t)\mu+t\nu)
+ &=(1-t)I(\mu)+t I(\nu)-t(1-t)I(\mu-\nu)\\
+ &\ge(1-t)E+t I(\nu)=t(1+|I(\nu)|+I(\nu))\ge0.
+\end{align*}
+Hence $(1-t)\mu+t\nu\in\KK(J)$, so its mean is at least $\lambda$:
+\[
+ \lambda\le(1-t)(\lambda+\delta)+t(\lambda-\gamma),
+\]
+whence $t\gamma\le(1-t)\delta\le\delta$ and therefore
+$E\le(E+1+|I(\nu)|)\delta/\gamma\le C_{J,F,\mathcal S}\delta$, since
+$E=I(\mu)\le\log((b-a)/4)$ on $J$.
+When $\mu_F$ is unique with $I(\mu_F)=0$, applying the bound to the
+midpoint $(\mu+\mu_F)/2\in\KK(J)$ gives
+$-I(\mu-\mu_F)=4I((\mu+\mu_F)/2)-2I(\mu)-2I(\mu_F)\le 4C_{J,F,\mathcal S}\delta$,
+and Lemma~\ref{lem:wasserstein} gives $W_1(\mu,\mu_F)\ll_{J,F,\mathcal S}\sqrt{\delta}$.
+\end{proof}
+
+\begin{prop}[Finite duality on $J$ when $\lambda_0=\lambda$]\label{prop:interval-dual}
+Suppose $F\in C^2$ near $J$ and $\lambda_0=\lambda$. There exist finite
+nonnegative combinations $b_n+\sum_{i\in F_n}a_{n,i}H_i(x)\le F(x)$ ($x\in J$)
+with $a_{n,i}>0$ and $b_n\uparrow\lambda$, and a constant $C_0=C_0(J,F)<\infty$
+such that
+\begin{equation}\label{eq:interval-budget}
+ \sum_{i\in F_n}a_{n,i}(d_i+h_i)\le C_0.
+\end{equation}
+Moreover, for every $\mu\in\KK(J)$, $0<r\le 1/2$, and any sublist $S\subset F_n$,
+\begin{equation}\label{eq:interval-reg-bound}
+ 0\le\sum_{i\in S}a_{n,i}\int_J H_i^r(x)\,\dd\mu(x)
+ \le\int_J F\,\dd\mu-b_n+C_1\sqrt{r},
+\end{equation}
+where $C_1=C_1(J,F)<\infty$ is independent of $n$, $S$, $\mu$, and $r$.
+\end{prop}
+\begin{proof}
+For each $r<\lambda_0=\lambda$, weak compactness of $\PP_{\mathrm{prob}}(J)$
+gives a finite set of indices $\mathcal I_r$ such that no probability on
+$J$ satisfies $\int H_i\,\dd\nu\ge0$ ($i\in\mathcal I_r$) and
+$\int F\,\dd\nu\le r$. Truncating $H_i$ to $H_{i,N}=\max(H_i,-N)$
+preserves infeasibility for some finite $N$ by nested compactness of the
+sublevel sets. In $\R^{|\mathcal I_r|+1}$, the compact convex set $\mathcal M$ of vectors
+$\big((\int H_{i,N}\,\dd\nu)_{i\in\mathcal I_r},\int F\,\dd\nu\big)$
+over $\nu\in\PP_{\mathrm{prob}}(J)$ is disjoint from the closed convex
+cone $\mathcal C=[0,\infty)^{|\mathcal I_r|}\times(-\infty,r]$.
+By Hahn--Banach separation, there exist $(c_i)_{i\in\mathcal I_r}$ and
+$c_0$ not all zero such that $\sum c_i u_i - c_0 t > \sum c_i u'_i - c_0 t'$
+for all $(u,t)\in\mathcal C$ and $(u',t')\in\mathcal M$. Since $u_i$ may
+tend to $+\infty$ and $t$ to $-\infty$ inside $\mathcal C$, we must have
+$c_i\ge0$ and $c_0\ge0$. Evaluating at $(0,r)\in\mathcal C$ gives
+$-c_0 r > \sum c_i\int H_{i,N}\,\dd\nu - c_0\int F\,\dd\nu$ for every
+$\nu\in\PP_{\mathrm{prob}}(J)$. Testing at $\nu=\omega_J$ (where
+$\int H_{i,N}\,\dd\omega_J\ge\int H_i\,\dd\omega_J\ge c_* d_i>0$) forces
+$c_0>0$. Dividing by $c_0$, setting $a_i=c_i/c_0\ge0$, testing on Dirac
+masses $\nu=\delta_x$ ($x\in J$), and using $H_i\le H_{i,N}$ gives
+$r+\sum a_i H_i(x)\le F(x)$ on $J$. Choosing $r=b_n\uparrow\lambda$
+supplies the desired sequence.
+
+Integrating against $\omega_J$ and using \eqref{eq:omegaJ-lower} yields
+\eqref{eq:interval-budget}, since $b_n$ is bounded below. Finally,
+applying Lemma~\ref{lem:chart-smooth} with $y=\sqrt{2r}$ to the dual
+inequality yields $b_n+\sum_{i\in F_n}a_{n,i}(H_i^r(x)-2\sqrt{2r}\,d_i)\le F(x)+O_{J,F}(\sqrt{r})$
+for all $x\in J$. Since $\sum a_{n,i}d_i\le C_0$, integrating against
+$\mu\in\KK(J)$ and discarding the nonnegative integrals $\int H_i^r\,\dd\mu\ge\int H_i\,\dd\mu\ge0$
+for $i\notin S$ gives \eqref{eq:interval-reg-bound}.
+\end{proof}
+
+\subsection{The half-line Poisson estimate for $F(x)=x$ ($H=0$)}\label{subsec:trace-duality}
+Now consider $[0,\infty)$ with $H=0$, $F(x)=x$, and the complete family
+of primitive irreducible integer polynomials $P\in\Z[X]$ of positive
+degree $d_P$ and positive leading coefficient $A_P$. By
+\cite[Theorem~5.11 and Example~5.9]{Smith}, there exists a compactly
+supported arithmetic minimizer on $[0,\infty)$ of mean $\lambda$ together
+with a sequence of finite dual inequalities
+\begin{equation}\label{eq:smith-dual}
+ F_n(x):=\lambda_n+\sum_{P\in F_n}a_{n,P}\log|P(x)|\le x\quad(x>0),
+ \qquad a_{n,P}>0,\qquad \lambda_n\longrightarrow\lambda.
+\end{equation}
+Each polynomial is normalized primitive irreducible with $Z_P$ its
+distinct roots in $\C$ and $\ell_P=\log A_P$. Put $L(z)=\log^+|z|$ and
+$M(P)=A_P\prod_{P(\alpha)=0}\max(1,|\alpha|)$, so $\log M(P)=\ell_P+\sum_\alpha L(\alpha)$.
+Let $\omega_{[0,8]}$ denote the arcsine probability on $[0,8]$; since
+its potential is $\log 2$ on $[0,8]$ and $L(z)+o(1)$ at infinity, there
+exists an absolute $c_0>0$ with $U_{\omega_{[0,8]}}(z)\ge c_0(1+L(z))$
+everywhere on $\C$. Integrating \eqref{eq:smith-dual} against $\omega_{[0,8]}$
+gives an absolute constant $C_0<\infty$ with
+\begin{equation}\label{eq:trace-budget}
+ \sum_{P\in F_n}a_{n,P}(d_P+\log M(P))\le C_0.
+\end{equation}
+Using $|x-\alpha|\le(1+x)\max(1,|\alpha|)$, \eqref{eq:trace-budget}
+implies $F_n(x)\le C'_0(1+\log(1+x))$ for all $x\ge0$. Since
+$\lambda_n\to\lambda$, \eqref{eq:smith-dual} also extends to $x=0$ by
+one-sided limits, and for all sufficiently large $x$ (say $x\ge R_*$)
+one has $x-F_n(x)\ge x/2$.
+
+\begin{lem}[Global Poisson regularization on {$[0,\infty)$}]\label{lem:poisson-halfline}
+There is an absolute constant $C_2<\infty$ such that for every $n$
+(with $\lambda_n$ bounded), every $x\ge0$, and every $0<r\le 1$,
+\begin{equation}\label{eq:poisson-halfline}
+ \lambda_n+\sum_{P\in F_n}a_{n,P}\left(\log A_P+
+ \sum_{P(\alpha)=0}\log\max(r,|x-\alpha|)\right)\le x+C_2\sqrt{r}.
+\end{equation}
+Consequently, for every arithmetic probability measure $\mu$ on
+$[0,\infty)$ with $\int x\,\dd\mu=\lambda_n+\epsilon<\infty$ and every
+sublist $S\subset F_n$,
+\begin{equation}\label{eq:trace-reg-bound}
+ 0\le\sum_{P\in S}a_{n,P}\int_{[0,\infty)}H_P^r(x)\,\dd\mu(x)
+ \le\epsilon+C_2\sqrt{r}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Set $y=\sqrt{r}\in(0,1]$ and $s=\sqrt{x}\ge0$, and let $p_y(t)=y/(\pi(t^2+y^2))$.
+For each root $\alpha$ of $P$, choose $\pm\gamma\in\C$ with $\gamma^2=\alpha$
+(counting $0$ twice). Applying \eqref{eq:cauchy-linear} to $\log|s+t-\gamma|$
+and $\log|s+t+\gamma|$ and adding gives
+\[
+ \int_\R \log|(s+t)^2-\alpha|\,p_y(t)\,\dd t
+ \ge\log\max(y,|s-\gamma|)+\log\max(y,|s+\gamma|)
+ \ge\log\max(r,|x-\alpha|),
+\]
+because $|(s-\gamma)(s+\gamma)|=|x-\alpha|$ and $\max(y,u)\max(y,v)\ge\max(y^2,uv)$
+for $u,v\ge0$. On the other hand, averaging $F_n((s+t)^2)-x$ against
+$p_y(t)\,\dd t$: on $|t|\le 1$, \eqref{eq:smith-dual} gives
+$F_n((s+t)^2)-x\le 2st+t^2$, where the odd term $2st$ integrates to $0$
+by symmetry and $\int_{|t|\le 1}t^2 p_y(t)\,\dd t\le 2y/\pi$. On $|t|>1$,
+using $F_n(u)\le C'_0(1+\log(1+u))$ and $(s+t)^2\le 2x+2t^2$ yields
+\[
+ F_n((s+t)^2)-x\le C'_0\big(1+\log(1+2x+2t^2)\big)-x
+ \le C''_0\big(1+\log(1+|t|)\big),
+\]
+since $\sup_{x\ge0}(C'_0\log(1+2x)-x)<\infty$. Integrating against
+$p_y(t)\,\dd t$ over $|t|>1$ gives $O(y)$. Combining both ranges proves
+\eqref{eq:poisson-halfline} with an absolute constant $C_2$ (notice that
+$\log\max(r,|x-\alpha|)$ stays finite at roots, so \eqref{eq:poisson-halfline}
+holds at all $x\ge0$). Since $\sum_{P\in F_n}a_{n,P}\int H_P(x)\,\dd\mu(x)\ge0$
+by arithmeticity and $\int(x-F_n(x))\,\dd\mu(x)\le\epsilon$, integrating
+\eqref{eq:poisson-halfline} against $\mu$ gives \eqref{eq:trace-reg-bound}.
+\end{proof}
+
+\subsection{Duality and subharmonic regularization below capacity one ($H>0$)}\label{subsec:cheb-duality}
+Let $K\subset\R$ be compact of logarithmic capacity $0<c<1$ whose Green
+function $g_K$ with pole at infinity extends continuously by zero on $K$
+and satisfies $g_K(z)\le C\dist(z,K)^\alpha$ near $K$ for some $\alpha\in(0,1]$.
+Let $F$ be the restriction of an entire function real on $\R$, and write
+$h(\mu)=\sup_{\deg P\ge1}(-\int\log|P|\,\dd\mu)/\deg P$ and
+$D(F)=\sup_{\deg P\ge1}(-\log\norm{e^{-\deg P\cdot F}P}_K)/\deg P$.
+
+\begin{prop}[Weighted Chebyshev duality and capacity-$<1$ regularization]\label{prop:cheb-dual}
+For every continuous real field $F$ on $K$,
+\begin{equation}\label{eq:cheb-duality}
+ D(F)=\min_{\mu\in\PP_{\mathrm{prob}}(K)}\left(h(\mu)+\int_K F\,\dd\mu\right).
+\end{equation}
+Moreover, when $F$ is the restriction of an entire function real on $\R$,
+any $\mu\in\PP_{\mathrm{prob}}(K)$ with $h(\mu)+\int_K F\,\dd\mu\le D(F)+\delta$
+($0\le\delta\le 1$) has $H:=h(\mu)$ bounded uniformly in terms of $K,F$,
+and for every $b\in[D(F)-\delta,D(F))$ there exists a finite list of
+distinct primitive irreducibles $P_i\in\Z[X]$ with positive leading
+coefficients $A_i$, degrees $d_i$, weights $a_i>0$ satisfying
+$\sum_i a_i d_i=1$, and uniform constants $C_0,C_1>0$ and $0<r_0\le e^{-1}$ depending
+only on $K,F$ such that
+\begin{equation}\label{eq:cheb-budget}
+ \sum_i a_i\big(\log A_i+\sum_{P_i(w)=0}\log^+|w|\big)\le C_0,
+\end{equation}
+and for all $0<r\le r_0$ and all sublists $S$,
+\begin{equation}\label{eq:cheb-reg-bound}
+ 0\le\sum_{i\in S}a_i\int_K H_i^r(x;H)\,\dd\mu(x)\le 2\delta+C_1 r^\alpha.
+\end{equation}
+\end{prop}
+\begin{proof}
+For any $\mu\in\PP_{\mathrm{prob}}(K)$ with $h(\mu)<\infty$ and any
+$P\in\Z[X]$ of degree $d\ge1$, integrating $d^{-1}\log|P(x)|\le\log\norm{e^{-dF}P}_K^{1/d}+F(x)$
+gives $-\log\norm{e^{-dF}P}_K/d\le h(\mu)+\int F\,\dd\mu$, proving the
+upper bound $D(F)\le\inf_\mu(h(\mu)+\int F\,\dd\mu)$. (The equilibrium
+measure $\omega_K$ has $U_{\omega_K}=\log c+g_K\ge\log c$ on $K$, so
+$h(\omega_K)\le-\log c<\infty$ and $D(F)<\infty$.) For the reverse
+inequality, set $W=D(F)-F$. By definition of $D(F)$, for every nonzero
+$P\in\Z[X]$ (including nonzero integer constants), there exists $x\in K$
+such that $e^{d_P W(x)}|P(x)|\ge 1$. For any finite collection $\mathcal F$
+of nonzero integer polynomials and integer cutoff $N\ge1$, define
+$f_{P,N}(x)=\log\max(e^{-N}, e^{d_P W(x)}|P(x)|)\in C(K,\R)$. Every
+nonnegative integer linear combination $\sum_{P\in\mathcal F} m_P f_{P,N}$
+is nonnegative at some $x\in K$ by applying the sup-norm property to
+$\prod P^{m_P}$. By homogeneity and uniform approximation on $K$, the same
+holds for all nonnegative real combinations, so in $\R^{\mathcal F}$ the
+compact convex set $\{(\int f_{P,N}\,\dd\nu)_{P\in\mathcal F}:\nu\in\PP_{\mathrm{prob}}(K)\}$
+meets $[0,\infty)^{\mathcal F}$ by Hahn--Banach separation. Since the
+admissible subsets are closed and nested as $\mathcal F$ and $N$ increase,
+compactness of $\PP_{\mathrm{prob}}(K)$ produces a single probability
+measure $\mu$ satisfying $\int f_{P,N}\,\dd\mu\ge0$ for all $P,N$. Subtracting
+a uniform upper bound for $d_P W+\log|P|$ on $K$ and letting $N\to\infty$
+by monotone convergence yields $\mu(P=0)=0$, $\log|P|\in L^1(\mu)$, and
+$\int\log|P|\,\dd\mu+d_P\int W\,\dd\mu\ge0$ for all $P$, i.e.\
+$h(\mu)+\int F\,\dd\mu\le D(F)$.
+
+Now suppose $F$ is entire real on $\R$, $h(\mu)+\int_K F\,\dd\mu\le D(F)+\delta$
+($0\le\delta\le 1$), and $H=h(\mu)$. Since $h(\mu)\le D(F)+1+\norm{F}_K$,
+$H$ is uniformly bounded above, while applying
+Proposition~\ref{prop:det-energy} with $H_+:=\max(0,h(\mu))$ and
+$I(\mu)\le\log c<0$ gives $2H_+\ge -I(\mu)\ge -\log c>0$, forcing
+$H_+=H\ge -\tfrac12\log c>0$. Choose any
+$b\in[D(F)-\delta,D(F))$ and a certificate $Q\in\Z[X]$ of degree $n\ge1$
+with $n^{-1}\log|Q(x)|\le F(x)-b$ on $K$. Removing its integer content
+and factoring into distinct primitive irreducibles $P_i$ with positive
+leading coefficients $A_i$ and multiplicities $n a_i$ gives $\sum_i a_i d_i=1$
+and $V_Q(x):=\sum_i a_i L_i(x)\le F(x)-b$ on $K$, where
+$L_i(z)=\log A_i+\sum_{P_i(w)=0}\log|z-w|$. Integrating against $\omega_K$
+and using $U_{\omega_K}(w)=\log c+g_K(w)\ge \log^+ |w|-O_K(1)$ proves
+\eqref{eq:cheb-budget}.
+
+Fix a large radius $R$ surrounding $K$ so that $g_K\ge\eta_K>0$ on $\{|z|=R\}$
+and $\dist(K,\{|z|=R\})\ge 2$. By \eqref{eq:cheb-budget}, $V_Q$ is bounded
+above on $\{|z|=R\}$ independently of $Q$, and since $\re F$ is bounded on
+$\{|z|\le R\}$, the subharmonic function $u(z):=V_Q(z)-\re F(z)+b$
+satisfies $u\le C'$ on $\{|z|=R\}$ for a constant $C'$ depending only
+on $K,F$, while $u\le 0$ on $K$. On the bounded open domain
+$\Omega_R:=\{|z|<R\}\setminus K$, $g_K$ is positive harmonic and extends
+continuously by zero to $K$. Comparing $u$ with $(C'/\eta_K)g_K$ on
+$\partial\Omega_R=K\cup\{|z|=R\}$ and applying the maximum principle
+for subharmonic functions gives $u(z)\le C'' g_K(z)$ on $\{|z|<R\}$
+(where $C''=C'/\eta_K$).
+For $0<r\le r_0$ (with $r_0\in(0,e^{-1}]$ small enough that the $r_0$-neighborhood
+of $K$ lies inside $\{|z|<R\}$ and satisfies $g_K(z)\le C\dist(z,K)^\alpha$),
+averaging $V_Q(\zeta)\le\re F(\zeta)-b+C'' g_K(\zeta)$ over the circle
+$|\zeta-x|=r$ around any $x\in K$ uses the harmonic mean for $\re F$,
+$\log\max(r,|x-w|)$ for each factor in $V_Q$, and $\max_{|\zeta-x|=r} g_K(\zeta)\le C r^\alpha$,
+yielding
+\[
+ \sum_i a_i H_i^r(x;H)=\sum_i a_i L_i^r(x)+H\le F(x)-b+H+C_1 r^\alpha\qquad(x\in K).
+\]
+Integrating against $\mu$ and using $H+\int_K F\,\dd\mu-b\le 2\delta$
+and $\int_K H_i^r(\cdot;H)\,\dd\mu\ge\int_K H_i(\cdot;H)\,\dd\mu\ge0$ proves
+\eqref{eq:cheb-reg-bound}.
+\end{proof}
+
+
+\section{A unified multiscale rigidity principle}\label{sec:engine}
+
+Before applying the master circle inequality across the three regimes,
+we extract a clean submeasure $\tau\le 2\mu$ with uniformly bounded
+negative logarithmic potential, and then prove the common dyadic
+multiscale rigidity theorem.
+
+\begin{lem}[Extraction of a potential-bounded submeasure]\label{lem:good-tau}
+Let $\mu$ be a Borel probability measure on $\R$ and let $I_0\subset\R$
+be a compact interval such that $\mu(I_0)\ge 3/4$ and
+$\iint_{I_0\times I_0}\log^-|x-y|\,\dd\mu(x)\,\dd\mu(y)\le\Lambda<\infty$.
+Then there exist a compact subset $K'\subset I_0$ with $\mu(K')\ge 1/2$
+and a probability measure $\tau=\mu|_{K'}/\mu(K')\le 2\mu$ supported on
+$K'$ such that
+\begin{equation}\label{eq:tau-potential}
+ \sup_{z\in\C}\int_{I_0}\log^-|z-w|\,\dd\tau(w)\le L:=8\Lambda+2+\log 2.
+\end{equation}
+\end{lem}
+\begin{proof}
+Define $K'=\big\{x\in I_0:\int_{I_0}\log^-|x-w|\,\dd\mu(w)\le 4\Lambda+1\big\}$.
+Since $x\mapsto\int_{I_0}\min(N,\log^-|x-w|)\,\dd\mu(w)$ is continuous and
+increases pointwise to $\int_{I_0}\log^-|x-w|\,\dd\mu(w)$ as $N\to\infty$,
+the potential integral is lower semicontinuous and hence $K'$ is compact.
+By Markov's inequality,
+\[
+ \mu(I_0\setminus K')\le\frac{\Lambda}{4\Lambda+1}<\frac14,
+\]
+so $\mu(K')\ge 3/4-1/4=1/2$, and $\tau:=\mu|_{K'}/\mu(K')\le 2\mu$. For
+any $z\in\C$, choose a nearest point $x\in K'$ to $z$. Then
+$|x-w|\le |x-z|+|z-w|\le 2|z-w|$ for every $w\in K'$, whence
+$\log^-|z-w|\le \log 2+\log^-|x-w|$. Integrating over $w\in K'$ against
+$\tau$ gives $\int\log^-|z-w|\,\dd\tau(w)\le\log 2+2(4\Lambda+1)=L$.
+\end{proof}
+
+\begin{thm}[Unified multiscale rigidity engine]\label{thm:engine}
+Let $(Z_i,\ell_i)$ satisfy \eqref{eq:sep1}--\eqref{eq:sep2}, let $H\ge0$,
+and let $\mu$ be an $H$-admissible probability measure on a Borel set
+$X\subset\R$ with $\int_X\log(1+x^2)\,\dd\mu(x)<\infty$ and
+$E:=I(\mu)+2H\in[0,\infty)$. Suppose $I_0\subset\R$ is a compact interval
+(not necessarily contained in $X$), $\tau\le 2\mu$ is a probability
+measure supported on $I_0$ satisfying
+$\sup_{z\in\C}\int_{I_0}\log^-|z-w|\,\dd\tau(w)\le L$, and $F$ is a real
+function defined on an open neighborhood of $X\cup I_0$ that is
+$\mu$-integrable on $X$ and $C^1$ on an open neighborhood of $I_0$. Assume there exist constants
+$C_0,C_1,C_2>0$, $\beta\in(0,1]$, $r_0\in(0,e^{-1}]$, $c_0>0$, and a
+parameter $T\ge 2$ together with a finite dual certificate
+\[
+ \sum_{i\in F_*}a_i H_i(x;H)\le F(x)-b+H\qquad(x\in X),
+\]
+where $a_i>0$, $\sum_{i\in F_*}a_i d_i\le C_0$, and
+$\epsilon:=H+\int_X F\,\dd\mu-b\le\widetilde\delta\le e^{-4T^2}$,
+satisfying the following two conditions:
+\begin{enumerate}
+\item[(R1)] For every $r\in(0,r_0]$ and every subset $S\subset F_*$
+(including singletons $S=\{i\}$),
+\[
+ 0\le\sum_{i\in S}a_i\int_X H_i^r(x;H)\,\dd\mu(x)\le\widetilde\delta+C_1 r^\beta.
+\]
+\item[(R2)] For every $s\in[T,T^2]$ (or, more generally, every $s\in[T,T^2]$ for which the deleted mass $M_s:=\sum_{i\in F_*\setminus A_s}a_i d_i$ satisfies $M_s\le\tfrac12$), putting $t_i=\log^+(1/a_i)$,
+$A_s=\{i\in F_*:t_i\le s\}$, $D_s=\sum_{i\in A_s}d_i$,
+$f_s(x)=F(x)-b+H-\sum_{i\in A_s}a_i H_i(x;H)$, and $g_s=f_s'$ away
+from the real elements of $\bigcup_{i\in A_s}Z_i$, one has
+\begin{equation}\label{eq:R2-cond}
+ \int_{I_0}\log^-|g_s(x)|\,\dd\tau(x)\le C_2(D_s+1),\qquad
+ \#\{x\in I_0:g_s(x)=u\}\le C_2(D_s+1)
+\end{equation}
+for all $|u|\le c_0$ (whenever $e^{-s/4}\le c_0$).
+\end{enumerate}
+Then there exist constants $T_0,K_0>0$ depending only on
+$C_0,C_1,C_2,L,\beta,r_0,c_0$ such that whenever $T\ge T_0$,
+\begin{equation}\label{eq:engine-E}
+ E=I(\mu)+2H\le\frac{K_0}{\log T}.
+\end{equation}
+In particular, if hypotheses \textup{(R1)--(R2)} hold for all sufficiently
+small $\delta>0$ with $\widetilde\delta=2\delta$ and
+$T=\tfrac13\sqrt{\log(1/\delta)}$ (ensuring $2\delta\le e^{-4T^2}$ for
+$\delta$ small), then $E\ll 1/\log\log(1/\delta)$.
+\end{thm}
+\begin{proof}
+If $E<1/\log T$, \eqref{eq:engine-E} holds with any $K_0\ge 1$. Assume
+henceforth that
+\begin{equation}\label{eq:E-large}
+ E\ge\frac{1}{\log T}.
+\end{equation}
+Throughout the proof, implied constants depend only on
+$C_0,C_1,C_2,L,\beta,r_0,c_0$. Notice first that for $a_i>0$ with
+$t_i=\log^+(1/a_i)$ we always have $\min(a_i,1)=e^{-t_i}$, and hence
+$e^{-2t_i}\le a_i^2$ and $1/a_i\le e^{t_i}\le e^{2T^2}a_i$ whenever
+$t_i\le T^2$ (indeed if $a_i\ge 1$ then $1/a_i\le 1\le a_i$, while if
+$a_i<1$ and $t_i\le T^2$ then $1/a_i=e^{t_i}\le e^{2T^2-t_i}=e^{2T^2}a_i$).
+
+\smallskip\noindent\emph{Step 1: Removing small coefficients.}
+Fix $s\in[T,T^2]$, let $\mathcal S_s=F_*\setminus A_s=\{i\in F_*:t_i>s\}$,
+and put $M_s=\sum_{i\in\mathcal S_s}a_i d_i$. Every $i\in\mathcal S_s$
+has $a_i<e^{-s}$, so $\sum_{i\in\mathcal S_s}a_i^2 d_i\le e^{-s}M_s$.
+Apply Proposition~\ref{prop:master} to $S=\mathcal S_s$ with weights
+$w_i=a_i$ and common radius $r_i=r_0 e^{-s/\beta}\in(0,r_0]$. Using
+(R1) with $r=r_0 e^{-s/\beta}$ (so $r^\beta=r_0^\beta e^{-s}\le e^{-s}$)
+and $\log(1/r_i)=\log(1/r_0)+s/\beta\ll 1+s$ yields
+\[
+ M_s^2 E\le 2M_s(\widetilde\delta+C_1 e^{-s})+M_s e^{-s}(\log(1/r_0)+s/\beta).
+\]
+Dividing by $M_s$ (which is trivial if $M_s=0$) and using
+$\widetilde\delta\le e^{-4T^2}\le e^{-s}$ together with \eqref{eq:E-large}
+gives
+\begin{equation}\label{eq:deleted-mass}
+ M_s E\ll (1+s)e^{-s},\qquad
+ M_s\ll (1+s)(\log T)e^{-s}.
+\end{equation}
+
+Let $\Delta(x)=F(x)-b+H-\sum_{i\in F_*}a_i H_i(x;H)\ge0$ and
+$S_s(x)=\sum_{i\in\mathcal S_s}a_i H_i(x;H)$, so that $f_s=\Delta+S_s$.
+By $H$-admissibility, both $\int_X \Delta\,\dd\mu\ge0$ and
+$\int_X S_s\,\dd\mu\ge0$, with sum equal to $\epsilon\le\widetilde\delta$.
+Set $r=r_0 e^{-s/\beta}$ and consider the nonnegative pointwise
+regularization error
+\[
+ D_s^{\mathrm{reg}}(x):=\sum_{i\in\mathcal S_s}a_i\big(H_i^r(x;H)-H_i(x;H)\big)
+ =\sum_{i\in\mathcal S_s}a_i\sum_{z\in Z_i}\log^+\frac{r}{|x-z|}\ge0.
+\]
+By (R1) and $\int H_i(\cdot;H)\,\dd\mu\ge0$, we have
+$\int_X D_s^{\mathrm{reg}}\,\dd\mu\le\widetilde\delta+C_1 e^{-s}\ll e^{-s}$.
+Pointwise, since $\ell_i\ge0$, $H\ge0$, and $\max(r,|x-z|)\ge r$, each
+$H_i^r(x;H)\ge d_i\log r$, whence
+\[
+ S_s(x)+D_s^{\mathrm{reg}}(x)=\sum_{i\in\mathcal S_s}a_i H_i^r(x;H)
+ \ge -M_s\log(1/r).
+\]
+Therefore $(-S_s)_+\le M_s\log(1/r)+D_s^{\mathrm{reg}}$, and since
+$|S_s|=S_s+2(-S_s)_+$, integrating against $\mu$ and using
+\eqref{eq:deleted-mass} gives
+\begin{equation}\label{eq:fs-L1}
+ \int_{I_0}|f_s|\,\dd\tau\le 2\int_X|f_s|\,\dd\mu
+ \le 2\epsilon+4M_s\log(1/r)+4\int_X D_s^{\mathrm{reg}}\,\dd\mu
+ \ll (1+s)^2(\log T)e^{-s}.
+\end{equation}
+
+\smallskip\noindent\emph{Step 2: Bounding the retained degrees.}
+Apply Proposition~\ref{prop:master} simultaneously to $S=A_{T^2}$ with
+radii $r_i=r_0 e^{-2t_i/\beta}\in(0,r_0]$ and weights
+$w_i=\big(\log(1/r_0)+2t_i/\beta\big)^{-1}=\log(1/r_i)^{-1}>0$. By
+(R1) applied to each singleton $\{i\}$,
+\begin{align*}
+ \sum_{i\in A_{T^2}}w_i\int_X H_i^{r_i}(x;H)\,\dd\mu(x)
+ &\le\sum_{i\in A_{T^2}}\frac{w_i}{a_i}\big(\widetilde\delta+C_1 r_0^\beta e^{-2t_i}\big)\\
+ &\le \sum_{i\in A_{T^2}}w_i\big(e^{2T^2-4T^2}+C_1\big)a_i\ll C_0,
+\end{align*}
+since $1/a_i\le e^{2T^2}a_i$, $\widetilde\delta\le e^{-4T^2}$, and
+$w_i\le 1$. Moreover, by choice of $w_i$, the diagonal cost equals
+\[
+ \sum_{i\in A_{T^2}}w_i^2 d_i\log(1/r_i)=\sum_{i\in A_{T^2}}w_i d_i=M.
+\]
+Substituting into \eqref{eq:master} gives $M^2 E\le 2M\cdot O(C_0)+M$ (if
+$A_{T^2}=\varnothing$, then $D_s=0$ for all $s\in[T,T^2]$, which
+contradicts Step~3 below for large $T$). Dividing by $M>0$ yields
+$M E\ll 1$. Since $M=\sum_{i\in A_{T^2}}w_i d_i$ and
+$w_i\gg(1+t_i)^{-1}$, we obtain
+\begin{equation}\label{eq:degree-sum}
+ \sum_{i\in A_{T^2}}\frac{d_i}{1+t_i}\ll\frac1E.
+\end{equation}
+
+\smallskip\noindent\emph{Step 3: Level-set splitting and dyadic summation.}
+Take $T_0\ge 2$ sufficiently large (in terms of $C_0,C_1,C_2,L,\beta,r_0,c_0$)
+that for all $T\ge T_0$ and $s\in[T,T^2]$:
+$M_s\le 1/2$ (by \eqref{eq:deleted-mass}), $e^{-s/4}\le c_0$,
+$\tau(|f_s|>e^{-s/2})\le 1/4$ (by \eqref{eq:fs-L1} and
+Markov's inequality), and $s/4-\log 2\ge s/8$. Fix any $s\in[T,T^2]$.
+If $\tau(|g_s|<e^{-s/4})\ge 1/4$, then the first bound in
+\eqref{eq:R2-cond} yields $(s/4)/4\le C_2(D_s+1)$, so $D_s+1\gg s$.
+Otherwise, the good set
+\[
+ G_s:=\big\{x\in I_0:|f_s(x)|\le e^{-s/2}\ \text{and}\ |g_s(x)|\ge e^{-s/4}\big\}
+\]
+satisfies $\tau(G_s)\ge 1/2$. Notice that $\tau$ is atomless by
+\eqref{eq:tau-potential}. Remove from $I_0$ the endpoints of $I_0$,
+the real poles in $\bigcup_{i\in A_s}Z_i$ (at most $D_s$ points), and
+the points $\{x\in I_0:g_s(x)=\pm e^{-s/4}\}$ (at most $2C_2(D_s+1)$
+points by \eqref{eq:R2-cond}). The removed finite set has $\tau$-measure
+zero and divides $I_0$ into at most $D_s+2C_2(D_s+1)+1\le (2C_2+2)(D_s+1)$
+open subintervals; on each such open subinterval that meets $G_s$,
+the function $g_s$ is continuous, vanishes nowhere, and satisfies
+$|g_s(x)|>e^{-s/4}$ (since any connected component meeting no solution of
+$g_s=\pm e^{-s/4}$ and containing a point of $G_s$ has $g_s$ strictly
+bounded away from zero of constant sign and modulus $\ge e^{-s/4}$). For
+any two points $x,y\in G_s$ lying in the same such
+open subinterval, the mean value theorem gives
+\[
+ |x-y|\le\frac{|f_s(x)-f_s(y)|}{e^{-s/4}}\le 2e^{-s/4}.
+\]
+Thus $G_s$ intersected with this subinterval has diameter at most
+$2e^{-s/4}$, so choosing one point $x_0$ in the intersection (if nonempty)
+and using \eqref{eq:tau-potential} gives $\tau$-mass at most
+$L/\log^+(1/(2e^{-s/4}))=L/(s/4-\log 2)\le 8L/s$. Summing over the
+at most $(2C_2+2)(D_s+1)$ subintervals yields
+\[
+ \frac12\le\tau(G_s)\le (2C_2+2)(D_s+1)\frac{8L}{s},
+\]
+so again $D_s+1\gg s$. Since $T_0$ is large enough that $D_s\ge 1$ for
+every $s$, we have $D_s\gg s$ uniformly for all $s\in[T,T^2]$.
+
+Finally, let $s_k=2^k T$ for $0\le k\le\lfloor\log_2 T\rfloor$. Every
+$i\in A_{T^2}$ satisfies $t_i\le s_k$ only when $s_k\ge\max(T,t_i)$,
+and summing $1/s_k$ over the geometric progression $s_k\ge\max(T,t_i)$
+gives at most $2/\max(T,t_i)\le 4/(1+t_i)$ (as $T\ge 2$). Interchanging
+the finite sums and applying \eqref{eq:degree-sum} yields
+\[
+ \log_2 T\ll \sum_{k=0}^{\lfloor\log_2 T\rfloor}\frac{D_{s_k}}{s_k}
+ \le 4\sum_{i\in A_{T^2}}\frac{d_i}{1+t_i}\ll\frac1E,
+\]
+proving \eqref{eq:engine-E}.
+\end{proof}
+
+\begin{cor}[Midpoint energy-difference bound]\label{cor:midpoint}
+Suppose $\mu_1,\mu_2$ are $H_1$- and $H_2$-admissible probability
+measures on $X\subset\R$ with finite energies and $\int_X\log(1+x^2)\,\dd(\mu_1+\mu_2)<\infty$.
+Set $\bar\mu=(\mu_1+\mu_2)/2$ and $\bar H=(H_1+H_2)/2$. Then
+$\bar\mu$ is $\bar H$-admissible and
+\begin{equation}\label{eq:midpoint}
+ 0\le -I(\mu_1-\mu_2)
+ =4E(\bar\mu,\bar H)-2E(\mu_1,H_1)-2E(\mu_2,H_2).
+\end{equation}
+In particular, if $E(\mu_1,H_1),E(\mu_2,H_2)\ge 0$ and Theorem~\ref{thm:engine}
+yields $E(\bar\mu,\bar H)\le\eta$, then $-I(\mu_1-\mu_2)\le 4\eta$.
+\end{cor}
+\begin{proof}
+Since $\mu_1$ and $\mu_2$ are probability measures, $\bar H d_i=\tfrac12 H_1 d_i+\tfrac12 H_2 d_i$,
+so for each $i$,
+\[
+ \int_X H_i(x;\bar H)\,\dd\bar\mu(x)
+ =\frac12\int_X H_i(x;H_1)\,\dd\mu_1(x)+\frac12\int_X H_i(x;H_2)\,\dd\mu_2(x)\ge 0.
+\]
+Next, expanding $4I(\bar\mu)=I(\mu_1)+2I(\mu_1,\mu_2)+I(\mu_2)$ and
+adding $8\bar H=4H_1+4H_2$ gives
+\[
+ 4E(\bar\mu,\bar H)-2E(\mu_1,H_1)-2E(\mu_2,H_2)
+ =-I(\mu_1)+2I(\mu_1,\mu_2)-I(\mu_2)=-I(\mu_1-\mu_2),
+\]
+which is nonnegative by Lemma~\ref{lem:spherical}(2).
+\end{proof}
+
+
+\section{Limiting dual root measures and holomorphic zero counts}\label{sec:dual-limits}
+
+In this section we prove Theorem~\ref{thm:dual-limit} for arbitrary
+sublists of the finite dual approximations on $J=[a,b]$ ($b-a>4$), and
+establish a general pole-cleared zero-counting lemma for Cauchy
+transforms that powers both Theorem~\ref{thm:faces} and Theorem~\ref{thm:cheb}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:dual-limit}]
+By Proposition~\ref{prop:interval-dual}, the weighted root measures
+\[
+ \rho_n=\sum_{i\in S_n}a_{n,i}\sum_{z\in Z_i}\delta_z
+\]
+have uniformly bounded total masses $\rho_n(\C)\le C_0$ and uniformly
+bounded logarithmic moments $\int\log^+|z|\,\dd\rho_n(z)\le C_0$ by
+\eqref{eq:interval-budget}. Hence $(\rho_n)$ is tight on $\C$, and by
+Lemma~\ref{lem:local-finite} the index set is countable, so we may pass to
+a subsequence along which $\rho_n\rightharpoonup\rho$ for a finite
+positive Borel measure $\rho$ on $\C$, while simultaneously each
+retained weight $c_{n,i}:=\mathbb I_{i\in S_n}a_{n,i}$ converges to a
+limit $\beta_i\ge0$.
+
+If $\beta_i>0$, then for any minimizer $\mu\in\KK(J)$ evaluating
+Proposition~\ref{prop:interval-dual} at $\mu$ gives
+\[
+ 0\le c_{n,i}\int_J H_i(x)\,\dd\mu(x)\le\sum_{j\in F_n}a_{n,j}\int_J H_j(x)\,\dd\mu(x)
+ \le\int_J F\,\dd\mu-b_n=\lambda-b_n\longrightarrow 0,
+\]
+whence $\int_J H_i\,\dd\mu=0$.
+
+For each fixed $k\ge1$, let $\rho_{n,k}$ be the sum of the contributions
+to $\rho_n$ from the first $k$ indices in an enumeration of $\mathcal I$,
+and put $\nu_{n,k}=\rho_n-\rho_{n,k}$. By Fatou's lemma (passing
+$k\to\infty$), $\sum_i\beta_i d_i\le\liminf_n\rho_n(\C)\le C_0<\infty$.
+Choosing $k=k(n)\to\infty$ sufficiently slowly along our subsequence
+ensures that $\rho_{n,k(n)}\to\sum_i\beta_i\sum_{z\in Z_i}\delta_z$ in
+total variation norm. Consequently, the remainder
+$\rho'_n:=\nu_{n,k(n)}$ converges weakly to a finite positive Borel
+measure $\rho'=\rho-\sum_i\beta_i\sum_{z\in Z_i}\delta_z\ge0$.
+Notice that the largest individual retained weight $u_n:=\max\{c_{n,i}:i\in S_n,\ \text{beyond }k(n)\}$
+tends to zero as $n\to\infty$: indeed any index carrying weight at
+least $u>0$ satisfies $d_i+h_i\le C_0/u$ by \eqref{eq:interval-budget},
+and only finitely many indices satisfy this bound by Lemma~\ref{lem:local-finite}.
+
+Let $M_n=\rho'_n(\C)$ be the remaining mass, converging to $m:=\rho'(\C)\ge0$.
+If $m=0$, then $\rho'=0$ and \eqref{eq:rho-decomp} holds. Assume $m>0$,
+so $M_n>0$ for all large $n$. Set $r_n=\exp(-2/\sqrt{u_n})$ (take
+$u_n>0$ small enough that $r_n\le 1/2$) and replace every point in
+$\rho'_n$ by normalized arclength on its circle of radius $r_n$, yielding
+$\sigma_n$. By tightness of $(\rho'_n)$ and $r_n\to0$, we have
+$\sigma_n\rightharpoonup\rho'$ with uniformly bounded logarithmic
+moments $\int\log(1+|z|^2)\,\dd\sigma_n$. Applying
+Proposition~\ref{prop:master} with $H=0$ and uniform radius $r_n$ to
+the remaining sublist $S'_n\subset S_n$, and using \eqref{eq:interval-reg-bound}
+at $\mu\in\KK(J)$ (so $\int F\,\dd\mu=\lambda$) gives
+\[
+ 0\le -I(M_n\mu-\sigma_n)\le 2M_n\big(\lambda-b_n+C_1\sqrt{r_n}\big)
+ +M_n u_n\log(1/r_n)-M_n^2 I(\mu).
+\]
+Since $\lambda-b_n\to0$, $r_n\to0$, $u_n\log(1/r_n)=2\sqrt{u_n}\to0$,
+and $I(\mu)\ge0$, letting $n\to\infty$ forces $m^2 I(\mu)=0$ (hence
+$mI(\mu)=0$) and $-I(M_n\mu-\sigma_n)\to0$. By Lemma~\ref{lem:spherical}(3)
+(and Remark~\ref{rem:spherical-compact}), $m\mu=\rho'$, proving
+\eqref{eq:rho-decomp}. Finally, since the same subsequence decomposition
+holds for \emph{every} minimizer $\mu\in\KK(J)$, if $m>0$ then
+$\mu=\rho'/m$ is uniquely determined.
+\end{proof}
+
+\begin{lem}[Finiteness away from the interval]\label{lem:away-finite}
+Let $\mu\in\KK(J)$ have finite energy with $I(\mu)\ge0$. For every
+$\eta>0$, only finitely many indices $i$ can satisfy both
+$\int_J H_i\,\dd\mu=0$ and $\dist(Z_i,J)\ge\eta$.
+\end{lem}
+\begin{proof}
+Since $\dist(Z_i,J)\ge\eta$, every $x\in J$ and $z\in Z_i$ satisfy
+$\log|x-z|\ge\log^+|z|-C_{J,\eta}$ for a constant $C_{J,\eta}<\infty$.
+Integrating against $\mu$ gives $0=\int_J H_i\,\dd\mu\ge \ell_i+\sum_{z\in Z_i}\log^+|z|-C_{J,\eta}d_i=h_i-C_{J,\eta}d_i$.
+If infinitely many such indices $i$ existed, Lemma~\ref{lem:local-finite}
+would force $d_i\to\infty$. Let $\rho_i=d_i^{-1}\sum_{z\in Z_i}\delta_z$
+be their normalized point measures; then $\int\log^+|z|\,\dd\rho_i\le C_{J,\eta}$,
+so $(\rho_i)$ is tight. Form the radius-$r_i$ circle measures $\sigma_i$
+with single weight $w_i=1/d_i$ and $r_i=\exp(-\sqrt{d_i})<\eta$ (for
+$d_i$ large). Since $\dist(Z_i,J)\ge\eta>r_i$, truncation at $r_i$
+does not alter $H_i$ on $J$, so $\int H_i^{r_i}\,\dd\mu=\int H_i\,\dd\mu=0$.
+By Proposition~\ref{prop:master} with $M=1$ and $H=0$,
+\[
+ 0\le -I(\mu-\sigma_i)\le d_i^{-1}\log(1/r_i)-I(\mu)\le d_i^{-1/2}\longrightarrow 0.
+\]
+Along a weakly convergent subsequence, Lemma~\ref{lem:spherical}(3)
+implies $\sigma_i\rightharpoonup\mu$ and hence $\rho_i\rightharpoonup\mu$,
+which is impossible because $\supp(\rho_i)$ stays outside the open
+$\eta$-neighborhood of $J$.
+\end{proof}
+
+We now establish the universal holomorphic zero-counting estimate for
+pole-cleared Cauchy transforms. For a finite positive measure $\rho$ on
+$\C$, write its Cauchy transform as
+\[
+ \CC\rho(z)=\int_\C\frac{\dd\rho(w)}{z-w}\qquad(z\notin\supp(\rho)).
+\]
+
+\begin{prop}[Universal pole-cleared zero count]\label{prop:blaschke-zero}
+Let $\Omega\subset\C$ be a bounded simply connected open domain
+containing a compact interval $I_0\subset\R$ and a compact set
+$K_0\subset\Omega$. Let $F$ be holomorphic on $\Omega$, and suppose
+$\rho_0=\sum_{w\in W} a_w \delta_w$ is a finite discrete measure on $\C$
+with $|W|=D\ge0$ (counted with multiplicity if roots of distinct atoms
+coincide) satisfying $\rho_0(\C)\le M_0$ and
+$\int_\C\log^+|w|\,\dd\rho_0(w)\le M_0$. Put $g(z)=F'(z)-\CC\rho_0(z)$.
+Suppose there exist $c,\eta>0$ such that $|g|\ge c$ on a measurable subset
+$E_0\subset K_0$ of planar Lebesgue area $|E_0|\ge\eta$. Then for any
+atomless probability measure $\tau$ on $I_0$ satisfying
+$\sup_{z\in\C}\int_{I_0}\log^-|x-z|\,\dd\tau(x)\le L$, one has
+\begin{equation}\label{eq:blaschke-out}
+ \int_{I_0}\log^-|g(x)|\,\dd\tau(x)\le C_*(D+1),\qquad
+ \#\{x\in I_0:g(x)=u\}\le C_*(D+1)\quad(|u|\le c/2),
+\end{equation}
+where $C_*$ depends only on $\Omega,K_0,I_0,F,M_0,c,\eta,L$ (and not on
+$D$ or the locations of $W$).
+\end{prop}
+\begin{proof}
+Set
+\[
+ Q(z)=\prod_{w\in W}\frac{z-w}{\max(1,|w|)},\qquad
+ h_u(z)=(g(z)-u)Q(z),
+\]
+with the empty product equal to one. Each simple pole of $\CC\rho_0$ is
+canceled by its linear factor in $Q$, so $h_u$ is holomorphic on $\Omega$.
+Since $|z-w|/\max(1,|w|)\le 1+\sup_\Omega|z|$ for $z\in\Omega$, we have
+$|Q(z)|\le\exp(C_1 D)$ on $\Omega$. Moreover, when a factor $(z-w)$
+cancels a denominator $z-w$ in $\CC\rho_0$, the remaining scalar
+$1/\max(1,|w|)$ is at most $1$ and the product of the remaining factors
+is at most $\exp(C_1 D)$, while $\rho_0(\C)\le M_0$ bounds the sum of
+weights. Replacing $\Omega$ by a smooth simply connected subdomain
+$\Omega'\Subset\Omega$ still containing $K_0\cup I_0$ ensures that $F'$
+is uniformly bounded on $\Omega'$. Thus for all $|u|\le c/2$, both
+$|Q|$ and $|h_u|$ are bounded above by $\exp(C_2(D+1))$ on $\Omega'$;
+for simplicity of notation we continue to write $\Omega$ for $\Omega'$.
+
+On the bounded set $K_0$, for every $w\in\C$, the integral
+$\int_{K_0}(\log^+|w|-\log|z-w|)_+\,\dd A(z)$ is bounded uniformly by a
+constant $A_0$ depending only on $K_0$ (splitting between $|w|\le 2\sup_{K_0}|z|+2$
+by local integrability of $\log^-$ and larger $|w|$ where $\log^+|w|-\log|z-w|\le \log 2$).
+Integrating over $w\in W$ against counting measure gives
+\[
+ \int_{E_0}\log^-|Q(z)|\,\dd A(z)\le A_0 D.
+\]
+By Markov's inequality, at least half the area of $E_0$ satisfies
+$\log^-|Q(z)|\le 2A_0 D/\eta$. Since $E_0$ has positive area $\eta$ and
+$W$ is finite, we can pick a point $z_0\in E_0\setminus W$ where
+$|g(z_0)|\ge c$ and $|Q(z_0)|\ge\exp(-2A_0 D/\eta)$. Consequently, for
+every $|u|\le c/2$,
+\[
+ |h_u(z_0)|\ge\frac{c}{2}\exp(-2A_0 D/\eta)\ge\exp(-C_3(D+1)).
+\]
+
+Now let $\psi:\Omega\to\D$ be a Riemann map sending $\Omega$ conformally
+onto the unit disk $\D$. Fix radii $0<r<R<1$ such that
+$\psi(K_0\cup I_0)\subset\overline{D(0,r)}$. For each fixed $|u|\le c/2$,
+normalize $H(w):=e^{-C_2(D+1)}h_u(\psi^{-1}(w))$, so that $H$ is
+holomorphic on $\D$ with $|H|\le 1$ and
+$|H(\psi(z_0))|\ge\exp(-(C_2+C_3)(D+1))$. Note that $H$ is not
+identically zero, so it has finitely many zeros $w_1,\ldots,w_N$ in
+$\overline{D(0,R)}$ counted with multiplicity. Divide $H$ by the finite
+Blaschke product
+\[
+ B(w)=\prod_{k=1}^N \frac{w-w_k}{1-\overline{w_k}w}.
+\]
+Because $|B|=1$ on $\partial\D$, the maximum modulus principle applied
+to $H/B$ on disks $|w|<1-\varepsilon$ with $\varepsilon\downarrow0$ gives
+$|H/B|\le 1$ on $\D$. At $w_0=\psi(z_0)\in\overline{D(0,r)}$, each factor
+satisfies
+\[
+ \left|\frac{w_0-w_k}{1-\overline{w_k}w_0}\right|\le\frac{r+R}{1+rR}=:\kappa<1,
+\]
+so $\kappa^N\ge |B(w_0)|\ge |H(w_0)|\ge\exp(-(C_2+C_3)(D+1))$, proving
+that $N\le C_4(D+1)$. In particular, every zero of $g-u$ in $I_0$
+produces a zero of $H$ in $\overline{D(0,r)}$, giving the second
+estimate in \eqref{eq:blaschke-out}.
+
+Next, $u_0(w):=-\log|H(w)/B(w)|$ is nonnegative harmonic on $D(0,R)$
+and satisfies $u_0(w_0)\le (C_2+C_3)(D+1)$. By Harnack's inequality on
+$\overline{D(0,r)}\subset D(0,R)$, $u_0(w)\le C_5(D+1)$ throughout
+$\overline{D(0,r)}$. On the other hand, for each $k$ and every $x\in I_0$,
+setting $\zeta_k=\psi^{-1}(w_k)\in\Omega$, we have
+\[
+ \left|\frac{\psi(x)-w_k}{1-\overline{w_k}\psi(x)}\right|
+ \ge\frac12|\psi(x)-\psi(\zeta_k)|\ge c_\psi |x-\zeta_k|,
+\]
+using $|1-\overline{w_k}\psi(x)|\le 2$ and bi-Lipschitz continuity of
+$\psi$ on the compact subset $\psi^{-1}(\overline{D(0,R)})\subset\Omega$.
+Taking logarithms and integrating against $\tau$ (using the bound
+$\int\log^-|x-\zeta_k|\,\dd\tau(x)\le L$) yields
+\[
+ \int_{I_0}\log^-|h_0(x)|\,\dd\tau(x)
+ \le (C_2+C_5)(D+1)+N(\log(1/c_\psi)+L)\le C_6(D+1).
+\]
+Finally, since $|h_0(x)|\le |g(x)|\exp(C_1 D)$ for $x\in I_0\setminus W$
+(and $\tau(W)=0$ as $\tau$ is atomless), we obtain $\log^-|g(x)|\le \log^-|h_0(x)|+C_1 D$,
+proving the first bound in \eqref{eq:blaschke-out}.
+\end{proof}
+
+
+\section{Rigidity for real analytic fields and exposed faces}\label{sec:analytic-faces}
+
+We now complete the proof of Theorem~\ref{thm:faces} on $J=[a,b]$ with
+$b-a>4$. Suppose \eqref{eq:exact-face} fails and $\lambda_0=\lambda$.
+Choose a bounded open ellipse $\Omega\subset\C$ containing $J$ whose
+closure lies inside the domain of holomorphy of $F$ (replacing $\Omega$
+with a slightly smaller concentric open ellipse ensures $F'$ is bounded
+on $\Omega$). For the finite dual combinations $b_n+\sum_{i\in F_n}a_{n,i}H_i\le F$
+of Proposition~\ref{prop:interval-dual} and any sublist $S\subset F_n$,
+define $\rho_{n,S}=\sum_{i\in S}a_{n,i}\sum_{z\in Z_i}\delta_z$ and
+\[
+ g_{n,S}(z)=F'(z)-\CC\rho_{n,S}(z)\qquad(z\in\Omega\setminus\supp(\rho_{n,S})).
+\]
+
+\begin{lem}[Holomorphic obstruction]\label{lem:holomorphic-obs}
+Suppose $F$ is holomorphic on an open neighborhood of $\overline\Omega$
+and \eqref{eq:exact-face} fails. Then there exist a compact set
+$K_0\subset\Omega$ and constants $c,\eta>0$ such that for all
+sufficiently large $n$ and \emph{every} sublist $S\subset F_n$, one has
+$|g_{n,S}|\ge c$ on a subset of $K_0$ of planar area at least $\eta$.
+\end{lem}
+\begin{proof}
+Suppose for contradiction that the lemma fails. Exhaust $\Omega$ by an
+increasing sequence of compact sets $K_m\subset\Omega$, send $c,\eta\to 0$,
+and select sublists $S_k\subset F_{n_k}$ with $n_k\to\infty$ such that
+$g_{n_k,S_k}\to 0$ locally in planar Lebesgue measure on $\Omega$.
+By Theorem~\ref{thm:dual-limit} (fixing any minimizer $\mu\in\KK(J)$),
+after passing to a further subsequence we have
+\[
+ \rho_k:=\rho_{n_k,S_k}\rightharpoonup\rho:=\sum_i\beta_i\sum_{z\in Z_i}\delta_z+m\mu,
+ \qquad m\ge0,\qquad m I(\mu)=0,
+\]
+where $\beta_i=\lim_k\mathbb I_{i\in S_k}a_{n_k,i}\ge0$ and every
+$\beta_i>0$ satisfies $\int_J H_i\,\dd\mu=0$.
+
+We claim that $\CC\rho_k\to\CC\rho$ in $L^1_{\mathrm{loc}}(\Omega)$
+and hence $\CC\rho(z)=F'(z)$ for Lebesgue-almost every $z\in\Omega$.
+Indeed, for each $h>0$, let $\chi_h(w)=w/|w|^2$ when $|w|\ge h$ and
+$\chi_h(w)=\overline w/h^2$ when $|w|<h$, so $\chi_h$ is continuous on
+$\C$ and $|\chi_h(w)-1/w|\le 2\mathbb I_{|w|<h}/|w|$. By Fubini on any
+compact $K_0\subset\Omega$,
+\[
+ \int_{K_0}\left|\CC\nu(z)-\int\chi_h(z-w)\,\dd\nu(w)\right|\dd A(z)
+ \le 2\nu(\C)\sup_{w\in\C}\int_{|z-w|<h}\frac{\dd A(z)}{|z-w|}=4\pi h\,\nu(\C).
+\]
+For fixed $h>0$, $\int\chi_h(z-w)\,\dd\rho_k(w)\to\int\chi_h(z-w)\,\dd\rho(w)$
+pointwise in $z$ by weak convergence (since $\chi_h(z-\cdot)$ is bounded
+and continuous) and boundedly on $K_0$, hence in $L^1(K_0)$. Letting $h\downarrow0$ gives $\CC\rho_k\to\CC\rho$ in $L^1(K_0)$. Since
+$F'-\CC\rho_k\to 0$ in measure on $K_0$, passing to an almost
+everywhere convergent subsequence yields $\CC\rho=F'$ almost everywhere
+on $\Omega$.
+
+We next show that $\CC\rho=F'$ a.e.\ on $\Omega$ implies $\rho(\Omega)=0$.
+Let $\varphi\in C_c^\infty(\Omega)$ be any nonnegative test function
+supported in a compact subset of $\Omega$. Since $\int_\Omega|z-w|^{-1}\,\dd A(z)<\infty$
+uniformly in $w\in\C$, Fubini applies to $\int_\Omega\CC\rho(z)\,\partial_{\bar z}\varphi(z)\,\dd A(z)$,
+and integrating $F'\,\partial_{\bar z}\varphi=\partial_{\bar z}(F'\varphi)$
+by Green's theorem gives $0$ because $F'$ is holomorphic on $\Omega$
+and $\varphi$ vanishes near $\partial\Omega$. Thus
+\[
+ 0=\int_\C\left(\int_\Omega\frac{\partial_{\bar z}\varphi(z)}{z-w}\,\dd A(z)\right)\,\dd\rho(w).
+\]
+If $w\notin\Omega$, then $z\mapsto\varphi(z)/(z-w)$ is smooth on
+$\overline\Omega$ and vanishes on $\partial\Omega$, so Green's theorem
+gives inner integral $0$. If $w\in\Omega$, choose $0<\varepsilon<\dist(w,\partial\Omega)$
+and excise the disk $D(w,\varepsilon)$. On $\Omega\setminus D(w,\varepsilon)$
+we have $\partial_{\bar z}(\varphi(z)/(z-w))=\partial_{\bar z}\varphi(z)/(z-w)$,
+so Green's theorem yields
+\[
+ \int_\Omega\frac{\partial_{\bar z}\varphi(z)}{z-w}\,\dd A(z)
+ =\lim_{\varepsilon\downarrow0}\left(
+ -\frac{1}{2i}\oint_{|z-w|=\varepsilon}\frac{\varphi(z)}{z-w}\,\dd z\right)
+ =-\pi\varphi(w).
+\]
+Therefore $\int_\Omega\varphi\,\dd\rho=0$ for every nonnegative
+$\varphi\in C_c^\infty(\Omega)$, forcing $\rho(\Omega)=0$.
+
+Since $J\subset\Omega$, \eqref{eq:rho-decomp} forces $m=0$, and every
+$i$ with $\beta_i>0$ has $Z_i\cap\Omega=\varnothing$ and
+$\int_J H_i\,\dd\mu=0$. In particular $\dist(Z_i,J)\ge\dist(\C\setminus\Omega,J)>0$,
+so Lemma~\ref{lem:away-finite} implies that the set $B=\{i:\beta_i>0\}$
+is finite. Because each $Z_i$ is conjugation invariant and disjoint from
+$J$, integrating $F'(x)=\CC\rho(x)=\sum_{i\in B}\beta_i\sum_{z\in Z_i}(x-z)^{-1}=\sum_{i\in B}\beta_i H_i'(x)$
+along the connected interval $J$ gives $F(x)=c+\sum_{i\in B}\beta_i H_i(x)$
+on $J$ for some constant $c$. Integrating against our minimizer $\mu$ and
+using $\int_J H_i\,\dd\mu=0$ for $i\in B$ identifies $c=\lambda$,
+yielding \eqref{eq:exact-face} and contradicting our hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:faces}]
+First consider the case where \eqref{eq:exact-face} holds on $J$. Then
+for any $\mu\in\KK(J)$,
+\[
+ \int_J F\,\dd\mu-\lambda=\sum_{i\in B}\beta_i\int_J H_i\,\dd\mu\ge 0,
+\]
+with equality if and only if $\int_J H_i\,\dd\mu=0$ for every $i\in B$
+(since $\beta_i>0$ and $\int_J H_i\,\dd\mu\ge0$). This proves alternative~(1).
+
+Now assume \eqref{eq:exact-face} fails. We claim that there exists
+$\delta_0=\delta_0(J,F,\mathcal S)>0$ such that for every
+$0<\delta\le\delta_0$ and every $\mu\in\KK(J)$ with
+$\int_J F\,\dd\mu\le\lambda+\delta$,
+\begin{equation}\label{eq:faces-E-claim}
+ 0\le I(\mu)\ll_{J,F,\mathcal S}\frac{1}{\log\log(1/\delta)}.
+\end{equation}
+If $\lambda_0<\lambda$, Proposition~\ref{prop:linear-rate} directly
+gives the stronger bound $I(\mu)\ll_{J,F,\mathcal S}\delta$. Suppose $\lambda_0=\lambda$.
+Since $\mu$ is supported on $J$ and $I(\mu)\ge 0$, we have
+$\iint\log^-|x-y|\,\dd\mu(x)\,\dd\mu(y)\le\log^+(b-a)$, so
+Lemma~\ref{lem:good-tau} applied to $I_0=J$ yields a probability measure
+$\tau\le 2\mu$ supported on $J$ with $\sup_{z\in\C}\int\log^-|z-w|\,\dd\tau(w)\le L_J$.
+For sufficiently small $\delta>0$, set $T=\tfrac13\sqrt{\log(1/\delta)}$
+and choose $n$ in Proposition~\ref{prop:interval-dual} large enough both
+that $\lambda-b_n\le\delta$ (making $\epsilon=\int F\,\dd\mu-b_n\le 2\delta\le e^{-4T^2}$)
+and that Lemma~\ref{lem:holomorphic-obs} holds at index $n$. Condition~(R1)
+of Theorem~\ref{thm:engine} holds with $H=0$, $\beta=1/2$, $r_0=e^{-2}$,
+and $\widetilde\delta=2\delta$ by \eqref{eq:interval-reg-bound}, while
+condition~(R2) holds for every retained sublist $A_s\subset F_n$ by
+Lemma~\ref{lem:holomorphic-obs} and Proposition~\ref{prop:blaschke-zero}
+(with $D\le D_s$). Hence Theorem~\ref{thm:engine} implies
+$I(\mu)\le K_0/\log T\ll_{J,F,\mathcal S}1/\log\log(1/\delta)$, proving
+\eqref{eq:faces-E-claim}.
+
+Taking $\delta\downarrow 0$ at any minimizer $\mu\in\KK(J)$ gives
+$I(\mu)=0$. If $\mu_1,\mu_2\in\KK(J)$ are two minimizers, their
+midpoint $(\mu_1+\mu_2)/2\in\KK(J)$ is also a minimizer, so
+$-I(\mu_1-\mu_2)=4I((\mu_1+\mu_2)/2)-2I(\mu_1)-2I(\mu_2)=0$, forcing
+$\mu_1=\mu_2$ by Lemma~\ref{lem:spherical}(2). Finally, for any
+$\mu\in\KK(J)$ with $\int F\,\dd\mu\le\lambda+\delta$, applying
+Corollary~\ref{cor:midpoint} with $H_1=H_2=0$ yields
+$-I(\mu-\mu_F)\le 4I((\mu+\mu_F)/2)\ll_{J,F,\mathcal S}1/\log\log(1/\delta)$, and
+Lemma~\ref{lem:wasserstein} on $J$ completes the proof of \eqref{eq:faces-rate}.
+\end{proof}
+
+
+\section{Exceptional exposed faces, applications and sharpness}\label{sec:apps-faces}
+
+\subsection{Analytic conjugate statistics and moment bodies}\label{subsec:moment-bodies}
+Take the complete arithmetic model on $J=[a,b]$ ($b-a>4$), consisting
+of all primitive irreducible $P\in\Z[X]$ of positive degree and positive
+leading coefficient. By \cite[Theorem~1.5]{Smith}, $\PP(J)$ consists precisely of weak
+limits of empirical root measures along sequences of pairwise distinct
+monic irreducible integer polynomials with all roots in $J$, and by
+\cite[Proposition~5.7]{Smith} every $\mu\in\PP(J)$
+automatically satisfies $I(\mu)\ge0$, so $\KK(J)=\PP(J)$. In particular,
+Theorem~\ref{thm:faces} governs all real-analytic statistics of conjugate
+distributions on $J$.
+
+\begin{cor}[Analytic moment bodies and empirical transfer]\label{cor:moment-bodies}
+Let $F$ be a nonconstant real-analytic function on a neighborhood of
+$J=[a,b]$ ($b-a>4$) such that neither $F'$ nor $-F'$ coincides on $J$
+with any finite nonnegative sum $\sum_{i\in B}\beta_i P_i'/P_i$ of
+logarithmic derivatives of integer polynomials without zeros in $J$
+(in particular, this holds for every nonconstant entire function and for
+$x^s$ on $J\subset(0,\infty)$ with nonintegral real $s$). Then:
+\begin{enumerate}
+\item Both $\min_{\KK(J)}\int F\,\dd\mu$ and $\max_{\KK(J)}\int F\,\dd\mu$
+are attained uniquely by zero-energy measures, with stability
+\eqref{eq:faces-rate} at both ends. (One-sidedly, the assertion for
+$\min_{\KK(J)}\int F\,\dd\mu$ requires only that $F$ is nonconstant and
+$F'$ is not such a nonnegative sum, while that for
+$\max_{\KK(J)}\int F\,\dd\mu$ requires only that $F$ is nonconstant and
+$-F'$ is not such a nonnegative sum.)
+\item Let $F_1,\ldots,F_k$ be nonconstant entire functions real on $\R$
+and linearly independent modulo constants (e.g.\ $F_j(x)=e^{-t_j x}$
+with distinct $t_j>0$). Their joint attainable expectation body
+\[
+ \mathcal B:=\left\{\left(\int_J F_1\,\dd\mu,\ldots,\int_J F_k\,\dd\mu\right):\mu\in\KK(J)\right\}\subset\R^k
+\]
+is compact, full-dimensional, and strictly convex; every boundary point
+is realized by a unique $\mu\in\KK(J)$ of energy zero, and the support
+function $h(u)=\max_{y\in\mathcal B}u\cdot y$ is $C^1$ on
+$\R^k\setminus\{0\}$ whose gradient $\nabla h$ has uniform modulus of
+continuity $O((\log\log(1/\norm{u-v}))^{-1/2})$ on the unit sphere
+$\Sp^{k-1}$ as $\norm{u-v}\downarrow 0$.
+\item For any monic irreducible $R\in\Z[X]$ of degree $d\ge 2$ with all
+roots $x_1,\ldots,x_d\in J$ and empirical root measure
+$\eta_R=d^{-1}\sum_{j=1}^d\delta_{x_j}$, writing $q_R=(\int F\,\dd\eta_R-\lambda)_++C_{J,F}(\log d)/d$,
+one has $W_1(\eta_R,\mu_F)\ll_{J,F}(\log\log(1/q_R))^{-1/2}$ as $q_R\downarrow 0$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+For (1), if \eqref{eq:exact-face} held for $F$ (resp.\ $-F$), then either
+$B=\varnothing$ (forcing $F$ to be constant, which is excluded) or
+differentiation of \eqref{eq:exact-face} would express $F'$ (resp.\ $-F'$)
+on $J$ as a finite nonnegative sum $\sum_{i\in B}\beta_i P_i'/P_i$ of
+logarithmic derivatives of integer polynomials without zeros in $J$,
+contradicting the hypothesis. In particular, a nonempty nonnegative sum
+$\sum_{i\in B}\beta_i P_i'/P_i$ is a rational function with strictly
+positive residues at its poles, which cannot agree on $J$ with $\pm F'$
+for any nonconstant entire function $F$ (by the identity theorem) or for
+$F(x)=x^s$ on $J\subset(0,\infty)$ with $s\notin\Z$ (by nontrivial
+monodromy of $sx^{s-1}$ around $0$). Applying Theorem~\ref{thm:faces} to
+$F$ and $-F$ gives uniqueness, zero energy, and \eqref{eq:faces-rate} at
+both extrema.
+
+For (2), if $\mathcal B$ lay in a proper affine hyperplane, some nontrivial
+linear combination $F_u=\sum_{j=1}^k u_j F_j$ ($u\in\Sp^{k-1}$) would be
+constant on $\KK(J)$, so the distinct equilibrium laws $\omega_{J_1}$
+and $\omega_{J_2}$ of two distinct subintervals $J_1,J_2\subset J$ of
+length $>4$ would both minimize $\int F_u\,\dd\mu$, contradicting
+uniqueness in (1). Every boundary point of $\mathcal B$ lies on a supporting
+hyperplane $\langle u,\cdot\rangle=h(u)$ ($u\in\Sp^{k-1}$) corresponding
+to maximizing $F_u$, which has a unique maximizer $\mu_u\in\KK(J)$ of
+energy zero by (1); hence $\mathcal B$ is strictly convex.
+
+To obtain uniformity of \eqref{eq:faces-rate} over $u\in\Sp^{k-1}$,
+suppose for contradiction that Lemma~\ref{lem:holomorphic-obs} fails
+uniformly over $u\in\Sp^{k-1}$: there exist unit directions $u_k\to u_0\in\Sp^{k-1}$,
+finite dual certificates for $F_{u_k}$ with $\lambda(u_k)-b_k\to 0$,
+and sublists $S_k$ for which $F'_{u_k}-\CC\rho_k\to 0$ locally in planar
+measure on a fixed closed ellipse $\overline\Omega$ (notice also that
+by Proposition~\ref{prop:interval-dual}, the complexity budgets \eqref{eq:interval-budget}
+for $F_{u_k}$ are bounded uniformly in $u\in\Sp^{k-1}$ since $\norm{F_u}_{C^2}$
+is bounded). Passing to a limit as in Lemma~\ref{lem:holomorphic-obs}
+using $F'_{u_k}\to F'_{u_0}$ uniformly on $\overline\Omega$ and noting
+that any minimizer $\mu_{u_0}$ of $F_{u_0}$ has $F_{u_k}$-error tending
+to $0$ produces an identity \eqref{eq:exact-face} for the nonconstant
+entire function $F_{u_0}$, a contradiction. Thus Theorem~\ref{thm:engine}
+holds uniformly over $u\in\Sp^{k-1}$. Every supporting cap of height
+$\delta$ for $u$ maps back to measures within $W_1$-distance
+$O((\log\log(1/\delta))^{-1/2})$ of $\mu_u$. For $h(u)=\max_{y\in\mathcal B}u\cdot y$
+and unique maximizer $y_u\in\mathcal B$, compactness and uniqueness
+imply continuity of $u\mapsto y_u$, and
+$0\le h(v)-h(u)-(v-u)\cdot y_u\le (v-u)\cdot(y_v-y_u)$ yields continuous
+differentiability on $\R^k\setminus\{0\}$. For $u,v\in\Sp^{k-1}$,
+$h(u)-u\cdot y_v\le 2\sup_{y\in\mathcal B}\norm{y}_2\norm{u-v}_2$,
+so $y_v$ lies in a cap of height $O(\norm{u-v}_2)$ in direction $u$,
+giving $\norm{y_u-y_v}_2\ll(\log\log(1/\norm{u-v}_2))^{-1/2}$.
+
+For (3), smooth each root $x_j$ of $R$ via Lemma~\ref{lem:chart-smooth}
+with $r=\tfrac12 d^{-4}$ ($y=d^{-2}$) and average to form
+$\nu=d^{-1}\sum_{j=1}^d\nu_{x_j,y}$. For any primitive irreducible
+$P\in\Z[X]$ distinct up to sign from $R$, integrality of the resultant
+gives $\int_J\log|P|\,\dd\nu\ge -2y\deg P$ (since $2\sqrt{2r}=2y$).
+For $R$ itself, separating the $d$ diagonal terms $\log r-2y$ and the
+off-diagonal resultant/discriminant sum gives
+$\int_J\log|R|\,\dd\nu\ge \log r-2dy\ge -4\log d-\log 2-2d^{-1}$.
+Mixing $\nu$ with $\omega_J$ in proportion $\theta_d\asymp_{J}(\log d)/d$
+yields an arithmetic measure $\widetilde\eta=(1+\theta_d)^{-1}(\nu+\theta_d\,\omega_J)\in\KK(J)$
+whose $W_1$-distance to $\eta_R$ is $O_J((\log d)/d)$ (since
+$p_y(t)\,\dd t$ moves mass by $O(y\log(2/y))=O((\log d)/d^2)$ on bounded
+charts $\phi$). Applying \eqref{eq:faces-rate} to $\widetilde\eta$ and
+the triangle inequality gives the stated transfer.
+\end{proof}
+
+\subsection{Extremal Frobenius distributions of simple abelian varieties}\label{subsec:abelian}
+As a geometric application of Theorem~\ref{thm:faces} and the energy
+identities, fix a prime power $q$, set $c=q-1$, and consider the Weil
+interval
+\[
+ J_q=\big[(\sqrt{q}-1)^2,\,(\sqrt{q}+1)^2\big],
+\]
+which has length $4\sqrt{q}>4$. To an $\F_q$-simple abelian variety $A$
+of dimension $g$ corresponds the real-coordinate measure $\eta_A$ of the
+numbers $x=q+1-\pi-q/\pi\in J_q$, where $\pi$ runs over the Frobenius
+eigenvalues of $A$; its normalized logarithmic point count
+$g^{-1}\log\# A(\F_q)$ equals $\int_{J_q}\log x\,\dd\eta_A(x)$. By Kadets \cite[Proposition~2.1]{Kadets} and Smith
+\cite[Proposition~5.12]{Smith}, the lower and upper limits of
+$g^{-1}\log\# A(\F_q)$ over simple isogeny classes as $g\to\infty$ are
+respectively the minimum and maximum of
+$L(\mu):=\int_{J_q}\log x\,\dd\mu(x)$ over $\mu\in\KK(J_q)$.
+
+\begin{cor}[Extremal simple abelian varieties over $\F_q$]\label{cor:abelian}
+For every prime power $q$:
+\begin{enumerate}
+\item At both $\min_{\KK(J_q)} L$ and $\max_{\KK(J_q)} L$, the extremizing
+measure in $\KK(J_q)$ is unique and has logarithmic energy zero, with
+the quantitative bound \eqref{eq:faces-rate} and empirical transfer
+(by the smoothing argument of Corollary~\ref{cor:moment-bodies}(3), allowing constants depending on $q$).
+\item Let $T(x)=c^2/x$ be the involution of $J_q$, let $\omega_c$ be the
+symmetric pullback of the arcsine law on $[2c,2c+4]$ along $x\mapsto x+c^2/x$,
+and let $\beta_q$ be the arcsine law of $J_q$. Then every $\mu\in\KK(J_q)$
+satisfies
+\begin{equation}\label{eq:abelian-EF}
+ L(\mu)\ge I(\mu)+\frac12\log c,\qquad
+ \big(L(\mu)-\log q\big)^2\le \log\!\left(\frac{q}{q-1}\right)\big(\log q-2I(\mu)\big).
+\end{equation}
+\item When $q=2$ ($c=1$), $\min_{\KK(J_2)}L=0$ is attained uniquely by
+$\omega_1$, and one has the sharper quantitative stability bound
+\begin{equation}\label{eq:q2-sharp}
+ W_1(\mu,\omega_1)\ll\sqrt{L(\mu)}\qquad(\mu\in\KK(J_2)),
+\end{equation}
+and $W_1(\eta_A,\omega_1)\ll\sqrt{g^{-1}\log\#A(\F_2)+(\log(2d))/d}$ for
+the minimal polynomial of degree $d$ of $3-\pi-2/\pi$. Furthermore, an
+explicit sequence of empirical root measures converging to the
+arithmetic measure $\omega_1$ is constructed from the roots of
+$X^2-u_p X+1$ over the conjugates $u_p$ of
+$4+2\cos(2\pi/p)$ for odd primes $p$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Note that $F(x)=\log x$ is real analytic on a neighborhood of
+$J_q\subset(0,\infty)$. For the maximum, Theorem~\ref{thm:faces} applied
+to $-\log x$ rules out \eqref{eq:exact-face} immediately since
+$(-\log x)'=-1/x$ has negative residue $-1$ at zero. For the minimum,
+because $F'(x)=1/x$ has a single pole at $0$ of residue $1$, the only
+possible identity \eqref{eq:exact-face} uses the single polynomial
+$P_1(X)=X$ with coefficient $1$, forcing $\min_{\KK(J_q)}L=0$.
+
+For any $\mu\in\KK(J_q)$, let $\mu'=T_*\mu$ and let $\nu$ be the
+pushforward of $\mu$ under $x\mapsto x+c^2/x$, which is supported on
+$[2c,2c+4]$. Since $[2c,2c+4]$ has length $4$, $I(\nu)\le 0$ with
+equality only when $\nu$ is the arcsine law on $[2c,2c+4]$. From
+$x+c^2/x-y-c^2/y=(x-y)(x-c^2/y)/x$, changing variables in the log
+kernel (finite because $T$ is bi-Lipschitz on $J_q$) yields
+\[
+ I(\mu')=I(\mu)+2\log c-2L(\mu),\qquad
+ I(\nu)=I(\mu)+I(\mu,\mu')-L(\mu).
+\]
+Applying $2I(\mu,\mu')\ge I(\mu)+I(\mu')$ from Lemma~\ref{lem:spherical}(2)
+gives
+\[
+ 0\ge I(\nu)\ge I(\mu)+\tfrac12\big(I(\mu)+I(\mu')\big)-L(\mu)
+ =2I(\mu)+\log c-2L(\mu).
+\]
+
+Moreover, from $(x-y)(x-c^2/y)=x(x+c^2/x-y-c^2/y)$, averaging over the
+two points $\{y,c^2/y\}$ of each fibre $u=y+c^2/y\in[2c,2c+4]$ and
+integrating against the arcsine law on $[2c,2c+4]$ (whose potential
+vanishes on $[2c,2c+4]$) yields $2U_{\omega_c}(x)=\log x$ for all
+$x\in J_q$. Integrating against $\omega_c$ gives $2I(\omega_c)=L(\omega_c)$,
+while reciprocal pairing $x\cdot(c^2/x)=c^2$ on every fibre gives
+$L(\omega_c)=\log c$ and $I(\omega_c)=\frac12\log c$. Thus for every
+$\mu\in\KK(J_q)$, $2I(\mu,\omega_c)=L(\mu)$, and hence
+\[
+ 0\le -I(\mu-\omega_c)=2I(\mu,\omega_c)-I(\mu)-I(\omega_c)
+ =L(\mu)-I(\mu)-\frac12\log c,
+\]
+proving the first inequality in \eqref{eq:abelian-EF}.
+
+When $q>2$, $c\ge 2$, so $\min_{\KK(J_q)}L>\tfrac12\log c>0$ (equality
+would force $\mu=\omega_c$ by Lemma~\ref{lem:spherical}(2), whereas
+$I(\omega_c)=\tfrac12\log c>0$ contradicts zero energy of a minimizer).
+Since $\min_{\KK(J_q)}L>0$, the representation \eqref{eq:exact-face} with
+$P_1(X)=X$ is excluded, so Theorem~\ref{thm:faces}(2) applies to the
+minimum as well. For the empirical transfer at $q>2$, the minimal
+polynomial of $x=q+1-\pi-q/\pi$ has degree $d\to\infty$ along simple
+isogeny classes of growing dimension $g$, because bounded degree and
+bounded conjugates allow only finitely many polynomials and hence finitely
+many simple isogeny classes.
+
+When $q=2$ ($c=1$), we have $\log c=0$, so $-I(\mu-\omega_1)=L(\mu)-I(\mu)\le L(\mu)$
+for all $\mu\in\KK(J_2)$ (since $I(\mu)\ge 0$). Lemma~\ref{lem:wasserstein}
+immediately yields \eqref{eq:q2-sharp}, uniqueness of $\omega_1$ at
+$L(\mu)=0$ with $I(\omega_1)=0$, and the sharper empirical bound: for $d\ge 2$ the smoothing argument
+of Corollary~\ref{cor:moment-bodies}(3) applies with cost
+$O((\log d)/d)$, while for $d=1$ the estimate follows from
+$W_1(\eta_A,\omega_1)\le\operatorname{diam}(J_2)$ and
+$\log(2d)/d=\log 2$. To verify that $\min_{\KK(J_2)}L=0$ is indeed
+attained, take for each odd prime $p$ the primitive irreducible minimal
+polynomial of $u_p=4+2\cos(2\pi/p)\in[2,6]$; its conjugates $u$ are
+distinct for distinct primes $p$. Lifting each conjugate $u$ to the two
+roots of $X^2-uX+1=0$ inside $J_2=[3-2\sqrt{2},3+2\sqrt{2}]$
+produces a monic integer polynomial whose roots distribute via Riemann
+sums toward $\omega_1$, with mean logarithm $0$ by reciprocal pairing and
+nonzero resultant against any fixed polynomial for large $p$, so
+$\omega_1\in\KK(J_2)$ and $L(\omega_1)=0$ (consistent with Kedlaya \cite{Kedlaya}).
+
+Finally, for the arcsine measure $\beta_q$ of $J_q$, $U_{\beta_q}(x)=\frac12\log q$
+on $J_q$ (since $|J_q|=4\sqrt{q}$) and $L(\beta_q)=\log q$ (by averaging
+$\log|\sqrt{q}+e^{it}|^2$ over the unit circle, since $J_q$ is parameterized
+by $q+1+2\sqrt{q}\cos t=|\sqrt{q}+e^{it}|^2$). Hence $I(\beta_q)=\tfrac12\log q$,
+$I(\omega_c,\beta_q)=\tfrac12\log q$, $-I(\omega_c-\beta_q)=\tfrac12\log\big(\frac{q}{q-1}\big)$,
+$-I(\mu-\beta_q)=\tfrac12\log q-I(\mu)$, and
+$-I(\mu-\beta_q,\omega_c-\beta_q)=\tfrac12(\log q-L(\mu))$.
+Applying Cauchy--Schwarz to the nonnegative bilinear form $-I(\cdot,\cdot)$
+on zero-mass measures (Lemma~\ref{lem:spherical}(2)) gives the second
+inequality in \eqref{eq:abelian-EF}.
+\end{proof}
+
+\subsection{Nonarithmetic systems and sharpness counterexamples}\label{subsec:sharpness}
+We conclude the analytic-faces part by illustrating the flexibility of
+\eqref{eq:sep1}--\eqref{eq:sep2} and the necessity of every hypothesis
+in Theorem~\ref{thm:faces}.
+
+\begin{ex}[Incomplete and nonalgebraic separated systems]\label{ex:nonarith}
+Theorem~\ref{thm:faces} persists if one deletes arbitrary constraints
+from the arithmetic model while explicitly retaining $I(\mu)\ge0$ in
+$\KK(J)$. Nonalgebraic systems include $Z_i=\{\pi+2i\}$ ($i\ge 1$) with
+$\ell_i=0$ (and optionally $\{0\}$), or the system obtained by translating
+all roots of all primitive irreducible integer polynomials by a fixed
+transcendental real number (preserving \eqref{eq:sep1}--\eqref{eq:sep2}
+and local finiteness under translation back).
+\end{ex}
+
+\begin{ex}[A continuum exposed face for the complete arithmetic system]\label{ex:continuum-face}
+Take $J=[1/10,10]$ and $F(x)=\log x$ with the complete arithmetic
+system. For each $6<t\le 8$, let $\tau_t$ be the arcsine probability
+measure on $[2,t]$, and lift $\tau_t$ above $u\in[2,t]$ with equal
+weights $1/2$ to the two roots of $x^2-ux+1=0$ in $J$ (the extreme
+roots at $u=8$ are $4\pm\sqrt{15}\in J$). Call this probability measure
+$\sigma_t$. Then $\int_J\log x\,\dd\sigma_t=0$ by reciprocal pairing,
+and $2U_{\sigma_t}(z)=\log|z|+U_{\tau_t}(z+1/z)$ for $z\ne 0$. For any
+nonzero $P\in\Z[X]$ of leading coefficient $A_P$ with $P(0)\ne 0$,
+summing over its roots gives
+\[
+ 2\int_J\log|P(x)|\,\dd\sigma_t(x)\ge\log|A_P|+\log|P(0)|\ge 0,
+\]
+because $U_{\tau_t}\ge\log((t-2)/4)>0$ everywhere on $\C$. Since
+$\int\log|X|\,\dd\sigma_t=0$, each $\sigma_t$ belongs to $\KK(J)$, with
+distinct supports and strictly positive energy $I(\sigma_t)=\frac12\log((t-2)/4)>0$.
+Thus $F(x)=\log x$ is a nonconstant analytic field admitting a continuum
+of positive-energy minimizers, showing that alternative~(1) in
+Theorem~\ref{thm:faces} cannot be eliminated even for the complete
+arithmetic system. By contrast, at $t=6$ on the smaller interval
+$J_2=[3-2\sqrt2,3+2\sqrt2]$, $\sigma_6=\omega_1$ has energy zero and is
+the unique minimizer by Corollary~\ref{cor:abelian}(3), even though
+\eqref{eq:exact-face} holds there with $B=\{X\}$; hence alternatives~(1)
+and~(2) in Theorem~\ref{thm:faces} can overlap.
+\end{ex}
+
+\begin{ex}[Failure of Theorem~\ref{thm:faces} for $C^\infty$ fields]\label{ex:smooth-counter}
+Analyticity cannot be relaxed to $C^\infty$ smoothness. On $J=[0,12]$
+with the complete arithmetic system, set $F(x)=0$ on $[0,8]$ and
+$F(x)=\exp(-1/(x-8)^2)$ on $(8,12]$. Then $F\in C^\infty(J)$ and the
+arcsine measures of $[0,6]$ and $[1,8]$ are both minimizers in $\KK(J)$
+with strictly positive energy, whereas \eqref{eq:exact-face} cannot hold
+because its right-hand side is real analytic on $J$.
+\end{ex}
+
+
+\section{Solution of Conjectures~9.1 and~9.2 at the Schur--Siegel--Smyth trace minimum}\label{sec:trace}
+
+We now instantiate Theorem~\ref{thm:engine} on the unbounded half-line
+$X=[0,\infty)$ with $F(x)=x$, $H=0$, and the complete polynomial
+system \eqref{eq:smith-dual}. Notice that the global Poisson estimate
+Lemma~\ref{lem:poisson-halfline} provides condition~(R1) of
+Theorem~\ref{thm:engine} with $\beta=1/2$, $r_0=e^{-1}$, and absolute
+constant $C_2$. It remains to verify condition~(R2) for the retained
+rational derivatives on $[0,R]$ via random disk sampling.
+
+\begin{lem}[Random disk bound for rational derivatives]\label{lem:trace-disk-sample}
+Let $C_0$ be the budget constant in \eqref{eq:trace-budget}, let $R\ge 1$,
+and suppose $\tau$ is a probability measure supported on $I_0=[0,R]$
+satisfying \eqref{eq:tau-potential} with constant $L$ and hence also
+\begin{equation}\label{eq:tau-potential-bilateral}
+ \sup_{z\in\C}\big|U_\tau(z)-L(z)\big|\le L',
+\end{equation}
+where $L'=\max(L+\log(3R+1),\log 2)$ and $L(z)=\log^+|z|$. For any
+finite dual inequality \eqref{eq:smith-dual} and any $s>0$, put
+$A_s=\{P\in F_n:t_P:=\log^+(1/a_{n,P})\le s\}$, $D_s=\sum_{P\in A_s}d_P$,
+and $f_s(x)=x-\lambda_n-\sum_{P\in A_s}a_{n,P}\log|P(x)|$. Then
+away from the roots in $A_s$, the derivative $g_s=f_s'$ satisfies
+\begin{equation}\label{eq:trace-R2}
+ \int_{[0,R]}\log^-|g_s(x)|\,\dd\tau(x)\le C_*(D_s+1),\qquad
+ \#\{x\in[0,R]:g_s(x)=u\}\le D_s\quad(|u|\le 1/2),
+\end{equation}
+where $C_*$ depends only on $C_0,R,L$.
+\end{lem}
+\begin{proof}
+First verify \eqref{eq:tau-potential-bilateral}: if $|z|\le 2R+1$, then
+for all $w\in[0,R]$ one has $|z-w|\le 3R+1$ and hence
+$-L\le U_\tau(z)\le\log(3R+1)$, while $0\le L(z)\le\log(2R+1)$; if
+$|z|>2R+1$, then $\tfrac12|z|\le|z-w|\le\tfrac32|z|$ for $w\in[0,R]$
+and hence $|U_\tau(z)-\log|z||\le\log 2$.
+
+If $A_s=\varnothing$, then $g_s\equiv 1$ and \eqref{eq:trace-R2} is trivial.
+Assume $A_s\ne\varnothing$. Away from its poles,
+\[
+ g_s(x)=1-\sum_{P\in A_s}a_{n,P}\sum_{P(\alpha)=0}\frac{1}{x-\alpha}
+ =\frac{\prod_{\beta\in Z}(x-\beta)}{\prod_{\alpha\in W}(x-\alpha)},
+\]
+a quotient of two monic real polynomials of degree $D_s$, with
+multisets of zeros $Z$ and poles $W$ (retaining canceled factors if
+any). Because $g_s(z)\to 1$ as $|z|\to\infty$ while $|u|\le 1/2$, the
+equation $g_s(x)=u$ clears denominators to a nonzero polynomial of degree
+$D_s$, yielding the second bound in \eqref{eq:trace-R2}.
+
+To prove the logarithmic integral bound, put $R_1=\max(8C_0,1)$ and let
+$z$ be uniformly distributed on the complex disk $D(0,R_1)$. For every
+$\alpha\in\C$, integrating over $|z-\alpha|\le R_1$ in polar coordinates
+and over the complement $|z-\alpha|>R_1$ gives
+\[
+ \mathbb E|z-\alpha|^{-1}\le\frac{1}{\pi R_1^2}\left(\int_0^{R_1}2\pi\,\dd r+\frac{\pi R_1^2}{R_1}\right)
+ =\frac{3}{R_1}.
+\]
+By \eqref{eq:trace-budget}, $\mathbb E\sum_{P\in A_s}a_{n,P}\sum_\alpha|z-\alpha|^{-1}\le 3C_0/R_1\le 3/8$,
+so $|g_s(z)|\ge 1/2$ holds with probability at least $1/4$ by Markov's
+inequality. On the other hand, for every $\alpha\in\C$, the integral
+$\mathbb E\big(L(\alpha)-\log|z-\alpha|\big)_+$ is bounded uniformly by a
+constant $A_1(R_1)$ (bounded by $\log 2$ when $|\alpha|>2R_1$, and by
+local integrability of $\log^-$ plus $\log(2R_1)$ when $|\alpha|\le 2R_1$).
+Summing over $\alpha\in W$ gives
+$\mathbb E\sum_{\alpha\in W}(L(\alpha)-\log|z-\alpha|)_+\le A_1(R_1)D_s$,
+so with probability greater than $7/8$ this sum is at most $8A_1(R_1)D_s$.
+Intersecting the two events produces a point $z\in D(0,R_1)\setminus(Z\cup W)$
+with $|g_s(z)|\ge 1/2$ and
+$\sum_{\alpha\in W}(L(\alpha)-\log|z-\alpha|)_+\le 8A_1(R_1)D_s$.
+Since $\log|z-\beta|\le \log(1+R_1)+L(\beta)$ at each $\beta\in Z$,
+taking the logarithm of $g_s(z)$ yields
+\[
+ \sum_{\beta\in Z}L(\beta)-\sum_{\alpha\in W}L(\alpha)\ge -C_1(D_s+1)
+\]
+for a constant $C_1$ depending only on $C_0$. By \eqref{eq:tau-potential-bilateral},
+\[
+ \int_{[0,R]}\log|g_s(x)|\,\dd\tau(x)
+ =\sum_{\beta\in Z}U_\tau(\beta)-\sum_{\alpha\in W}U_\tau(\alpha)
+ \ge -(C_1+2L')(D_s+1).
+\]
+On the other hand, for every $x\in[0,R]\setminus W$, using
+$\sum_{P\in A_s}a_{n,P}d_P\le C_0$ gives
+$|g_s(x)|\le 1+C_0\max_{\alpha\in W}|x-\alpha|^{-1}\le (1+C_0)\max(1,\max_{\alpha\in W}|x-\alpha|^{-1})$,
+and hence
+\[
+ \int_{[0,R]}\log^+|g_s(x)|\,\dd\tau(x)
+ \le\log(1+C_0)+\sum_{\alpha\in W}\int_{[0,R]}\log^-|x-\alpha|\,\dd\tau(x)
+ \le\log(1+C_0)+L D_s.
+\]
+Subtracting the previous lower bound proves
+$\int_{[0,R]}\log^-|g_s|\,\dd\tau=\int_{[0,R]}\log^+|g_s|\,\dd\tau-\int_{[0,R]}\log|g_s|\,\dd\tau\le C_*(D_s+1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trace} and Corollary~\ref{cor:os}]
+Let $\mu$ be an arithmetic probability measure on $[0,\infty)$ with
+$\int_0^\infty x\,\dd\mu(x)\le\lambda+\delta$, where $0<\delta\le\delta_0<1$.
+By Proposition~\ref{prop:det-energy} with $H=0$, $\mu$ is atomless,
+$\log|x-y|\in L^1(\mu\otimes\mu)$, and $I(\mu)\ge 0$. Since
+$\log^+|x-y|\le x+y$ on $[0,\infty)^2$, we have
+$\iint\log^+|x-y|\,\dd\mu(x)\,\dd\mu(y)\le 2(\lambda+1)$, and therefore
+\[
+ \iint\log^-|x-y|\,\dd\mu(x)\,\dd\mu(y)
+ =\iint\log^+|x-y|\,\dd\mu(x)\,\dd\mu(y)-I(\mu)
+ \le 2(\lambda+1).
+\]
+Put $R=8(\lambda+1)$ and $I_0=[0,R]$. By Markov's inequality,
+$\mu([0,R])\ge 1-(\lambda+1)/R=7/8\ge 3/4$, so Lemma~\ref{lem:good-tau}
+produces a probability measure $\tau\le 2\mu$ supported on $I_0=[0,R]$
+satisfying \eqref{eq:tau-potential} with an absolute constant $L$.
+
+Set $T=\tfrac13\sqrt{\log(1/\delta)}$ and choose $\delta_0>0$ small
+enough that $T\ge T_0$ (for the threshold $T_0$ in Theorem~\ref{thm:engine})
+and $2\delta\le e^{-4T^2}$. Choose an index $n$ in \eqref{eq:smith-dual}
+with $\lambda_n\ge\lambda-\delta$, so that
+$\epsilon=\int_0^\infty x\,\dd\mu(x)-\lambda_n\le 2\delta\le e^{-4T^2}$.
+By Lemma~\ref{lem:poisson-halfline} ($\beta=1/2$, $r_0=e^{-1}$) and
+Lemma~\ref{lem:trace-disk-sample} ($c_0=1/2$), hypotheses (R1)--(R2) of
+Theorem~\ref{thm:engine} hold with absolute constants (depending only on
+the fixed bounds $C_0,C_2,\lambda$). Theorem~\ref{thm:engine} yields
+\[
+ I(\mu)\le\frac{K_0}{\log T}\le\frac{C}{\log\log(1/\delta)},
+\]
+proving \eqref{eq:trace-energy}.
+
+We next deduce Corollary~\ref{cor:os}. Recall that \cite{Smith} supplies
+at least one arithmetic probability measure of mean $\lambda$. Let $\mu$
+be any arithmetic probability measure on $[0,\infty)$ of finite first
+moment with $\int_0^\infty x\,\dd\mu(x)=\lambda$. As noted after
+\eqref{eq:trace-budget}, there is an absolute $R_*<\infty$ such that
+$x-F_n(x)\ge x/2$ for all $x\ge R_*$ and all $n$. Integrating against
+$\mu$ and using arithmeticity gives
+\[
+ \frac12\int_{[R_*,\infty)}x\,\dd\mu(x)
+ \le\int_{[0,\infty)}\big(x-F_n(x)\big)\,\dd\mu(x)
+ \le\lambda-\lambda_n\longrightarrow 0\qquad(n\to\infty),
+\]
+whence $\mu([R_*,\infty))=0$; thus every arithmetic minimizer is
+compactly supported on $[0,R_*]$. Applying \eqref{eq:trace-energy} as
+$\delta\downarrow 0$ gives $I(\mu)\le 0$, and Proposition~\ref{prop:det-energy}
+gives $I(\mu)\ge 0$, so $I(\mu)=0$. If $\mu_1,\mu_2$ are two arithmetic
+minimizers of mean $\lambda$, then $(\mu_1+\mu_2)/2$ is also an
+arithmetic minimizer, so Corollary~\ref{cor:midpoint} (with $H_1=H_2=0$)
+forces $-I(\mu_1-\mu_2)=4I((\mu_1+\mu_2)/2)=0$, giving $\mu_1=\mu_2$ by
+Lemma~\ref{lem:spherical}(2). This proves Corollary~\ref{cor:os}.
+
+Finally, let $\mu_*$ be the unique minimizer (supported on $[0,R_*]$)
+and let $\mu$ be any arithmetic probability measure on $[0,\infty)$ with
+$\int x\,\dd\mu\le\lambda+\delta$ ($0<\delta\le\delta_0$). Integrating
+$x-F_n(x)\ge\frac12 x\mathbb I_{x>R_*}$ against $\mu$ and letting
+$n\to\infty$ ($\lambda_n\to\lambda$) yields the tail bound
+$\int_{(R_*,\infty)}x\,\dd\mu(x)\le 2\delta$. Moreover,
+$\bar\mu=(\mu+\mu_*)/2$ is arithmetic with mean $\le\lambda+\delta/2$,
+so \eqref{eq:trace-energy} and Corollary~\ref{cor:midpoint} give
+$-I(\mu-\mu_*)\le 4I(\bar\mu)\ll 1/\log\log(1/\delta)$. Applying
+Lemma~\ref{lem:wasserstein} (bound \eqref{eq:w1-halfline} with $R_0=\max(R_*,1)$
+and $\eta_0=2\delta$) proves \eqref{eq:trace-w1}.
+\end{proof}
+
+\begin{rem}\label{rem:trace-vs-faces}
+Once compactness of $\supp(\mu_*)\subset[0,R_*]$ is established,
+Corollary~\ref{cor:os} also drops out as an instance of
+Theorem~\ref{thm:faces} on $J=[0,\max(R_*,5)]$: $F'(x)=1$ cannot equal
+a logarithmic derivative sum of polynomials without zeros in $J$, so
+uniqueness and zero energy follow from Theorem~\ref{thm:faces}(2). The
+direct proof of Theorem~\ref{thm:trace} above is stronger in that it
+avoids any support diameter assumption for near-minimizers. Similarly, by Theorem~\ref{thm:trace} (or Theorem~\ref{thm:faces}
+when uniformly compactly supported), any sequence of arithmetic measures
+on $[0,\infty)$ whose means tend to $\lambda$ converges weakly to
+$\mu_*$, and by Proposition~\ref{prop:trace-finite} the same holds for
+empirical root distributions of distinct monic irreducible polynomials
+with nonnegative real roots.
+\end{rem}
+
+
+\section{Finite conjugate sets, exceptional polynomials and logarithmic statistics}\label{sec:trace-stats}
+
+We now extract quantitative consequences of Theorem~\ref{thm:trace} and
+the regularized dual inequality \eqref{eq:poisson-halfline} for actual
+totally positive algebraic integers.
+
+\begin{prop}[Quantitative transfer to finite conjugate sets]\label{prop:trace-finite}
+Let $R\in\Z[X]$ be monic irreducible of degree $d\ge 2$ with positive
+real roots $x_1,\ldots,x_d$, empirical measure $\eta_R=d^{-1}\sum_{j=1}^d\delta_{x_j}$,
+and mean $m_R=d^{-1}\sum_{j=1}^d x_j\le 3$. Then there exists a compactly
+supported arithmetic probability measure $\widetilde\eta$ on $[0,\infty)$
+such that
+\begin{equation}\label{eq:trace-finite-1}
+ W_1(\eta_R,\widetilde\eta)\ll\frac{\log d}{d},\qquad
+ \frac{\log|\disc R|}{d^2}\le I(\widetilde\eta)+O\!\left(\frac{\log d}{d}\right).
+\end{equation}
+In particular, $m_R\ge\lambda-O((\log d)/d)$; putting $q_R=(m_R-\lambda)_++C(\log d)/d$
+for a sufficiently large absolute constant $C$, as $q_R\downarrow 0$ one has
+\begin{equation}\label{eq:trace-finite-2}
+ W_1(\eta_R,\mu_*)\ll\frac{1}{\sqrt{\log\log(1/q_R)}},\qquad
+ \frac{\log|\disc R|}{d^2}\ll\frac{1}{\log\log(1/q_R)}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Set $y=d^{-2}\le 1/4$ and let $V$ have the Cauchy density $p_y(t)\,\dd t$
+conditioned on $|t|\le 1$. For each $x\ge 0$, define $\nu_x=\operatorname{Law}((\sqrt{x}+V)^2)$
+supported on $[0,\infty)$. By \eqref{eq:cauchy-linear} and conditioning
+on $|t|\le 1$ (which has probability $\ge 1/2$), together with
+$\int_{|t|>1}\log(1+|t|/y)\,p_y(t)\,\dd t\ll y\log(2/y)$, every $z\in\C$
+and $x\ge 0$ satisfy
+\begin{equation}\label{eq:nu-x-pot}
+ U_{\nu_x}(z)\ge\log\max(y^2,|x-z|)-b,
+\end{equation}
+where $b=C' y\log(2/y)$ for an absolute constant $C'$ (applying
+\eqref{eq:cauchy-linear} to $\sqrt{x}\pm\sqrt{z}$ and adding). Form
+$\nu=d^{-1}\sum_{j=1}^d\nu_{x_j}$. For any primitive irreducible $P\in\Z[X]$
+distinct up to sign from $R$, integrality of $\Res(R,P)$ gives
+$\int\log|P|\,\dd\nu\ge d^{-1}\log|\Res(R,P)|-b\deg P\ge -b\deg P$.
+For $R$ itself, separating the $d$ diagonal terms ($2\log y$ each) from
+the off-diagonal terms gives $\int\log|R|\,\dd\nu\ge 2\log y-bd$. Since
+the arcsine law $\omega_{[0,8]}$ on $[0,8]$ satisfies $U_{\omega_{[0,8]}}\ge\log 2$,
+setting
+\[
+ h=\frac{b+2\log(1/y)/d}{\log 2}\asymp\frac{\log d}{d},\qquad
+ \widetilde\eta=\frac{\nu+h\,\omega_{[0,8]}}{1+h}
+\]
+produces a compactly supported arithmetic probability measure
+$\widetilde\eta$ on $[0,\infty)$. Using $d^{-1}\sum_j\sqrt{x_j}\le\sqrt{m_R}\le\sqrt{3}$
+and $\mathbb E|V|\ll y\log(2/y)$ gives $W_1(\eta_R,\nu)\ll y\log(2/y)$,
+and mixing with $\omega_{[0,8]}$ costs $O(h)$ in $W_1$, proving the first
+estimate in \eqref{eq:trace-finite-1}.
+
+Applying \eqref{eq:nu-x-pot} in both variables gives
+$I(\nu_{x_i},\nu_{x_j})\ge\log|x_i-x_j|-2b$ for $i\ne j$ and
+$I(\nu_{x_i})\ge 2\log y-b$ on the diagonal, whence
+$I(\nu)\ge d^{-2}\log|\disc R|+2d^{-1}\log y-2b$. Because $I(\omega_{[0,8]})=\log 2>0$
+and $I(\nu,\omega_{[0,8]})\ge\log 2>0$, we have $I(\nu)\le (1+h)^2 I(\widetilde\eta)$
+and $I(\widetilde\eta)$ is bounded above by twice its bounded first moment,
+proving the second estimate in \eqref{eq:trace-finite-1}. Combining
+$\int x\,\dd\widetilde\eta=m_R+O((\log d)/d)$ with \eqref{eq:smith-dual}
+gives $m_R\ge\lambda-O((\log d)/d)$, and Theorem~\ref{thm:trace} applied
+to $\widetilde\eta$ together with the triangle inequality yields
+\eqref{eq:trace-finite-2}.
+\end{proof}
+
+\begin{prop}[Exceptional polynomials and minimizer support gaps]\label{prop:trace-exceptional}
+Let $\EE$ be the family of distinct monic irreducible polynomials
+$R\in\Z[X]$ having all roots in $[0,\infty)$ and normalized trace
+$m_R<\lambda$. Set $\Delta_R=\lambda-m_R>0$. Then for every fixed
+$H>\max(4C_2,2\lambda,1)$ (with $C_2$ from Lemma~\ref{lem:poisson-halfline}),
+\begin{equation}\label{eq:trace-summability}
+ \sum_{R\in\EE}\frac{\deg R\cdot\Delta_R}{\log(H/\Delta_R)}<\infty.
+\end{equation}
+In particular, the sum of the degrees of all $R\in\EE$ with
+$m_R\le\lambda-u$ is $o(u^{-1}\log(H/u))$ as $u\downarrow 0$. Moreover,
+there is an absolute constant $c>0$ such that for every $R\in\EE$ and
+every root $z$ of $R$, any arithmetic probability measure $\mu$ of mean
+at most $\lambda+\delta$ ($\delta\ge 0$) satisfies
+\begin{equation}\label{eq:support-gap}
+ \mu\big\{x\in[0,\infty):|x-z|<c(\Delta_R/\log(H/\Delta_R))^2\big\}
+ \le\frac{8\log(H/\Delta_R)}{\Delta_R}\,\delta.
+\end{equation}
+In particular, $\supp(\mu_*)$ stays at distance at least
+$c(\Delta_R/\log(H/\Delta_R))^2$ from every root of $R\in\EE$ (and hence
+is bounded away from $0$, as $X\in\EE$).
+\end{prop}
+\begin{proof}
+By the arithmetic-geometric mean inequality $\lambda\ge 1$, while
+testing \eqref{eq:smith-dual} against the equilibrium measure on $[0,4]$
+(whose potential is everywhere nonnegative and whose mean is $2$) shows
+$\lambda\le 2$. Hence $m_R\ge 0$ implies $\Delta_R\le\lambda$ and
+$y:=\Delta_R/H\in(0,1/2)$. Averaging \eqref{eq:poisson-halfline} ($r=y^2$,
+with $a_{n,R}:=0$ if $R\notin F_n$) over the roots $z$ of $R$ yields
+\[
+ \lambda_n-m_R\le C_2 y+a_{n,R}\left(2\log(1/y)-\frac{\log|\disc R|}{d_R}\right)
+ \le C_2 y+2a_{n,R}\log(1/y),
+\]
+because every factor $P\ne R$ contributes at least $0$ by integrality
+of $\Res(R,P)$, and $\sum_{R(z)=0}\log|R'(z)|=\log|\disc R|\ge 0$
+(including $d_R=1$). For any finite subfamily $S\subset\EE$, taking $n$
+large enough that $\lambda-\lambda_n\le\Delta_R/4$ simultaneously for all
+$R\in S$ gives $a_{n,R}\ge\Delta_R/(4\log(H/\Delta_R))$ (since $C_2 y\le\Delta_R/4$).
+Multiplying by $d_R$, summing over $R\in S$, and applying
+\eqref{eq:trace-budget} proves \eqref{eq:trace-summability} uniformly in
+$S$. Removing a large finite subfamily leaves an arbitrarily small tail
+of \eqref{eq:trace-summability}, and monotonicity of $u\mapsto u/\log(H/u)$
+on $(0,H/e]$ yields the degree-sum bound $o(u^{-1}\log(H/u))$.
+
+For \eqref{eq:support-gap}, set $k=\Delta_R/(4\log(H/\Delta_R))$ and choose
+$y_0=k/(2(C_2+1))\in(0,1/2)$. For any root $z$ of $R$ and any $x\ge 0$ with
+$|x-z|<y_0^2/4$, in \eqref{eq:poisson-halfline} with $r=y_0^2$ the
+regularized term at $w=z$ exceeds $\log|x-z|$ by
+$\log(y_0^2/|x-z|)>\log 4>1$, while all other terms increase
+nonnegatively. Combining \eqref{eq:poisson-halfline} with $a_{n,R}\ge k$
+for large $n$ therefore gives
+\[
+ x-F_n(x)\ge a_{n,R}\log(y_0^2/|x-z|)-C_2 y_0\ge k-C_2 y_0\ge\frac{k}{2}
+\]
+throughout $\{|x-z|<y_0^2/4\}$ away from roots of $F_n$. Since $\mu$
+has no atoms, integrating gives $(k/2)\mu(\{|x-z|<y_0^2/4\})\le\int(x-F_n(x))\,\dd\mu(x)\le\lambda+\delta-\lambda_n$.
+Letting $n\to\infty$ proves \eqref{eq:support-gap} with $c=1/(64(C_2+1)^2)$.
+Since $\lambda\ge 1$ by the arithmetic-geometric mean inequality, $R=X$
+belongs to $\EE$ with $\Delta_X=\lambda$, isolating $\supp(\mu_*)$ from $0$.
+\end{proof}
+
+\begin{rem}\label{rem:qy-compare}
+Notice that Qu and Yang \cite[Propositions~10.2--10.3]{QY} obtained a
+bound for each fixed exceptional polynomial and qualitative exclusion
+including $0$; Proposition~\ref{prop:trace-exceptional} refines this
+to uniform dependence on $\Delta_R$, simultaneous summability
+\eqref{eq:trace-summability}, and the explicit gap $c(\Delta_R/\log(H/\Delta_R))^2$.
+\end{rem}
+
+\begin{prop}[Discriminant and resultant limits]\label{prop:trace-disc-res}
+Let $(R_n)$ and $(S_n)$ be two sequences of monic irreducible
+polynomials in $\Z[X]$ of degrees $d_n,e_n\ge 1$, without repetition
+within either sequence, having all roots in $[0,\infty)$ and normalized
+traces tending to $\lambda$. Then
+\begin{equation}\label{eq:disc-res-limits}
+ \frac{\log|\disc R_n|}{d_n^2}\longrightarrow 0,\qquad
+ \frac{\log|\Res(R_n,S_n)|}{d_n e_n}\longrightarrow 0,
+\end{equation}
+where the resultant limit assumes $R_n\ne S_n$ eventually.
+\end{prop}
+\begin{proof}
+Since bounded degree and bounded trace allow only finitely many monic
+integer polynomials, $d_n\to\infty$ and $e_n\to\infty$. Both quantities
+in \eqref{eq:disc-res-limits} are nonnegative by integrality. Let
+$a(x)=\log(1+x^2)$ and $L(x,y)=a(x)+a(y)-2\log|x-y|$ off the diagonal.
+From Lemma~\ref{lem:spherical}(2) (with $T_N$ restricted to $\R$), the
+continuous bounded nonnegative functions
+\[
+ B_N(x,y):=\min(1,N|x-y|)\sum_{k=1}^N\frac{\big(1-(x-y)^2 e^{-a(x)-a(y)}\big)^k}{k}
+\]
+vanish on the diagonal $\{x=y\}$ and increase monotonically to $L(x,y)$
+off it. Because the diagonal contributions vanish in $B_N$, averaging
+$L$ over the root pairs of $R_n$ (assigning $0$ to $x=y$) and over the
+root pairs $(x,y)$ of $R_n\times S_n$ gives
+\[
+ 2\frac{\log|\disc R_n|}{d_n^2}\le \iint \big(a(x)+a(y)-B_N(x,y)\big)\,\dd\eta_{R_n}(x)\,\dd\eta_{R_n}(y),
+\]
+and similarly $2\log|\Res(R_n,S_n)|/(d_n e_n)\le\iint(a(x)+a(y)-B_N(x,y))\,\dd\eta_{R_n}(x)\,\dd\eta_{S_n}(y)$.
+Since $a(x)=o(x)$ as $x\to\infty$ and the first moments of $\eta_{R_n},\eta_{S_n}$
+are bounded, Remark~\ref{rem:trace-vs-faces} implies $\eta_{R_n}\rightharpoonup\mu_*$,
+$\eta_{S_n}\rightharpoonup\mu_*$, and $\int a\,\dd\eta_{R_n}\to\int a\,\dd\mu_*$.
+Passing first to the limit $n\to\infty$ for fixed $N$ and then letting
+$N\to\infty$ by monotone convergence (noting $\mu_*$ is atomless so the
+diagonal has measure zero) bounds both limsups by $2I(\mu_*)=0$.
+\end{proof}
+
+
+\section{Extensions to weighted integer Chebyshev problems below capacity one}\label{sec:cheb}
+
+We now show how the same unified framework governs Theorem~\ref{thm:cheb},
+interval low-orbit activation, and unconstrained complex-orbit
+equidistribution on regular compact sets $K\subset\R$ of capacity $0<c<1$.
+
+\subsection{Proof of Theorem~\ref{thm:cheb}}\label{subsec:proof-cheb}
+Fix $K\subset\R$ compact of capacity $0<c<1$ satisfying the Hölder Green
+condition $g_K(z)\le C\dist(z,K)^\alpha$ ($\alpha\in(0,1]$) and an
+entire field $F$ real on $\R$. We first establish the annulus residue
+area lower bound supplying hypothesis~(R2) of Theorem~\ref{thm:engine}.
+
+\begin{lem}[Annulus residue bound]\label{lem:cheb-annulus}
+Let $C_0$ be the budget constant in \eqref{eq:cheb-budget}, choose
+$R>\max\big(e^{4C_0},1+\sup_{x\in K}|x|\big)$, and set
+$\Omega=\{|z|<3R\}$ and $K_0=\{R\le|z|\le 2R\}\subset\Omega$. For any
+retained sublist $A_s$ of a dual certificate in Proposition~\ref{prop:cheb-dual}
+of mass $M_s^{\mathrm{ret}}:=\sum_{i\in A_s}a_i d_i\ge 1/2$, the
+Cauchy discrepancy $g_s(z)=F'(z)-\CC\rho_s(z)$ (with
+$\rho_s=\sum_{i\in A_s}a_i\sum_{P_i(w)=0}\delta_w$) satisfies $|g_s|\ge c_1$
+on a subset of $K_0$ of planar area at least $\eta$, where $c_1,\eta>0$
+depend only on $K,F,R$.
+\end{lem}
+\begin{proof}
+Since $\rho_s(\C)=\sum_{i\in A_s}a_i d_i\ge 1/2$ while
+$\int\log^+|w|\,\dd\rho_s(w)\le C_0$ by \eqref{eq:cheb-budget}, Markov's
+inequality gives $\rho_s(\{|z|>R\})\le C_0/\log R < 1/4$, so
+$\rho_s(\{|z|<r\})\ge 1/4$ for every $r\in(R,2R)$. By the residue
+theorem and holomorphy of $F'$, for almost every $r\in(R,2R)$ (avoiding
+the finitely many poles of $\rho_s$),
+\[
+ \left|\oint_{|z|=r} g_s(z)\,\dd z\right|
+ =2\pi\rho_s(\{|z|<r\})\ge\frac{\pi}{2}.
+\]
+Integrating over $r\in(R,2R)$ gives $\int_{K_0}|g_s(z)|\,\dd A(z)\ge\pi R/2$.
+On the other hand, for any measurable subset $E\subset K_0$ of planar
+area $b=|E|$ and any $w\in\C$, splitting at distance $\sqrt{b}$ from $w$
+gives
+\[
+ \int_E\frac{\dd A(z)}{|z-w|}
+ \le \int_{|z-w|<\sqrt{b}}\frac{\dd A(z)}{|z-w|}+\frac{b}{\sqrt{b}}
+ =(2\pi+1)\sqrt{b}.
+\]
+Set $c_1:=\pi R/(4A(K_0))$ and $B=\{z\in K_0:|g_s(z)|\ge c_1\}$. Since
+$\int_{K_0\setminus B}|g_s|\,\dd A\le c_1 A(K_0)=\pi R/4$, we obtain
+$\int_B |g_s(z)|\,\dd A(z)\ge\pi R/4$. Using $\rho_s(\C)\le 1$ yields
+\[
+ \frac{\pi R}{4}\le\int_B |g_s(z)|\,\dd A(z)
+ \le b\sup_{K_0}|F'|+(2\pi+1)\sqrt{b},
+\]
+which forces $b=|B|\ge\eta>0$ for a constant $\eta$ depending only on $K,F,R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cheb}]
+First suppose $\mu\in\PP_{\mathrm{prob}}(K)$ satisfies
+$h(\mu)+\int_K F\,\dd\mu\le D(F)+\delta$ with $0<\delta\le\delta_0$ small,
+and put $H=h(\mu)$ and $E=I(\mu)+2H$. By Proposition~\ref{prop:cheb-dual},
+$H$ is bounded uniformly in $K,F$ and $E\ge 0$ by
+Proposition~\ref{prop:det-energy}. Since $\mu$ is supported on $K\subset[-R,R]$
+with $I(\mu)\ge -2H$, we have $\iint\log^-|x-y|\,\dd\mu(x)\,\dd\mu(y)\le\log^+(2R)+2H$,
+so Lemma~\ref{lem:good-tau} applied to $I_0=\hull(K)$ yields a
+probability measure $\tau\le 2\mu$ satisfying \eqref{eq:tau-potential}.
+
+Choose $T=\tfrac13\sqrt{\log(1/\delta)}$ (with $\delta_0$ small enough
+that $T\ge T_0$ and $2\delta\le e^{-4T^2}$) and select a dual
+certificate from Proposition~\ref{prop:cheb-dual} with $b\in[D(F)-\delta,D(F))$
+and $\sum_i a_i d_i=1$. Hypothesis~(R1) of Theorem~\ref{thm:engine} holds
+on $X=K$ with $\beta=\alpha$, radius parameter
+$\min(r_0,e^{-1})\in(0,e^{-1}]$ from Proposition~\ref{prop:cheb-dual},
+and $\widetilde\delta=2\delta$ by \eqref{eq:cheb-reg-bound}. For every
+$s\in[T,T^2]$ with deleted mass $M_s\le 1/2$, the retained mass satisfies
+$M_s^{\mathrm{ret}}=1-M_s\ge 1/2$, so Lemma~\ref{lem:cheb-annulus} and
+Proposition~\ref{prop:blaschke-zero} apply on $\Omega=\{|z|<3R\}$ with
+$K_0=\{R\le |z|\le 2R\}$ and $I_0=\hull(K)$ (noting that $F$ is entire
+and hence $C^1$ on an open neighborhood of $I_0$, while $\tau\le 2\mu$ is
+supported on $K\subset I_0$) to verify condition~(R2) with $c_0=c_1/2$.
+Applying Theorem~\ref{thm:engine} thus proves
+\[
+ 0\le I(\mu)+2h(\mu)\ll_{K,F}\frac{1}{\log\log(1/\delta)}.
+\]
+
+Existence of a minimizer in \eqref{eq:cheb-duality} follows from
+Proposition~\ref{prop:cheb-dual}. Letting $\delta\downarrow 0$ at any
+minimizer $\mu$ gives $I(\mu)+2h(\mu)=0$. Now let $\mu_1,\mu_2$ be any
+two near-minimizers with $h(\mu_j)+\int_K F\,\dd\mu_j\le D(F)+\delta$
+($j=1,2$), put $H_j=h(\mu_j)$, $\bar\mu=(\mu_1+\mu_2)/2$, and
+$\bar H=(H_1+H_2)/2$. By convexity of $h$, $\bar\mu$ is $\bar H$-admissible
+with $\bar H+\int_K F\,\dd\bar\mu\le D(F)+\delta$. Notice that the proof
+of the energy estimate above used only $\bar H$-admissibility of $\bar\mu$
+and $\bar H+\int_K F\,\dd\bar\mu\le D(F)+\delta$, not equality $\bar H=h(\bar\mu)$,
+so $E(\bar\mu,\bar H)=I(\bar\mu)+2\bar H\ll_{K,F}1/\log\log(1/\delta)$.
+By Corollary~\ref{cor:midpoint} and Lemma~\ref{lem:wasserstein} on
+$\hull(K)$,
+\[
+ -I(\mu_1-\mu_2)\le 4E(\bar\mu,\bar H)\ll_{K,F}\frac{1}{\log\log(1/\delta)},\qquad
+ W_1(\mu_1,\mu_2)\ll_{K,F}\frac{1}{\sqrt{\log\log(1/\delta)}}.
+\]
+Letting $\delta\downarrow 0$ for two minimizers forces
+$-I(\mu_1-\mu_2)=0$, hence $\mu_1=\mu_2$ by Lemma~\ref{lem:spherical}(2),
+proving uniqueness of $\mu_F$; setting $\mu_1=\mu$ and $\mu_2=\mu_F$
+proves \eqref{eq:cheb-rate}.
+
+Finally, let $G$ be a real Lipschitz function on $K$ with
+$\norm{G}_\infty+\Lip(G)>0$ small, and choose any minimizer $\mu_{F+G}$
+for $F+G$ supplied by Proposition~\ref{prop:cheb-dual}. We apply
+\eqref{eq:cheb-rate} at the unperturbed field $F$. Since $D(F+G)\le h(\mu_F)+\int(F+G)\,\dd\mu_F=D(F)+\int G\,\dd\mu_F$,
+while $D(F+G)\ge h(\mu_{F+G})+\int F\,\dd\mu_{F+G}-\norm{G}_\infty$,
+we have $h(\mu_{F+G})+\int F\,\dd\mu_{F+G}\le D(F)+2\norm{G}_\infty$.
+Comparing the inequalities
+\[
+ D(F)+\int_K G\,\dd\mu_{F+G}\le h(\mu_{F+G})+\int_K(F+G)\,\dd\mu_{F+G}=D(F+G)\le D(F)+\int_K G\,\dd\mu_F
+\]
+and applying \eqref{eq:cheb-rate} with $\delta=2\norm{G}_\infty$ yields
+\begin{align*}
+ \left|D(F+G)-D(F)-\int_K G\,\dd\mu_F\right|
+ &\le\left|\int_K G\,\dd(\mu_{F+G}-\mu_F)\right|
+ \le\Lip(G)W_1(\mu_{F+G},\mu_F)\\
+ &\ll_{K,F}\frac{\Lip(G)}{\sqrt{\log\log(1/(2\norm{G}_\infty))}},
+\end{align*}
+which is $o(\norm{G}_\infty+\Lip(G))$ as $\norm{G}_\infty+\Lip(G)\to 0$,
+proving Fr\'echet differentiability.
+\end{proof}
+
+\subsection{Low orbits and conjugate distributions on an interval}\label{subsec:cheb-interval}
+Specialize now to a compact interval $K=[a,b]$ of length $b-a<4$. Notice
+that on $K$, Lemma~\ref{lem:chart-smooth} applies after affinely
+rescaling from an interval of length $8$ (so $B$ is chosen at distance
+$(b-a)/2>0$ rather than $>2$, giving the same estimate with a constant
+depending on $K$).
+
+\begin{prop}[Activation and summability of low orbits]\label{prop:low-orbits}
+Let $K=[a,b]$ ($0<b-a<4$) and let $F$ be entire and real on $\R$. For a
+primitive irreducible polynomial $R\in\Z[X]$ of degree $d_R\ge 1$,
+positive leading coefficient $A_R$, and all roots in $K$, define
+$q_F(R)=(\log A_R)/d_R+\int_K F\,\dd\nu_R$ and $\Delta_R=D(F)-q_F(R)$,
+calling $R$ \emph{low} if $\Delta_R>0$. Let $C\ge 1$ be a uniform
+regularization constant such that every $b<D(F)$ admits a certificate
+$\sum a_i L_i^{t^2}(x)\le F(x)-b+C t$ on $K$ ($0<t\le 1$, where
+$L_i^{t^2}(x)=\log A_i+\sum_{P_i(w)=0}\log\max(t^2,|x-w|)$, e.g.\ via
+Lemma~\ref{lem:chart-smooth} with $r=t^2$). For each low $R$, set
+\[
+ t_R=\min\!\left\{\frac12,\,\frac{\Delta_R}{2C}\right\},\qquad
+ c_R=2\log\frac{1}{t_R}-\frac{\log|\disc R|+2\log A_R}{d_R},\qquad
+ \lambda_R=\frac{\Delta_R}{4c_R}.
+\]
+Then $c_R>0$, and for every finite set $S$ of distinct low polynomials and
+every $H$-admissible measure $\mu$ on $K$,
+\begin{equation}\label{eq:low-orbits}
+ \sum_{R\in S}d_R\lambda_R\le 1,\qquad
+ \sum_{R\in S}\lambda_R\left(\int_K\log|R|\,\dd\mu+H d_R\right)
+ \le H+\int_K F\,\dd\mu-D(F).
+\end{equation}
+In particular, every low test is tight ($\int\log|R|\,\dd\mu_F+h(\mu_F)d_R=0$)
+at the unique minimizer $\mu_F$, and for $0<\eta\le C$,
+$\sum_{\Delta_R\ge\eta} d_R\le 8\eta^{-1}\log(2C/\eta)$.
+\end{prop}
+\begin{proof}
+Averaging $\sum_i a_i L_i^{t^2}(x)\le F(x)-b+Ct$ over the roots of $R$
+uses $\nu_R(L_i^{t^2})\ge\nu_R(L_i)\ge -d_i(\log A_R)/d_R$ for $P_i\ne R$
+(by integrality of $\Res(R,P_i)$) together with
+\begin{align*}
+ \nu_R(L_R^{t^2})
+ &\ge\log A_R+2\log t+\frac{\log|\disc R|-(2d_R-2)\log A_R}{d_R}\\
+ &=2\log t-\log A_R+\frac{\log|\disc R|+2\log A_R}{d_R}
+\end{align*}
+(using $\log|\disc R|=(2d_R-2)\log A_R+\sum_{j\ne k}\log|\alpha_j-\alpha_k|$,
+retaining the $d_R$ diagonal terms $2\log t$, and setting $a_R=0$ if $R$
+is absent). Summing over $i$ and using $\sum_i a_i d_i=1$ yields
+\[
+ b-q_F(R)-Ct\le a_R\left(2\log(1/t)-\frac{\log|\disc R|+2\log A_R}{d_R}\right).
+\]
+Choosing $t=t_R$ and $b>D(F)-\Delta_R/4$ makes the left-hand side at
+least $\Delta_R/4>0$, forcing $c_R>0$ and $a_R\ge\lambda_R$. Summing
+against $\sum_i a_i d_i=1$ and $\sum_i a_i\bigl(\int_K\log|P_i|\,\dd\mu+H d_i\bigr)\le H+\int_K F\,\dd\mu-b$
+for a finite $S$ (choosing a common $b$ close to $D(F)$) and letting
+$b\uparrow D(F)$ proves \eqref{eq:low-orbits}. The degree bound follows
+from $c_R\le 2\log(1/t_R)\le 2\log(2C/\eta)$ when $\Delta_R\ge\eta$.
+\end{proof}
+
+\begin{cor}[Empirical limits for interval conjugates]\label{cor:interval-limits}
+Let $K=[a,b]$ ($0<b-a<4$) and let $F$ be entire real on $\R$. For any
+sequence of distinct primitive irreducibles $R_n\in\Z[X]$ of degrees
+$d_n$ and positive leading coefficients $A_n$ with all roots in $K$ and
+$q_F(R_n)\to D(F)$, one has
+\[
+ \nu_{R_n}\rightharpoonup\mu_F,\qquad
+ \frac{\log A_n}{d_n}\longrightarrow h(\mu_F),\qquad
+ \frac{\log|\disc R_n|}{d_n^2}\longrightarrow 0.
+\]
+Moreover, $\log|\Res(R_n,S_n)|/(d_n e_n)\to 0$ for any two such
+sequences with $R_n\ne S_n$ eventually, and
+$\log|\Res(R_n,R)|/d_n\to 0$ for every fixed low polynomial $R$.
+(For $K=[0,1]$ and $F=0$, $D(0)=-\log t_\Z([0,1])$.)
+\end{cor}
+\begin{proof}
+Rescaled chart smoothing (Lemma~\ref{lem:chart-smooth} with scale
+$y=d_n^{-2}$) produces a smoothed probability $\nu'_n$ on $K$ with
+$W_1(\nu'_n,\nu_{R_n})\ll_K (\log d_n)/d_n^2$ and
+$h(\nu'_n)\le (\log A_n)/d_n+C_K(\log d_n)/d_n$. Since distinct integer
+polynomials with roots in $K$ and bounded $(\log A_n)/d_n$ must have
+$d_n\to\infty$, Theorem~\ref{thm:cheb} yields
+\[
+ W_1(\nu_{R_n},\mu_F)\ll_{K,F}(\log\log(1/\epsilon_n))^{-1/2}\longrightarrow 0,
+ \qquad
+ \epsilon_n=(q_F(R_n)-D(F))_++C_{K,F}\frac{\log d_n}{d_n}.
+\]
+Since $\int F\,\dd\nu_{R_n}\to\int F\,\dd\mu_F$ and
+$q_F(R_n)\to D(F)=h(\mu_F)+\int F\,\dd\mu_F$, we obtain
+$(\log A_n)/d_n\to h(\mu_F)$. Truncating the logarithm in the proof of
+Proposition~\ref{prop:trace-disc-res} and using $I(\mu_F)=-2h(\mu_F)$
+cancels the leading-coefficient terms, giving the normalized discriminant
+and two-sequence resultant limits. For a fixed low $R$ and $R_n\ne R$,
+the resultant bound gives
+\[
+ d_R^{-1}d_n^{-1}\log|\Res(R_n,R)|\le d_R^{-1}\int_K\log|R|\,\dd\nu_{R_n}+\frac{\log A_n}{d_n},
+\]
+and truncation bounds the upper limit by
+$d_R^{-1}\int_K\log|R|\,\dd\mu_F+h(\mu_F)=0$ by Proposition~\ref{prop:low-orbits}.
+\end{proof}
+
+\subsection{Unconstrained complex conjugate equidistribution and finite places}\label{subsec:global-equi}
+Returning to general regular compact sets $K\subset\R$ of capacity
+$0<c<1$ and entire $F$ real on $\R$, let $G=g_K$ be the Green function
+of $K$ with pole at infinity, let $\HH F$ be the bounded harmonic
+extension of $F|_K$ to $\C\setminus K$ extended by $F$ on $K$, and set
+$g=G+\HH F$. For any primitive irreducible $P\in\Z[X]$ of degree $d\ge 2$
+and positive leading coefficient $A$, let $\tau_P$ be the uniform
+probability measure on all complex roots of $P$, and put
+$\ell=(\log A)/d$ and $h_g(P)=\ell+\int_\C g\,\dd\tau_P$. Note that
+by Burgos Gil, Menares, Qu and Sombra \cite[Theorem~D]{BMQS} and the
+maximum principle on $\C\setminus K$ (extending any certificate
+$d^{-1}\log|Q|\le F-b$ on $K$ to $d^{-1}\log|Q|\le g-b$ on $\C$ since
+$d^{-1}\log|Q|-g$ is subharmonic off $K$ and extends harmonically near
+infinity), the essential minimum of $h_g$ equals $D(F)$ (for $F=0$,
+see also \cite[Theorem~1.6]{QY}).
+
+\begin{prop}[Global conjugate equidistribution across all places]\label{prop:global-equi}
+With $K,F$ as in Theorem~\ref{thm:cheb}, let $P\in\Z[X]$ be primitive
+irreducible of degree $d\ge 2$ and leading coefficient $A>0$, with
+complex root distribution $\tau_P$, and set
+$\epsilon=(h_g(P)-D(F))_++C_{K,F}(\log d)/d$. For sufficiently large
+$C_{K,F}$ and sufficiently small $\epsilon$, one has
+\begin{equation}\label{eq:global-equi}
+ W_{1,\mathrm{sph}}(\tau_P,\mu_F)^2+\frac{\log|\disc P|}{d^2}
+ \ll_{K,F}\frac{1}{\log\log(1/\epsilon)},
+\end{equation}
+where $W_{1,\mathrm{sph}}$ is the $1$-Wasserstein metric for spherical
+distance on the Riemann sphere. Moreover, along any sequence of distinct
+such polynomials with $h_g(P)\to D(F)$, $\tau_P$ also converges weakly at
+every prime $p$ to the Berkovich Gauss point of $\mathbf P^1_{\C_p}$.
+\end{prop}
+\begin{proof}
+Set $r=d^{-1/\alpha}\le 1/2$, $L_r=\log(1/r)=\alpha^{-1}\log d$, and
+$H=\ell+L_r/d$. Replace every root of $P$ by normalized arclength on
+its circle of radius $r$, obtaining $\sigma$. For any primitive irreducible $Q\in\Z[X]$, using integer resultants
+when $Q\ne\pm P$ and the discriminant when $Q=\pm P$ (together with
+pairwise circle potential comparison) gives $\int_\C\log|Q|\,\dd\sigma\ge
+-H\deg Q$; factoring a general nonzero $Q\in\Z[X]$ into primitive
+irreducibles and an integer content yields, for every nonzero $Q\in\Z[X]$,
+\begin{equation}\label{eq:sigma-global}
+ \int_\C\log|Q|\,\dd\sigma\ge -H\deg Q,\qquad
+ I(\sigma)+2H\ge\frac{\log|\disc P|}{d^2}\ge 0.
+\end{equation}
+On a fixed neighborhood of $K$, $|g-\re F|\le C G$ by the maximum
+principle applied to both signs on a large disk minus $K$. For each root
+of $P$, if the closed disk of radius $r$ around it is disjoint from $K$,
+then $g$ is harmonic on a neighborhood of the disk and has exact circle
+mean; if the closed disk meets $K$, every point on it lies at distance at
+most $2r$ from $K$, so $G\ll r^\alpha$ and $|g-\re F|\le CG$ change the
+mean by at most $O(r^\alpha)=O(1/d)$. Thus $\int g\,\dd\sigma=\int g\,\dd\tau_P+O(1/d)$.
+
+Let $\nu$ be the balayage of $\sigma$ onto $K$, defined by
+$\int_K f\,\dd\nu=\int_\C (\HH f)\,\dd\sigma$ for $f\in C(K,\R)$, and
+put $B=\int_\C G\,\dd\sigma\ge 0$. For every $w\in\C$ and $t>0$,
+$\log|z-w|-G(z)$ is subharmonic on $\C\setminus K$ (with removable
+singularity at infinity) and bounded above by the harmonic extension of
+$\log\max(t,|x-w|)|_K$; integrating against $\sigma$ and letting
+$t\downarrow 0$ yields $U_\nu(w)\ge U_\sigma(w)-B$. Combining this
+with \eqref{eq:sigma-global} gives $h(\nu)\le H+B$ (so $\nu$ has finite
+energy by Proposition~\ref{prop:det-energy}) and
+\[
+ D(F)\le h(\nu)+\int_K F\,\dd\nu\le H+B+\int_K F\,\dd\nu
+ =H+\int_\C g\,\dd\sigma\le D(F)+\epsilon.
+\]
+Hence Theorem~\ref{thm:cheb} (applied at allowance $H+B$, noting
+again that the proof of Theorem~\ref{thm:cheb} uses only feasibility at
+$H+B$) bounds $E_\nu:=I(\nu)+2(H+B)$ by $O_{K,F}(1/\log\log(1/\epsilon))$
+and $W_1(\nu,\mu_F)^2\ll_{K,F}1/\log\log(1/\epsilon)$. Integrating
+$U_\nu(w)\ge U_\sigma(w)-B$ against $\nu$ yields
+$I(\nu)-I(\nu,\sigma)+B\ge 0$ and therefore the key energy comparison
+\begin{equation}\label{eq:balayage-compare}
+ 0\le -I(\nu-\sigma)+\big(I(\sigma)+2H\big)
+ =\big(I(\nu)+2H+2B\big)-2\big(I(\nu)-I(\nu,\sigma)+B\big)
+ \le E_\nu.
+\end{equation}
+Both terms on the left are nonnegative by Lemma~\ref{lem:spherical}(2)
+and \eqref{eq:sigma-global}, giving the discriminant bound in
+\eqref{eq:global-equi} directly!
+
+Next, for any smooth function $\phi$ on the Riemann sphere $\Sp^2$, in
+stereographic coordinates its Laplacian signed measure
+$(2\pi)^{-1}\Delta\phi\,\dd A$ on $\C$ has mass zero, density
+$O((1+|z|^2)^{-2})$, potential $\phi-\phi(\infty)$, and negative energy
+$(2\pi)^{-1}\int_{\Sp^2}|\nabla\phi|^2\,\dd A$. Since the $O((1+|z|^2)^{-2})$ density decay ensures that the positive
+and negative parts of $(2\pi)^{-1}\Delta\phi\,\dd A$ have finite
+logarithmic moments $\int\log(1+|z|^2)\,\dd|\Delta\phi|<\infty$ and
+finite logarithmic energies, Cauchy--Schwarz for $-I$ on zero-mass
+measures (Lemma~\ref{lem:spherical}(2)) gives
+$\big|\int\phi\,\dd(\nu-\sigma)\big|^2\le (-I(\nu-\sigma))\,(2\pi)^{-1}\int_{\Sp^2}|\nabla\phi|^2\,\dd A$.
+Approximating arbitrary spherical $1$-Lipschitz functions by rotation
+averaging yields $W_{1,\mathrm{sph}}(\nu,\sigma)^2\ll -I(\nu-\sigma)$.
+Coupling $\sigma$ to $\tau_P$ at cost $O(r)=O(d^{-1/\alpha})$ and adding
+$W_{1,\mathrm{sph}}(\nu,\mu_F)\ll W_1(\nu,\mu_F)$ proves \eqref{eq:global-equi}.
+
+At each prime $p$ (normalized by $|p|_p=p^{-1}$), Gauss's lemma
+$|A|_p\prod_i\max(1,|z_i|_p)=1$ translates the chordal distance
+$\delta_p(z_i,z_j)$ sum into $\sum_{i\ne j}-\log\delta_p(z_i,z_j)=-\log|\disc P|_p$,
+so summing over all finite places gives $\log|\disc P|$. Thus any
+chordal ball of radius $0<\rho<1$ contains at most
+$d^{-1}+\sqrt{(\log|\disc P|)/(d^2\log(1/\rho))}$ proportion of the
+roots; since $\log|\disc P|/d^2\to 0$, every compact complement of a
+Berkovich neighborhood of the Gauss point (which is covered by finitely
+many chordal disks of radii $<1$) carries vanishing root proportion,
+proving weak convergence to the Gauss point.
+\end{proof}
+
+We finish with a boundary example showing that, as in Theorem~\ref{thm:faces},
+entireness of $F$ in Theorem~\ref{thm:cheb} cannot simply be relaxed to
+local analyticity near $K$.
+
+\begin{ex}[Failure of uniqueness for locally analytic fields below capacity one]\label{ex:cheb-local}
+Take $K=[1/7,1]$ (capacity $3/14<1$) and $F(x)=\log x$, which is
+analytic on a neighborhood of $K$. Testing $P(X)=X$ gives
+$h(\nu)+\int_K\log x\,\dd\nu(x)\ge 0$ for every $\nu\in\PP_{\mathrm{prob}}(K)$,
+so $D(F)=0$. For any subinterval $J'\subset[1,7]$ of length at least $4$,
+let $\mu$ be the arcsine law on $J'$ and let $\nu$ be its pushforward
+under $x\mapsto 1/x$. Since $U_\mu\ge 0$ everywhere on $\C$, reversing
+every test polynomial yields $h(\nu)\le\int\log x\,\dd\mu(x)=-\int\log x\,\dd\nu(x)$,
+so every such distinct $\nu$ minimizes $h(\nu)+\int_K F\,\dd\nu=0$.
+Moreover, for $J'=[1,7]$ the change of variables in the log kernel gives
+$I(\nu)+2h(\nu)=I(\mu)=\log(6/4)>0$.
+\end{ex}
+
+\begingroup\sloppy
+\begin{thebibliography}{BMQS}
+\bibitem[BMQS]{BMQS}
+J.~I. Burgos Gil, R.~Menares, B.~Qu and M.~Sombra,
+\emph{Closing the gap around the essential minimum of height functions
+with linear programming}, preprint,
+\href{https://arxiv.org/abs/2601.18978}{arXiv:2601.18978}.
+
+\bibitem[K]{Kadets}
+B.~Kadets,
+\emph{Estimates for the number of rational points on simple abelian
+varieties over finite fields},
+Math. Z. \textbf{297} (2021), no.~1--2, 465--473.
+\paperdoi{10.1007/s00209-020-02617-1}.
+
+\bibitem[Ke]{Kedlaya}
+K.~S. Kedlaya,
+\emph{Abelian varieties over $\F_2$ of prescribed order},
+Publ. Math. Besan\c{c}on Alg\`ebre Th\'eor. Nr. (2024), 43--58.
+\paperdoi{10.5802/pmb.55}.
+
+\bibitem[L]{Londhe}
+M.~Londhe,
+\emph{Arithmetic probability measures},
+preprint,
+\href{https://arxiv.org/abs/2609.03939}{arXiv:2609.03939}.
+
+\bibitem[NG]{NG}
+D.~Niedbala Giraudin,
+\emph{New bounds for the integer Chebyshev constant of $[0,1]$},
+preprint,
+\href{https://arxiv.org/abs/2610.00386}{arXiv:2610.00386}.
+
+\bibitem[OS]{OS}
+B.~J. Orloski and N.~Talebizadeh Sardari,
+\emph{A quantitative converse of Fekete's theorem},
+J. Assoc. Math. Res. \textbf{4} (2026), no.~2, 237--289.
+\paperdoi{10.56994/JAMR.004.002.001};
+\href{https://arxiv.org/abs/2304.10021}{arXiv:2304.10021}.
+
+\bibitem[OSS]{OSS}
+B.~J. Orloski, N.~Talebizadeh Sardari and A.~Smith,
+\emph{New lower bounds for the Schur--Siegel--Smyth trace problem},
+Math. Comp. \textbf{94} (2025), no.~354, 2005--2040.
+\paperdoi{10.1090/mcom/4004}.
+
+\bibitem[P]{Pritsker}
+I.~E. Pritsker,
+\emph{Small polynomials with integer coefficients},
+J. Anal. Math. \textbf{96} (2005), 151--190.
+\href{https://arxiv.org/abs/math/0101166}{arXiv:math/0101166}.
+
+\bibitem[QY]{QY}
+B.~Qu and C.~Yang,
+\emph{Limit distribution of algebraic integral points on curves},
+preprint,
+\href{https://arxiv.org/abs/2609.39505}{arXiv:2609.39505}.
+
+\bibitem[ST]{ST}
+E.~B. Saff and V.~Totik,
+\emph{Logarithmic Potentials with External Fields},
+Grundlehren der mathematischen Wissenschaften, vol.~316,
+Springer-Verlag, Berlin, 1997.
+\paperdoi{10.1007/978-3-662-03329-6}.
+
+\bibitem[Si]{Siegel}
+C.~L. Siegel,
+\emph{The trace of totally positive and real algebraic integers},
+Ann. of Math. (2) \textbf{46} (1945), 302--312.
+\paperdoi{10.2307/1969027}.
+
+\bibitem[Sm]{Smith}
+A.~Smith,
+\emph{Algebraic integers with conjugates in a prescribed distribution},
+Ann. of Math. (2) \textbf{200} (2024), no.~1, 71--122.
+\paperdoi{10.4007/annals.2024.200.1.2}.
+
+\bibitem[Smy]{Smyth}
+C.~J. Smyth,
+\emph{The mean values of totally real algebraic integers},
+Math. Comp. \textbf{42} (1984), no.~166, 663--681.
+\paperdoi{10.1090/S0025-5718-1984-0736460-5}.
+\end{thebibliography}
+\endgroup
+\end{document}
